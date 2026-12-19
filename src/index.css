@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core dark tactical palette */
+  --color-eft-bg: #0e0f10;
+  --color-eft-bg-deep: #090a0b;
+  --color-eft-card: #181a1c;
+  --color-eft-card-elevated: #202325;
+  --color-eft-olive: #1e221d;
+  --color-eft-olive-muted: #2d332a;
+  --color-eft-slate: #25292d;
+
+  /* Borders & dividers */
+  --color-eft-border: #2c3034;
+  --color-eft-border-strong: #414548;
+  --color-eft-border-accent: #7a6a4d;
+
+  /* Khaki / gold accents */
+  --color-eft-accent: #9a8866;
+  --color-eft-accent-bright: #c7b48b;
+  --color-eft-accent-dim: #6f6147;
+  --color-eft-accent-muted: #2a251c;
+
+  /* Text hierarchy */
+  --color-eft-text: #e2e0d8;
+  --color-eft-text-secondary: #a4a29a;
+  --color-eft-text-muted: #6e706d;
+
+  /* Tactical feedback states for guessing games */
+  --color-eft-correct: #4c8a57;
+  --color-eft-correct-bg: #18291b;
+  --color-eft-partial: #b38b3b;
+  --color-eft-partial-bg: #292214;
+  --color-eft-wrong: #9e4747;
+  --color-eft-wrong-bg: #291616;
+  --color-eft-info: #4b7d94;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Rajdhani", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-eft-bg);
+    color: var(--color-eft-text);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  /* Subtle tactical scanline/grid backdrop */
+  body {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* Reusable tactical surface helpers */
+@utility tactical-card {
+  background-color: var(--color-eft-card);
+  border: 1px solid var(--color-eft-border);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+}
+
+@utility stat-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes tile-flip {
+  0% {
+    transform: perspective(700px) rotateX(85deg);
+    opacity: 0.25;
+  }
+  55% {
+    transform: perspective(700px) rotateX(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(700px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.flip-tile {
+  animation: tile-flip 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center top;
+  backface-visibility: hidden;
+}
+
+@keyframes conn-shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-6px); }
+  36% { transform: translateX(6px); }
+  54% { transform: translateX(-4px); }
+  72% { transform: translateX(4px); }
+  88% { transform: translateX(-2px); }
+}
+
+@keyframes conn-pop {
+  0% {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.015);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.conn-shake {
+  animation: conn-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.conn-pop {
+  animation: conn-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-tile,
+  .conn-shake,
+  .conn-pop {
+    animation: none;
+  }
+}
