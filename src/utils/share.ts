@@ -32,7 +32,7 @@ export function buildViralShareText(options: ViralShareOptions): string {
 
   const lines = [header]
   if (!options.isEndless) {
-    lines.push(`🔥 Streak: ${options.currentStreak}`)
+    lines.push(`Streak: ${options.currentStreak}`)
   }
   if (options.emojiGrid.trim()) {
     lines.push('', options.emojiGrid.trim())

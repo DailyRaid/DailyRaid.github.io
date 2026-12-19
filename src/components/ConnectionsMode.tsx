@@ -294,7 +294,7 @@ export function ConnectionsMode({
               <span
                 role="status"
                 aria-live="assertive"
-                className="px-2.5 py-1 rounded-sm border border-eft-border-accent bg-eft-bg-deep text-eft-accent-bright font-mono text-xs font-semibold uppercase tracking-wider shadow-md"
+                className="px-2.5 py-1 rounded-sm border border-eft-border-accent bg-eft-bg-deep text-eft-accent-bright font-mono text-xs font-semibold uppercase tracking-wider"
               >
                 {feedbackToast}
               </span>
@@ -316,7 +316,7 @@ export function ConnectionsMode({
                   backgroundColor: meta.bgHex,
                   color: meta.textHex,
                 }}
-                className="conn-pop w-full rounded-sm px-4 py-3.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                className="conn-pop w-full rounded-sm px-4 py-3 text-center"
               >
                 <p className="font-display font-bold text-lg sm:text-xl uppercase tracking-[0.06em] leading-tight">
                   {group.title}
@@ -360,7 +360,7 @@ export function ConnectionsMode({
                         ? 'cursor-default opacity-80 border-eft-border bg-eft-bg-deep'
                         : isSelected
                           ? 'cursor-pointer text-eft-text'
-                          : 'cursor-pointer border-eft-border-strong bg-eft-bg-deep hover:border-eft-accent/70 hover:bg-eft-card-elevated text-eft-text active:scale-[0.98]'
+                          : 'cursor-pointer border-eft-border-strong bg-eft-bg-deep hover:border-eft-accent/70 hover:bg-eft-card-elevated text-eft-text'
                     } ${isShaking ? 'conn-shake' : ''}`}
                   >
                     <div className="h-9 sm:h-11 w-full flex items-center justify-center">
@@ -374,7 +374,7 @@ export function ConnectionsMode({
                           alt={card.name}
                           draggable={false}
                           onError={() => markImageFailed(card.id)}
-                          className="max-h-full max-w-[90%] object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] pointer-events-none"
+                          className="max-h-full max-w-[90%] object-contain pointer-events-none"
                         />
                       )}
                     </div>
@@ -405,10 +405,10 @@ export function ConnectionsMode({
                 return (
                   <span
                     key={idx}
-                    className={`h-3 w-3 rounded-full border transition-all duration-200 ${
+                    className={`h-3 w-3 rounded-[2px] border transition-colors duration-150 ${
                       active
-                        ? 'bg-[#9a8866] border-[#c7b48b] shadow-[0_0_8px_rgba(154,136,102,0.45)]'
-                        : 'bg-eft-bg-deep border-eft-border scale-75 opacity-45'
+                        ? 'bg-[#9a8866] border-[#c7b48b]'
+                        : 'bg-eft-bg-deep border-eft-border opacity-40'
                     }`}
                   />
                 )
@@ -463,9 +463,9 @@ export function ConnectionsMode({
           headline={
             isWon
               ? evalState.mistakesUsed === 0
-                ? 'Perfect Intel — Zero Mistakes!'
-                : `Grid Decoded · ${evalState.mistakesUsed} ${evalState.mistakesUsed === 1 ? 'Mistake' : 'Mistakes'}`
-              : 'Signal Compromised — 0 Mistakes Left'
+                ? 'Solved, 0 mistakes'
+                : `Solved, ${evalState.mistakesUsed} ${evalState.mistakesUsed === 1 ? 'mistake' : 'mistakes'}`
+              : 'Out of mistakes'
           }
           revealLabel="Solved Groups"
           revealValue={`${evalState.solvedGroups.length}/4`}

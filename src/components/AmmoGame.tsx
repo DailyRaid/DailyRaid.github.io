@@ -138,10 +138,10 @@ export function AmmoGame({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-              Ballistics Analysis · Close Range ±15%
+              Close range: ±15%
             </p>
             <h3 className="font-display font-bold text-xl uppercase tracking-wide text-eft-text">
-              Guess Today&apos;s Ammo Round
+              Guess the ammo
             </h3>
           </div>
 
@@ -207,10 +207,10 @@ export function AmmoGame({
         {displayRows.length === 0 ? (
           <div className="py-10 text-center space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-eft-text-muted">
-              No guesses logged yet
+              No guesses yet
             </p>
             <p className="text-sm text-eft-text-secondary">
-              Search any cartridge above to compare Caliber, Damage, Penetration, Armor Damage %, and Tracer.
+              Pick a round above to compare stats.
             </p>
           </div>
         ) : (

@@ -57,13 +57,13 @@ export function ResultSummary({
               won ? 'text-eft-correct' : 'text-eft-wrong'
             }`}
           >
-            {won ? 'Extracted · Target Verified' : 'MIA · Out of Attempts'}
+            {won ? 'Cleared' : 'Out of tries'}
           </p>
           <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-eft-text">
             {headline ??
               (won
-                ? `Cleared in ${attemptsUsed}/${maxAttempts} ${attemptsUsed === 1 ? 'Try' : 'Tries'}`
-                : 'Signal Lost — Better Luck Next Raid')}
+                ? `Solved in ${attemptsUsed}/${maxAttempts}`
+                : 'Missed')}
           </h3>
         </div>
 
@@ -85,7 +85,7 @@ export function ResultSummary({
       <div className="pt-4 border-t border-eft-border/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         {isEndless ? (
           <p className="font-mono text-xs text-eft-text-secondary uppercase tracking-wider">
-            Endless round complete · Daily streak unaffected
+            Endless round. Daily streak unaffected.
           </p>
         ) : (
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">

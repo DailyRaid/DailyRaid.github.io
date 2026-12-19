@@ -354,7 +354,7 @@ function buildCategoryRules(
       id: 't4-shortname-number',
       tier: 4,
       title: 'ShortNames Containing a Number',
-      explanation: 'All 4 shortNames include at least one numeric digit (0–9)',
+      explanation: 'All 4 shortNames include a digit (0-9)',
       families: ['wordplay-number'],
       preferMixedVisualCues: true,
       matches: (card) => /\d/.test(card.shortName),
@@ -917,7 +917,7 @@ export function buildConnectionsShareText(options: {
     : `DAILYRAID #${options.dayNumber} · Intel Grid (${options.utcDate})`
   const lines = [header]
   if (!options.isEndless && typeof options.currentStreak === 'number') {
-    lines.push(`🔥 Streak: ${options.currentStreak}`)
+    lines.push(`Streak: ${options.currentStreak}`)
   }
   if (options.emojiGrid.trim()) {
     lines.push('', options.emojiGrid.trim())

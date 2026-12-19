@@ -77,7 +77,7 @@ const GRID_CELL_INDICES = Array.from({ length: GRID_AREA }, (_, idx) => idx)
 function getRankBadgeClasses(rank: TetrisRank): string {
   switch (rank.code) {
     case 'S':
-      return 'border-eft-accent-bright bg-eft-accent-muted text-eft-accent-bright shadow-[0_0_20px_rgba(199,180,139,0.22)]'
+      return 'border-eft-accent-bright bg-eft-accent-muted text-eft-accent-bright'
     case 'A':
       return 'border-eft-correct bg-eft-correct-bg text-eft-correct'
     case 'B':
@@ -157,7 +157,7 @@ function RotatedItemIcon({ item, rotated, failed, onFail, className = '' }: Rota
             alt={item.shortName}
             draggable={false}
             onError={() => onFail(item.id)}
-            className="max-h-full max-w-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] select-none"
+            className="max-h-full max-w-full object-contain select-none"
           />
         )}
       </div>
@@ -755,7 +755,7 @@ export function ExtractTetrisMode({
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-eft-border">
             <div className="space-y-0.5">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-                {isLocked ? 'Post-Raid Manifest' : 'Loot Container · Click or Drag'}
+                {isLocked ? 'Unpacked' : 'Click or drag'}
               </p>
               <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-eft-text">
                 {isLocked ? 'Left Behind' : 'Dead PMC Loot'}
@@ -781,8 +781,8 @@ export function ExtractTetrisMode({
             <div className="min-h-[140px] rounded-sm border border-dashed border-eft-border bg-eft-bg-deep/50 flex items-center justify-center p-6 text-center">
               <p className="font-mono text-xs uppercase tracking-wider text-eft-text-muted">
                 {isLocked
-                  ? 'Every item from the loot pile was packed.'
-                  : 'All unplaced items packed — click a bag item to return it.'}
+                  ? 'Every item was packed.'
+                  : 'All items packed. Click an item in the bag to return it.'}
               </p>
             </div>
           ) : (
@@ -808,8 +808,8 @@ export function ExtractTetrisMode({
                     }}
                     title={
                       isLocked
-                        ? `${item.name} — ₽${formatRub(item.avg24hPrice)} (${item.width}×${item.height})`
-                        : `${item.name} (${item.width}×${item.height}) — Click or drag to pack`
+                        ? `${item.name} - ₽${formatRub(item.avg24hPrice)} (${item.width}x${item.height})`
+                        : `${item.name} (${item.width}x${item.height}) - click or drag to pack`
                     }
                     className={`group relative rounded-sm border bg-eft-bg-deep overflow-hidden text-left transition-[border-color,box-shadow,opacity,transform] ${
                       isLocked ? 'cursor-default' : 'cursor-grab active:cursor-grabbing touch-none select-none'
@@ -869,7 +869,7 @@ export function ExtractTetrisMode({
 
                     {/* Price revealed ONLY after extraction */}
                     {isLocked && (
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/80 to-transparent px-1 pt-2.5 pb-0.5 leading-none">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/85 px-1 py-0.5 leading-none border-t border-eft-border/60">
                         <p className="stat-mono text-[10px] font-bold text-eft-accent-bright truncate">
                           ₽{formatCompactRub(revealedPrice)}
                         </p>
@@ -924,7 +924,7 @@ export function ExtractTetrisMode({
                   slots
                 </span>
               </p>
-              <div className="w-28 h-1.5 rounded-full bg-eft-bg-deep border border-eft-border overflow-hidden mt-1">
+              <div className="w-28 h-1.5 rounded-[2px] bg-eft-bg-deep border border-eft-border overflow-hidden mt-1">
                 <div
                   className={`h-full transition-all duration-200 ${
                     isLocked && viewMode === 'optimal'
@@ -951,7 +951,7 @@ export function ExtractTetrisMode({
             onClick={handleGridClick}
             className={`relative w-full aspect-[5/4] rounded-sm border-2 bg-[#0a0b0c] overflow-hidden select-none transition-colors ${
               invalidFlash
-                ? 'border-eft-wrong shadow-[0_0_16px_rgba(158,71,71,0.45)]'
+                ? 'border-eft-wrong'
                 : isLocked && viewMode === 'optimal'
                   ? 'border-eft-correct/80'
                   : 'border-eft-border-strong'
@@ -969,7 +969,7 @@ export function ExtractTetrisMode({
                         ? 'bg-eft-correct/30 border-eft-correct'
                         : highlight === 'invalid'
                           ? 'bg-eft-wrong/35 border-eft-wrong'
-                          : 'bg-[#0b0d0e] shadow-[inset_0_0_10px_rgba(0,0,0,0.65)]'
+                          : 'bg-[#0b0d0e]'
                     }`}
                   >
                     {/* Subtle corner tick matching EFT inventory slots */}
@@ -1034,8 +1034,8 @@ export function ExtractTetrisMode({
                     }}
                     title={
                       isLocked
-                        ? `${item.name} — ₽${formatRub(item.avg24hPrice)} (₽${formatRub(Math.round(item.avg24hPrice / (item.width * item.height)))}/slot)`
-                        : `${item.name} (${p.width}×${p.height}${p.rotated ? ', rotated' : ''}) — Click or drag to move`
+                        ? `${item.name} - ₽${formatRub(item.avg24hPrice)} (₽${formatRub(Math.round(item.avg24hPrice / (item.width * item.height)))}/slot)`
+                        : `${item.name} (${p.width}x${p.height}${p.rotated ? ', rotated' : ''}) - click or drag to move`
                     }
                     className={`group relative w-full h-full rounded-[2px] border overflow-hidden ${
                       isLocked
@@ -1095,7 +1095,7 @@ export function ExtractTetrisMode({
 
                     {/* Post-extraction price & density reveal */}
                     {isLocked && (
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/85 to-transparent px-1 pt-2.5 pb-0.5 leading-none">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/85 px-1 py-0.5 leading-none border-t border-eft-border/60">
                         <p
                           className={`stat-mono text-[10px] font-bold truncate ${
                             isOptimalView || isInOptimal
@@ -1191,7 +1191,7 @@ export function ExtractTetrisMode({
                 disabled={placements.length === 0}
                 className={`w-full h-12 rounded-sm border font-display font-bold text-lg uppercase tracking-[0.18em] transition-colors ${
                   placements.length > 0
-                    ? 'border-eft-correct bg-eft-correct-bg hover:bg-eft-correct/35 text-eft-text shadow-[0_0_20px_rgba(76,138,87,0.2)] cursor-pointer'
+                    ? 'border-eft-correct bg-eft-correct-bg hover:bg-eft-correct/35 text-eft-text cursor-pointer'
                     : 'border-eft-border bg-eft-bg-deep text-eft-text-muted/60 cursor-not-allowed'
                 }`}
               >
@@ -1269,7 +1269,7 @@ export function ExtractTetrisMode({
             <div className="text-left sm:text-right font-mono text-xs">
               {valueGap === 0 ? (
                 <p className="text-eft-correct font-semibold uppercase tracking-wider">
-                  Perfect Optimal Packing!
+                  Optimal bag
                 </p>
               ) : (
                 <p className="text-eft-text-secondary">
@@ -1291,10 +1291,10 @@ export function ExtractTetrisMode({
             maxAttempts={1}
             headline={
               evaluation.efficiency >= 95
-                ? 'Flawless Extraction — Chad Loot Run'
+                ? `Best haul (${evaluation.efficiency}%)`
                 : evaluation.won
-                  ? `Extracted with ${evaluation.efficiency}% Value`
-                  : 'Timmy Haul — Too Much Value Left Behind'
+                  ? `Extracted at ${evaluation.efficiency}%`
+                  : `Low haul (${evaluation.efficiency}%)`
             }
             revealLabel={`Rank ${evaluation.rank.label}`}
             revealValue={`${evaluation.efficiency}%`}
@@ -1325,7 +1325,7 @@ export function ExtractTetrisMode({
             height: activeDims.height * gridCellPx,
             zIndex: 70,
           }}
-          className={`pointer-events-none rounded-[2px] border-2 bg-eft-bg-deep/95 shadow-[0_14px_34px_rgba(0,0,0,0.8)] overflow-hidden ${
+          className={`pointer-events-none rounded-[2px] border-2 bg-eft-bg-deep/95 overflow-hidden ${
             hoverCell
               ? previewValid
                 ? 'border-eft-correct'

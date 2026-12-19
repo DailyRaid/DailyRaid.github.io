@@ -140,10 +140,10 @@ export function WeaponGame({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-              Armory Identification · Close Range ±15%
+              Close range: ±15%
             </p>
             <h3 className="font-display font-bold text-xl uppercase tracking-wide text-eft-text">
-              Guess Today&apos;s Weapon
+              Guess the weapon
             </h3>
           </div>
 
@@ -209,10 +209,10 @@ export function WeaponGame({
         {displayRows.length === 0 ? (
           <div className="py-10 text-center space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-eft-text-muted">
-              No guesses logged yet
+              No guesses yet
             </p>
             <p className="text-sm text-eft-text-secondary">
-              Search any firearm above to compare Category, Caliber, RPM, Ergo, Weight, and Slot Size.
+              Pick a weapon above to compare stats.
             </p>
           </div>
         ) : (

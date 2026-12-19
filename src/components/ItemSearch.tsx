@@ -198,7 +198,7 @@ export function ItemSearch<T extends SearchableItem>({
           ref={listRef}
           id={listboxId}
           role="listbox"
-          className="absolute z-30 mt-1.5 w-full max-h-72 overflow-y-auto rounded-sm border border-eft-border-strong bg-eft-bg-deep shadow-[0_16px_40px_rgba(0,0,0,0.65)] divide-y divide-eft-border/60"
+          className="absolute z-30 mt-1.5 w-full max-h-72 overflow-y-auto rounded-sm border border-eft-border-strong bg-eft-bg-deep divide-y divide-eft-border/60"
         >
           {filtered.length === 0 ? (
             <li className="px-4 py-3 text-xs font-mono uppercase tracking-wider text-eft-text-muted">

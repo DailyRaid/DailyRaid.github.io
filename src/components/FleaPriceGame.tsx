@@ -12,6 +12,7 @@ import {
   type FleaGuessResult,
 } from '../utils/fleaPrice'
 import { buildViralShareText } from '../utils/share'
+import { ArrowDownIcon, ArrowUpIcon, CheckIcon } from './Icons'
 import { ResultSummary } from './ResultSummary'
 
 interface FleaPriceGameProps {
@@ -67,7 +68,7 @@ function DirectionLabel({ result }: { result: FleaGuessResult }) {
   if (result.direction === 'higher') {
     return (
       <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-eft-accent-bright">
-        <span aria-hidden="true">⬆️</span>
+        <ArrowUpIcon className="w-3.5 h-3.5" />
         <span>Higher</span>
       </span>
     )
@@ -75,14 +76,14 @@ function DirectionLabel({ result }: { result: FleaGuessResult }) {
   if (result.direction === 'lower') {
     return (
       <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-eft-info">
-        <span aria-hidden="true">⬇️</span>
+        <ArrowDownIcon className="w-3.5 h-3.5" />
         <span>Lower</span>
       </span>
     )
   }
   return (
     <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-eft-correct">
-      <span aria-hidden="true">🎯</span>
+      <CheckIcon className="w-3.5 h-3.5" />
       <span>Exact</span>
     </span>
   )
@@ -205,7 +206,7 @@ export function FleaPriceGame({
                 src={target.iconLink}
                 alt={target.name}
                 onError={() => setImgFailed(true)}
-                className="relative max-h-full max-w-full object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]"
+                className="relative max-h-full max-w-full object-contain"
               />
             )}
           </div>
@@ -214,7 +215,7 @@ export function FleaPriceGame({
           <div className="flex-1 min-w-0 w-full text-center sm:text-left space-y-3">
             <div className="space-y-1">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-                Flea Market Listing · 24h Avg Price
+                24h Avg Flea Price
               </p>
               <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight text-eft-text">
                 {target.name}
@@ -388,7 +389,7 @@ export function FleaPriceGame({
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span className="text-xs font-mono uppercase tracking-widest text-eft-text-muted/40">
-                    — —
+                    --
                   </span>
                 </div>
               )

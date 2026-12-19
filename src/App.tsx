@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { BottomAdBanner, SideAdSlot } from './components/AdSlots'
+import { ADS_ENABLED, BottomAdBanner, SideAdSlot } from './components/AdSlots'
 import { AmmoGame } from './components/AmmoGame'
 import { ConnectionsMode } from './components/ConnectionsMode'
 import { ExtractTetrisMode } from './components/ExtractTetrisMode'
@@ -180,7 +180,7 @@ export function App() {
   const handleShare = useCallback(
     async (shareText: string) => {
       const ok = await copyToClipboard(shareText)
-      showToast(ok ? 'Copied to clipboard!' : 'Could not access clipboard.')
+      showToast(ok ? 'Copied' : 'Copy failed')
     },
     [showToast]
   )
@@ -730,20 +730,23 @@ export function App() {
       </main>
 
       <footer
-        className={`border-t border-eft-border pt-4 transition-[padding] duration-200 ${
-          adCollapsed ? 'pb-10' : 'pb-[84px] md:pb-[128px]'
+        className={`border-t border-eft-border pt-4 ${
+          ADS_ENABLED && !adCollapsed ? 'pb-[84px] md:pb-[128px]' : 'pb-6'
         }`}
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-eft-text-muted">
           <span>
-            UTC DATE: <span className="stat-mono text-eft-text-secondary">{utcDate}</span> · RESET
-            IN <span className="stat-mono text-eft-text-secondary">{countdown.formatted}</span>
+            DailyRaid · Data from{' '}
+            <a
+              href="https://tarkov.dev"
+              target="_blank"
+              rel="noreferrer"
+              className="text-eft-text-secondary hover:text-eft-accent underline underline-offset-2"
+            >
+              tarkov.dev
+            </a>
           </span>
-          <span>
-            {isEndless
-              ? 'ENDLESS MODE · STREAKS UNAFFECTED'
-              : 'DAILY MODE · AUTO-SAVED LOCALLY'}
-          </span>
+          <span>Fan-made, not affiliated with Battlestate Games.</span>
         </div>
       </footer>
 
@@ -772,8 +775,8 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className={`pointer-events-none fixed left-1/2 -translate-x-1/2 z-[60] inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-eft-correct bg-eft-bg-deep/95 text-eft-text font-mono text-xs uppercase tracking-wider shadow-[0_12px_32px_rgba(0,0,0,0.7)] transition-[bottom] duration-200 ${
-            adCollapsed ? 'bottom-10' : 'bottom-20 md:bottom-32'
+          className={`pointer-events-none fixed left-1/2 -translate-x-1/2 z-[60] inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-eft-correct bg-eft-bg-deep text-eft-text font-mono text-xs uppercase tracking-wider ${
+            ADS_ENABLED && !adCollapsed ? 'bottom-20 md:bottom-32' : 'bottom-6'
           }`}
         >
           <CheckIcon className="w-3.5 h-3.5 text-eft-correct" />

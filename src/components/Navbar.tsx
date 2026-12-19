@@ -32,13 +32,13 @@ export function Navbar({
   ).length
 
   return (
-    <header className="sticky top-0 z-20 border-b border-eft-border bg-eft-bg-deep/95 backdrop-blur-md">
+    <header className="sticky top-0 z-20 border-b border-eft-border bg-eft-bg-deep">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Top utility bar */}
         <div className="min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
           {/* Brand title */}
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-sm border border-eft-border-accent bg-eft-accent-muted flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <div className="h-9 w-9 rounded-sm border border-eft-border-accent bg-eft-accent-muted flex items-center justify-center">
               <span className="font-display font-bold text-eft-accent-bright text-xl tracking-wider leading-none">
                 D
               </span>
@@ -124,7 +124,7 @@ export function Navbar({
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative flex items-center justify-center gap-2 px-3 py-2 rounded-sm border text-xs sm:text-sm font-display font-semibold uppercase tracking-[0.09em] transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-eft-card-elevated border-eft-border-accent text-eft-accent-bright shadow-[inset_0_-2px_0_var(--color-eft-accent)]'
+                    ? 'bg-eft-card-elevated border-eft-border-accent text-eft-accent-bright border-b-2 border-b-eft-accent'
                     : 'bg-eft-card/60 border-eft-border text-eft-text-secondary hover:text-eft-text hover:border-eft-border-strong hover:bg-eft-card'
                 }`}
               >
@@ -138,7 +138,7 @@ export function Navbar({
 
                 {isCompleted && (
                   <span
-                    className="inline-flex items-center justify-center h-4 w-4 rounded-full bg-eft-correct text-eft-text shrink-0 shadow-sm"
+                    className="inline-flex items-center justify-center h-4 w-4 rounded-[2px] bg-eft-correct text-eft-text shrink-0"
                     title={
                       isWon
                         ? mode.id === 'tetris'

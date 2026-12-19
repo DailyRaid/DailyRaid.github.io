@@ -67,7 +67,7 @@ export function ResultModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
       role="dialog"
       aria-modal="true"
       aria-labelledby="result-modal-title"
@@ -75,7 +75,7 @@ export function ResultModal({
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="relative w-full max-w-md rounded-sm border border-eft-border-strong bg-eft-card shadow-[0_24px_64px_rgba(0,0,0,0.8)] overflow-hidden">
+      <div className="relative w-full max-w-md rounded-sm border border-eft-border-strong bg-eft-card overflow-hidden">
         {/* Top accent bar */}
         <div
           className={`h-1 w-full ${result.won ? 'bg-eft-correct' : 'bg-eft-wrong'}`}
@@ -98,7 +98,7 @@ export function ResultModal({
                 result.won ? 'text-eft-correct' : 'text-eft-wrong'
               }`}
             >
-              {result.won ? 'Extracted · Mission Complete' : 'MIA · Out of Tries'}
+              {result.won ? 'Cleared' : 'Failed'}
             </p>
             <h2
               id="result-modal-title"
@@ -142,7 +142,7 @@ export function ResultModal({
           {/* Streak & stats */}
           {isEndless ? (
             <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3.5 py-2.5 text-center font-mono text-xs text-eft-text-secondary">
-              Endless round — daily streaks and checkmarks are unaffected.
+              Endless round. Daily streaks are unaffected.
             </div>
           ) : (
             <div className="grid grid-cols-3 gap-2">

@@ -1,3 +1,4 @@
+import { LockIcon } from './Icons'
 import { useState } from 'react'
 import {
   HINT_UNLOCK_WRONG_COUNT,
@@ -75,7 +76,6 @@ export function HintPanel({
 }: HintPanelProps) {
   const [revealed, setRevealed] = useState(false)
   const unlocked = wrongCount >= HINT_UNLOCK_WRONG_COUNT
-  const remaining = Math.max(0, HINT_UNLOCK_WRONG_COUNT - wrongCount)
   const firstChar = shortName.trim().charAt(0).toUpperCase() || '?'
 
   if (isFinished) return null
@@ -106,12 +106,12 @@ export function HintPanel({
               : 'border-eft-border bg-eft-bg-deep text-eft-text-muted cursor-not-allowed'
           }`}
         >
-          <span aria-hidden="true">{unlocked ? '◈' : '🔒'}</span>
+          {!unlocked && <LockIcon className="w-3 h-3" />}
           {unlocked
             ? revealed
               ? 'Hide Hint'
-              : 'Reveal Hint'
-            : `Hint (${wrongCount}/${HINT_UNLOCK_WRONG_COUNT} · ${remaining} more)`}
+              : 'Show Hint'
+            : `Hint (${wrongCount}/${HINT_UNLOCK_WRONG_COUNT})`}
         </button>
       </div>
 
@@ -123,8 +123,7 @@ export function HintPanel({
               alt="Target silhouette hint"
               className="max-h-full max-w-full object-contain select-none pointer-events-none"
               style={{
-                filter:
-                  'brightness(0) invert(0.82) sepia(0.25) saturate(0.8) drop-shadow(0 0 6px rgba(154, 136, 102, 0.35))',
+                filter: 'brightness(0) invert(0.8)',
                 opacity: 0.72,
               }}
               draggable={false}
@@ -132,7 +131,7 @@ export function HintPanel({
           </div>
           <div className="text-center sm:text-left space-y-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-eft-accent">
-              Tactical Recon Hint Unlocked
+              Hint
             </p>
             <p className="text-sm text-eft-text">
               Short name starts with{' '}

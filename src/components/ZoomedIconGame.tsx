@@ -117,10 +117,10 @@ export function ZoomedIconGame({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-              Visual Recon · Flea Items &amp; Weapons
+              Flea items and weapons
             </p>
             <h3 className="font-display font-bold text-xl uppercase tracking-wide text-eft-text">
-              Identify the Zoomed Icon
+              Guess the item
             </h3>
           </div>
 
@@ -152,7 +152,7 @@ export function ZoomedIconGame({
 
         <div className="flex flex-col items-center gap-4">
           {/* Square frame with progressive zoom-out & filter removal */}
-          <div className="relative h-64 w-64 sm:h-72 sm:w-72 rounded-sm border-2 border-eft-border-accent bg-eft-bg-deep overflow-hidden shadow-[inset_0_0_40px_rgba(0,0,0,0.85)]">
+          <div className="relative h-64 w-64 sm:h-72 sm:w-72 rounded-sm border border-eft-border-accent bg-eft-bg-deep overflow-hidden">
             <div
               className="pointer-events-none absolute inset-0 opacity-20"
               style={{
@@ -260,7 +260,7 @@ export function ZoomedIconGame({
 
         {guessedItems.length === 0 ? (
           <div className="py-6 text-center text-sm text-eft-text-secondary">
-            Each wrong guess zooms out and clears the grayscale/blur filter by guess 4.
+            No guesses yet. Zoom pulls back after each miss; filters turn off on guess 4.
           </div>
         ) : (
           <div className="space-y-2">
