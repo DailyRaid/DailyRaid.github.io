@@ -36,22 +36,22 @@ export function Navbar({
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Top utility bar */}
         <div className="min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          {/* Brand title */}
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-sm border border-eft-border-accent bg-eft-accent-muted flex items-center justify-center">
-              <span className="font-display font-bold text-eft-accent-bright text-xl tracking-wider leading-none">
-                D
-              </span>
-            </div>
-            <div className="leading-none">
-              <h1 className="font-display font-bold text-xl sm:text-2xl tracking-[0.14em] uppercase text-eft-text">
-                Daily<span className="text-eft-accent">Raid</span>
-              </h1>
-              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-eft-text-muted mt-1">
-                Raid #{dayNumber} · {completedCount}/{GAME_MODES.length} Done
-              </p>
-            </div>
-          </div>
+          {/* Brand logo */}
+          <button
+            type="button"
+            onClick={() => onSelectMode('flea')}
+            className="flex flex-col items-start text-left cursor-pointer shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-eft-accent rounded-sm"
+            aria-label="DailyRaid home"
+          >
+            <img
+              src="/logo.png"
+              alt="DailyRaid"
+              className="h-8 sm:h-9 w-auto object-contain block"
+            />
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-eft-text-muted mt-0.5 leading-none">
+              Raid #{dayNumber} · {completedCount}/{GAME_MODES.length} Done
+            </span>
+          </button>
 
           {/* Right controls: UTC countdown + Daily/Endless toggle */}
           <div className="flex items-center gap-2.5 sm:gap-3">

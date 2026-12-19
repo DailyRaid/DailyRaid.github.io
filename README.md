@@ -1,7 +1,7 @@
 # DailyRaid
 
 Static Escape from Tarkov daily guessing games hosted on GitHub Pages:
-**https://dailyraid.github.io/tarkovdle/**
+**https://dailyraid.github.io/**
 
 Data sourced from `tarkov.dev`. Fan-made project, not affiliated with Battlestate Games.
 

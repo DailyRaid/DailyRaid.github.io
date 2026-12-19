@@ -917,7 +917,10 @@ export function buildConnectionsShareText(options: {
     : `DAILYRAID #${options.dayNumber} · Intel Grid (${options.utcDate})`
   const lines = [header]
   if (!options.isEndless && typeof options.currentStreak === 'number') {
-    lines.push(`Streak: ${options.currentStreak}`)
+    const safeStreak = Number.isFinite(options.currentStreak)
+      ? Math.max(0, Math.floor(options.currentStreak))
+      : 0
+    lines.push(`Streak: ${safeStreak}`)
   }
   if (options.emojiGrid.trim()) {
     lines.push('', options.emojiGrid.trim())

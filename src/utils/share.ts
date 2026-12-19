@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://dailyraid.github.io/tarkovdle/'
+export const SITE_URL = 'https://dailyraid.github.io/'
 
 export interface ViralShareOptions {
   modeLabel: string
@@ -32,7 +32,10 @@ export function buildViralShareText(options: ViralShareOptions): string {
 
   const lines = [header]
   if (!options.isEndless) {
-    lines.push(`Streak: ${options.currentStreak}`)
+    const safeStreak = Number.isFinite(options.currentStreak)
+      ? Math.max(0, Math.floor(options.currentStreak))
+      : 0
+    lines.push(`Streak: ${safeStreak}`)
   }
   if (options.emojiGrid.trim()) {
     lines.push('', options.emojiGrid.trim())
@@ -42,7 +45,7 @@ export function buildViralShareText(options: ViralShareOptions): string {
 }
 
 /**
- * Copies text to the clipboard with a legacy fallback when navigator.clipboard is unavailable.
+ * Copies text to the clipboard with a mobile-friendly execCommand fallback.
  */
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
@@ -59,9 +62,13 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     textarea.value = text
     textarea.setAttribute('readonly', '')
     textarea.style.position = 'fixed'
+    textarea.style.top = '0'
+    textarea.style.left = '-9999px'
     textarea.style.opacity = '0'
     document.body.appendChild(textarea)
+    textarea.focus()
     textarea.select()
+    textarea.setSelectionRange(0, text.length)
     const ok = document.execCommand('copy')
     document.body.removeChild(textarea)
     return ok
