@@ -177,6 +177,10 @@ export function ZoomedIconGame({
               <img
                 src={target.iconLink}
                 alt={isFinished ? localizedName(target, lang) : 'Zoomed mystery item'}
+                width={288}
+                height={288}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 onError={() => setImgFailed(true)}
                 className="relative h-full w-full object-contain p-3 select-none pointer-events-none"
@@ -288,6 +292,10 @@ export function ZoomedIconGame({
                       <img
                         src={item.iconLink}
                         alt=""
+                        width={48}
+                        height={36}
+                        loading="lazy"
+                        decoding="async"
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>

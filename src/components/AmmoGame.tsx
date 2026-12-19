@@ -246,6 +246,10 @@ export function AmmoGame({
                       <img
                         src={ammo.iconLink}
                         alt={localizedName(ammo, lang)}
+                        width={40}
+                        height={32}
+                        loading="lazy"
+                        decoding="async"
                         className="h-8 w-10 object-contain"
                       />
                       <span className="text-[11px] font-semibold text-eft-text leading-tight line-clamp-1">

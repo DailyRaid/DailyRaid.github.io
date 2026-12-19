@@ -8,6 +8,7 @@ import { FleaPriceGame } from './components/FleaPriceGame'
 import {
   AwardIcon,
   CheckIcon,
+  ChevronDownIcon,
   FlameIcon,
   InfinityIcon,
   ModeIcon,
@@ -147,6 +148,21 @@ export function App() {
   const modalTimerRef = useRef<number | null>(null)
   const toastTimerRef = useRef<number | null>(null)
   const lastAdRefreshRef = useRef<number>(0)
+  const hasNavigatedRef = useRef(false)
+  const initialModeRef = useRef(activeMode)
+  const initialLangRef = useRef(lang)
+
+  useEffect(() => {
+    if (
+      !hasNavigatedRef.current &&
+      activeMode === initialModeRef.current &&
+      lang === initialLangRef.current
+    ) {
+      return
+    }
+    hasNavigatedRef.current = true
+    document.title = t.modes[activeMode].pageTitle
+  }, [activeMode, lang, t])
 
   useEffect(() => {
     if (lastAdRefreshRef.current === 0) {
@@ -620,9 +636,9 @@ export function App() {
 
             <div className="flex items-center gap-3">
               <ModeIcon mode={activeMode} className="w-6 h-6 text-eft-accent shrink-0" />
-              <h2 className="font-display font-bold text-3xl uppercase tracking-wide text-eft-text">
+              <h1 className="font-display font-bold text-3xl uppercase tracking-wide text-eft-text">
                 {t.modes[activeMode].label}
-              </h2>
+              </h1>
             </div>
 
             <p className="text-sm text-eft-text-secondary max-w-2xl">
@@ -784,6 +800,80 @@ export function App() {
             onOpenModal={() => setModalOpen(true)}
           />
         )}
+
+            {/* Collapsible below-the-fold guide for players and search indexing */}
+            <section
+              aria-label={t.about.sectionAria}
+              className="tactical-card rounded-sm"
+            >
+              <details className="group">
+                <summary className="list-none cursor-pointer px-5 py-4 flex items-center justify-between gap-4 select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-eft-accent rounded-sm [&::-webkit-details-marker]:hidden">
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-eft-accent">
+                      {t.about.eyebrow}
+                    </span>
+                    <h2 className="font-display font-bold text-xl uppercase tracking-wide text-eft-text leading-tight mt-0.5">
+                      {t.about.title}
+                    </h2>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-wider text-eft-text-muted">
+                      {t.about.summary}
+                    </span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-eft-border bg-eft-bg-deep text-eft-text-secondary transition-transform duration-200 group-open:rotate-180">
+                      <ChevronDownIcon className="w-4 h-4" />
+                    </span>
+                  </div>
+                </summary>
+
+                <div className="px-5 pb-5 pt-4 border-t border-eft-border space-y-5 text-sm text-eft-text-secondary leading-relaxed">
+                  <p>{t.about.intro}</p>
+
+                  <div className="space-y-3">
+                    <h2 className="font-display font-semibold text-base uppercase tracking-wider text-eft-accent-bright">
+                      {t.about.modesHeading}
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {t.about.modes.map((item) => (
+                        <div
+                          key={item.mode}
+                          className="rounded-sm border border-eft-border bg-eft-bg-deep p-3 space-y-1"
+                        >
+                          <div className="flex items-center gap-2 text-eft-text font-semibold text-xs font-mono uppercase tracking-wider">
+                            <ModeIcon mode={item.mode} className="w-3.5 h-3.5 text-eft-accent shrink-0" />
+                            <span>{item.name}</span>
+                          </div>
+                          <p className="text-xs text-eft-text-secondary leading-relaxed">
+                            {item.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h2 className="font-display font-semibold text-base uppercase tracking-wider text-eft-accent-bright">
+                      {t.about.faqHeading}
+                    </h2>
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {t.about.faqs.map((faq) => (
+                        <div
+                          key={faq.question}
+                          className="rounded-sm border border-eft-border bg-eft-bg-deep p-3 space-y-1"
+                        >
+                          <dt className="text-xs font-semibold text-eft-text">
+                            {faq.question}
+                          </dt>
+                          <dd className="text-xs text-eft-text-secondary leading-relaxed">
+                            {faq.answer}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
+              </details>
+            </section>
           </div>
 
           <SideAdSlot id="ad-right" refreshKey={adRefreshCount} />

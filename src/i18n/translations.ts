@@ -66,6 +66,7 @@ export interface Translations {
     {
       label: string
       tabLabel: string
+      pageTitle: string
       description: string
       nextEndlessLabel: string
       completedTooltip: (guessCount: number) => string
@@ -215,6 +216,17 @@ export interface Translations {
     endless: string
     streak: (n: number) => string
   }
+  about: {
+    sectionAria: string
+    eyebrow: string
+    title: string
+    summary: string
+    intro: string
+    modesHeading: string
+    modes: readonly { mode: GameMode; name: string; detail: string }[]
+    faqHeading: string
+    faqs: readonly { question: string; answer: string }[]
+  }
   footer: {
     dataFrom: string
     disclaimer: string
@@ -284,6 +296,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       flea: {
         label: 'Flea Price',
         tabLabel: 'Flea Price',
+        pageTitle: 'Flea Price | DailyRaid - Tarkov Daily Game',
         description: 'Guess the 24h average Flea price (RUB) in 6 tries.',
         nextEndlessLabel: 'Next Random Item',
         completedTooltip: (n) => `Completed today (${n} guesses)`,
@@ -292,6 +305,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       weapon: {
         label: 'Weapon',
         tabLabel: 'Weapon',
+        pageTitle: 'Weapon Quiz | DailyRaid - Tarkov Daily Game',
         description: 'Guess the weapon from category, caliber, RPM, ergo, weight, and slot size.',
         nextEndlessLabel: 'Next Random Weapon',
         completedTooltip: (n) => `Completed today (${n} guesses)`,
@@ -300,6 +314,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       ammo: {
         label: 'Ammo',
         tabLabel: 'Ammo',
+        pageTitle: 'Ammo Quiz | DailyRaid - Tarkov Daily Game',
         description: 'Guess the round from caliber, damage, pen, armor damage, and tracer.',
         nextEndlessLabel: 'Next Random Round',
         completedTooltip: (n) => `Completed today (${n} guesses)`,
@@ -308,6 +323,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       zoomed: {
         label: 'Zoomed Icon',
         tabLabel: 'Zoomed Icon',
+        pageTitle: 'Zoomed Icon | DailyRaid - Tarkov Daily Game',
         description: 'Guess the item from a zoomed icon. Pulls back after each miss.',
         nextEndlessLabel: 'Next Random Icon',
         completedTooltip: (n) => `Completed today (${n} guesses)`,
@@ -316,6 +332,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tetris: {
         label: 'Loot Bag',
         tabLabel: 'Loot Bag',
+        pageTitle: 'Loot Bag | DailyRaid - Tarkov Daily Game',
         description: 'Pack a 5x4 bag for max rouble value. Prices reveal on extract.',
         nextEndlessLabel: 'Next Random Bag',
         completedTooltip: () => 'Extracted today',
@@ -324,6 +341,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       connections: {
         label: 'Intel Grid',
         tabLabel: 'Connections',
+        pageTitle: 'Connections | DailyRaid - Tarkov Daily Game',
         description: 'Sort 16 items into 4 groups of 4. Four mistakes allowed.',
         nextEndlessLabel: 'Next Random Grid',
         completedTooltip: () => 'Solved today',
@@ -480,6 +498,76 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       endless: 'Endless',
       streak: (n) => `Streak: ${n}`,
     },
+    about: {
+      sectionAria: 'How to Play and About DailyRaid',
+      eyebrow: 'Field Guide',
+      title: 'How to Play & About DailyRaid',
+      summary: '6 daily modes · UTC reset · EN/RU',
+      intro:
+        'DailyRaid is a free Escape from Tarkov daily game and Tarkovdle alternative built for quick browser raids. Test your economy knowledge in the Tarkov Flea Market price game, tackle the Tarkov weapon and ammo quiz, pack high-value loot in Tarkov Stash Tetris, or group 16 items in Tarkov Connections. Every puzzle resets at 00:00 UTC with saved local streaks and Endless mode for extra rounds.',
+      modesHeading: 'Six Daily Game Modes',
+      modes: [
+        {
+          mode: 'flea',
+          name: 'Flea Price',
+          detail:
+            'In the Tarkov Flea Market price game, estimate the 24-hour average rouble price in 6 tries. Land within 5% to win or 20% for a close signal.',
+        },
+        {
+          mode: 'weapon',
+          name: 'Weapon Quiz',
+          detail:
+            'Match category, caliber, fire rate, ergonomics, weight, and slot size in 8 guesses. A silhouette hint unlocks after 4 misses.',
+        },
+        {
+          mode: 'ammo',
+          name: 'Ammo Quiz',
+          detail:
+            'Identify the cartridge in this Tarkov weapon and ammo quiz using caliber, damage, penetration, armor damage %, and tracer feedback.',
+        },
+        {
+          mode: 'zoomed',
+          name: 'Zoomed Icon',
+          detail:
+            'Spot the item or weapon from a cropped, filtered icon. Each miss zooms out (400% down to 100%), and filters turn off on guess 4.',
+        },
+        {
+          mode: 'tetris',
+          name: 'Loot Bag (Stash Tetris)',
+          detail:
+            'Pack a 5x4 backpack from 10 dead PMC items in Tarkov Stash Tetris. Press R to rotate while prices stay hidden, then extract at 70% or more of optimal value.',
+        },
+        {
+          mode: 'connections',
+          name: 'Intel Grid (Tarkov Connections)',
+          detail:
+            'Sort 16 Escape from Tarkov items into 4 hidden groups of 4 with up to 4 mistakes allowed in Tarkov Connections.',
+        },
+      ],
+      faqHeading: 'Frequently Asked Questions',
+      faqs: [
+        {
+          question: 'When do DailyRaid puzzles reset?',
+          answer:
+            'All six DailyRaid modes share a UTC daily seed and reset every day at 00:00 UTC. Streaks are saved locally in your browser, and Endless mode lets you play unlimited extra rounds anytime.',
+        },
+        {
+          question: 'Where do live Flea Market prices come from?',
+          answer:
+            'DailyRaid fetches live 24-hour average Flea Market prices, weapon stats, ammo data, and item icons from tarkov.dev, with an automated daily data refresh.',
+        },
+        {
+          question: 'How does Loot Bag Stash Tetris work?',
+          answer:
+            'You get a pile of 10 loot items and must pack a 5x4 backpack to maximize total rouble value while prices stay hidden until you extract. Rotate items with R, extract, and compare your haul against the optimal solver solution (70% or higher wins).',
+        },
+        {
+          question: 'Does DailyRaid work on mobile and in Russian?',
+          answer:
+            'Yes. DailyRaid is responsive on mobile and desktop browsers and supports both English and Russian with instant EN/RU switching and localized Escape from Tarkov item names.',
+        },
+      ],
+    },
     footer: {
       dataFrom: 'Data from',
       disclaimer: 'Fan-made, not affiliated with Battlestate Games.',
@@ -547,6 +635,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       flea: {
         label: 'Барахолка',
         tabLabel: 'Барахолка',
+        pageTitle: 'Барахолка | DailyRaid - Игра по Таркову',
         description: 'Угадайте среднюю цену на Барахолке за 24ч (RUB) за 6 попыток.',
         nextEndlessLabel: 'Другой предмет',
         completedTooltip: (n) => `Пройдено сегодня (${n} попыток)`,
@@ -555,6 +644,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       weapon: {
         label: 'Оружие',
         tabLabel: 'Оружие',
+        pageTitle: 'Оружие | DailyRaid - Игра по Таркову',
         description: 'Угадайте ствол по классу, калибру, скорострельности, эргономике, весу и слотам.',
         nextEndlessLabel: 'Другое оружие',
         completedTooltip: (n) => `Пройдено сегодня (${n} попыток)`,
@@ -563,6 +653,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       ammo: {
         label: 'Патроны',
         tabLabel: 'Патроны',
+        pageTitle: 'Патроны | DailyRaid - Игра по Таркову',
         description: 'Угадайте патрон по калибру, урону, пробитию, урону по броне и трассеру.',
         nextEndlessLabel: 'Другой патрон',
         completedTooltip: (n) => `Пройдено сегодня (${n} попыток)`,
@@ -571,6 +662,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       zoomed: {
         label: 'Иконка',
         tabLabel: 'Иконка',
+        pageTitle: 'Иконка | DailyRaid - Игра по Таркову',
         description: 'Угадайте предмет по увеличенной иконке. Отдаляется после каждой ошибки.',
         nextEndlessLabel: 'Другая иконка',
         completedTooltip: (n) => `Пройдено сегодня (${n} попыток)`,
@@ -579,6 +671,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tetris: {
         label: 'Рюкзак',
         tabLabel: 'Рюкзак',
+        pageTitle: 'Рюкзак | DailyRaid - Игра по Таркову',
         description: 'Уложите лут в рюкзак 5x4 на максимум рублей. Цены откроются на выходе.',
         nextEndlessLabel: 'Другой рюкзак',
         completedTooltip: () => 'Выйдено сегодня',
@@ -587,6 +680,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       connections: {
         label: 'Связи',
         tabLabel: 'Связи',
+        pageTitle: 'Связи | DailyRaid - Игра по Таркову',
         description: 'Разбейте 16 предметов на 4 группы по 4. До 4 ошибок.',
         nextEndlessLabel: 'Другая сетка',
         completedTooltip: () => 'Решено сегодня',
@@ -742,6 +836,76 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       brand: 'DAILYRAID',
       endless: 'Бесконечный',
       streak: (n) => `Серия: ${n}`,
+    },
+    about: {
+      sectionAria: 'Как играть и о проекте DailyRaid',
+      eyebrow: 'Справка',
+      title: 'Как играть и о проекте DailyRaid',
+      summary: '6 режимов · сброс UTC · EN/RU',
+      intro:
+        'DailyRaid: бесплатная ежедневная игра по Таркову и удобная альтернатива Tarkovdle в браузере. Проверяйте цены в режиме Тарков барахолка, проходите викторины «угадай оружие Тарков» и патроны, укладывайте лут в режиме схрон тетрис (Рюкзак) и собирайте группы в Связях. Все задания обновляются в 00:00 UTC, серии сохраняются локально, а в бесконечном режиме можно играть без ограничений.',
+      modesHeading: 'Шесть ежедневных режимов',
+      modes: [
+        {
+          mode: 'flea',
+          name: 'Тарков барахолка',
+          detail:
+            'Угадайте среднюю цену предмета на Барахолке за 24 часа в рублях за 6 попыток. Точность до 5% засчитывает победу, до 20% показывает подсказку «Близко».',
+        },
+        {
+          mode: 'weapon',
+          name: 'Угадай оружие Тарков',
+          detail:
+            'Сравните класс, калибр, скорострельность, эргономику, вес и размер в слотах за 8 попыток. После 4 промахов открывается подсказка с силуэтом.',
+        },
+        {
+          mode: 'ammo',
+          name: 'Патроны',
+          detail:
+            'Определите боеприпас по калибру, урону, пробитию, урону по броне и наличию трассера. После 4 ошибок доступен силуэт и первая буква названия.',
+        },
+        {
+          mode: 'zoomed',
+          name: 'Увеличенная иконка',
+          detail:
+            'Узнайте предмет или оружие по сильно увеличенному фрагменту иконки. После каждой ошибки зум отдаляется (с 400% до 100%), а на 4-й снимаются фильтры.',
+        },
+        {
+          mode: 'tetris',
+          name: 'Схрон тетрис (Рюкзак)',
+          detail:
+            'Уложите лут с ЧВК в рюкзак 5x4 на максимальную стоимость. Вращайте предметы клавишей R, цены скрыты до выхода. Для победы нужно не менее 70% от идеала.',
+        },
+        {
+          mode: 'connections',
+          name: 'Связи (Intel Grid)',
+          detail:
+            'Разделите 16 предметов из Escape from Tarkov на 4 скрытые группы по 4. Допускается до 4 ошибок.',
+        },
+      ],
+      faqHeading: 'Частые вопросы',
+      faqs: [
+        {
+          question: 'Когда обновляются ежедневные задания DailyRaid?',
+          answer:
+            'Все шесть режимов используют общий дневной сид UTC и обновляются каждый день в 00:00 UTC. Серии побед хранятся в браузере, а бесконечный режим доступен в любое время.',
+        },
+        {
+          question: 'Откуда берутся актуальные цены на Барахолке?',
+          answer:
+            'Ежедневная игра по Таркову берет средние цены за 24 часа, характеристики оружия, данные патронов и иконки с tarkov.dev с автоматическим ежедневным обновлением.',
+        },
+        {
+          question: 'Как работает режим схрон тетрис (Рюкзак)?',
+          answer:
+            'Вы получаете 10 предметов и должны уложить их в рюкзак 5x4 на максимум рублей, пока цены скрыты. Поворачивайте лут клавишей R, выходите и сравнивайте результат с идеальной укладкой (зачет от 70%).',
+        },
+        {
+          question: 'Работает ли DailyRaid на телефоне и на русском языке?',
+          answer:
+            'Да. Интерфейс адаптирован под мобильные устройства и ПК, поддерживает переключение EN/RU и локализованные названия предметов из Escape from Tarkov.',
+        },
+      ],
     },
     footer: {
       dataFrom: 'Данные:',

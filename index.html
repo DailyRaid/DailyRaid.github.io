@@ -3,43 +3,118 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DailyRaid: Escape from Tarkov Daily Games</title>
+    <title>DailyRaid - Escape from Tarkov Daily Game (Loot Bag, Flea, Connections)</title>
     <meta
       name="description"
-      content="Six daily Escape from Tarkov guessing games with UTC resets and Endless mode: Flea Price, Weapon, Ammo, Zoomed Icon, Loot Bag, and Connections."
+      content="Escape from Tarkov daily game &amp; Tarkovdle alternative: Flea Market price guesser, Stash Tetris, Tarkov Connections, weapon &amp; ammo quizzes."
     />
     <meta
       name="keywords"
-      content="DailyRaid, Escape from Tarkov, Tarkovdle, EFT daily game, Tarkov flea market game, Tarkov ammo quiz, Tarkov weapon quiz, Extract Tetris, Tarkov Connections"
+      content="DailyRaid, Escape from Tarkov daily game, Tarkovdle alternative, Tarkov Stash Tetris, Tarkov Connections, Tarkov Flea Market price game, Tarkov weapon and ammo quiz, ежедневная игра по Таркову, Тарков барахолка, схрон тетрис, угадай оружие Тарков"
     />
     <meta name="robots" content="index, follow" />
+    <meta name="google-site-verification" content="OTfNL8Y-8CZvTJRXiMVvmiiqfgrixBYmLGK0HwPzSTM" />
     <meta name="theme-color" content="#0e0f10" />
     <link rel="canonical" href="https://dailyraid.github.io/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DailyRaid" />
-    <meta property="og:title" content="DailyRaid: Escape from Tarkov Daily Games" />
+    <meta
+      property="og:title"
+      content="DailyRaid - Escape from Tarkov Daily Game (Loot Bag, Flea, Connections)"
+    />
     <meta
       property="og:description"
-      content="Flea Price, Weapon, Ammo, Zoomed Icon, Loot Bag, and Connections. Daily UTC puzzles plus Endless mode."
+      content="Escape from Tarkov daily game &amp; Tarkovdle alternative: Flea Market price guesser, Stash Tetris, Tarkov Connections, weapon &amp; ammo quizzes."
     />
     <meta property="og:url" content="https://dailyraid.github.io/" />
     <meta property="og:image" content="https://dailyraid.github.io/favicon.png" />
-    <meta property="og:image:alt" content="DailyRaid: Escape from Tarkov daily games" />
+    <meta property="og:image:alt" content="DailyRaid: Escape from Tarkov daily game" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DailyRaid: Escape from Tarkov Daily Games" />
+    <meta
+      name="twitter:title"
+      content="DailyRaid - Escape from Tarkov Daily Game (Loot Bag, Flea, Connections)"
+    />
     <meta
       name="twitter:description"
-      content="Six daily EFT games: Flea Price, Weapon, Ammo, Zoomed Icon, Loot Bag, and Connections."
+      content="Escape from Tarkov daily game &amp; Tarkovdle alternative: Flea Market price guesser, Stash Tetris, Tarkov Connections, weapon &amp; ammo quizzes."
     />
     <meta name="twitter:url" content="https://dailyraid.github.io/" />
     <meta name="twitter:image" content="https://dailyraid.github.io/favicon.png" />
-    <meta name="twitter:image:alt" content="DailyRaid: Escape from Tarkov daily games" />
+    <meta name="twitter:image:alt" content="DailyRaid: Escape from Tarkov daily game" />
+
+    <!-- Structured Data: WebApplication / VideoGame -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["WebApplication", "VideoGame"],
+        "name": "DailyRaid",
+        "url": "https://dailyraid.github.io/",
+        "description": "Free Escape from Tarkov daily game and Tarkovdle alternative with six modes: Flea Market price guesser, Weapon quiz, Ammo quiz, Zoomed Icon, Loot Bag Stash Tetris, and Tarkov Connections.",
+        "applicationCategory": "Game",
+        "genre": "Puzzle",
+        "operatingSystem": "Any",
+        "gamePlatform": "Web Browser",
+        "inLanguage": ["en", "ru"],
+        "isAccessibleForFree": true,
+        "image": "https://dailyraid.github.io/favicon.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When do DailyRaid puzzles reset?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All six DailyRaid modes share a UTC daily seed and reset every day at 00:00 UTC. Streaks are saved locally in your browser, and Endless mode lets you play unlimited extra rounds anytime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do live Flea Market prices come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DailyRaid fetches live 24-hour average Flea Market prices, weapon stats, ammo data, and item icons from tarkov.dev, with an automated daily data refresh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Loot Bag Stash Tetris work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get a pile of 10 loot items and must pack a 5x4 backpack to maximize total rouble value while prices stay hidden until you extract. Rotate items with R, extract, and compare your haul against the optimal solver solution (70% or higher wins)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does DailyRaid work on mobile and in Russian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. DailyRaid is responsive on mobile and desktop browsers and supports both English and Russian with instant EN/RU switching and localized Escape from Tarkov item names."
+            }
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,6 +125,26 @@
   </head>
   <body class="bg-eft-bg text-eft-text antialiased selection:bg-eft-accent/30 selection:text-eft-accent-bright">
     <div id="root"></div>
+    <noscript>
+      <div style="max-width:768px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;color:#e2e0d8;background:#0e0f10;line-height:1.6;">
+        <h1 style="font-size:28px;margin:0 0 12px;color:#c7b48b;">DailyRaid - Escape from Tarkov Daily Game</h1>
+        <p>
+          DailyRaid is a free Escape from Tarkov daily game and Tarkovdle alternative with UTC midnight resets, streak tracking, Endless mode, and full English/Russian localization.
+        </p>
+        <ul>
+          <li><strong>Flea Price:</strong> Guess the 24-hour average Tarkov Flea Market price in roubles within 6 tries.</li>
+          <li><strong>Weapon Quiz:</strong> Identify the mystery weapon by category, caliber, RPM, ergonomics, weight, and slot size.</li>
+          <li><strong>Ammo Quiz:</strong> Match caliber, damage, penetration, armor damage, and tracer status.</li>
+          <li><strong>Zoomed Icon:</strong> Name the item or weapon from a cropped, filtered icon that zooms out on each miss.</li>
+          <li><strong>Loot Bag (Stash Tetris):</strong> Pack a 5x4 backpack from 10 items for maximum hidden rouble value.</li>
+          <li><strong>Intel Grid (Tarkov Connections):</strong> Sort 16 Tarkov items into 4 hidden groups of 4 with up to 4 mistakes.</li>
+        </ul>
+        <p>
+          Enable JavaScript to play DailyRaid. Live item, weapon, ammo, and Flea Market data comes from
+          <a href="https://tarkov.dev" style="color:#c7b48b;">tarkov.dev</a>.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

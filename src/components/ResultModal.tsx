@@ -127,6 +127,10 @@ export function ResultModal({
               <img
                 src={result.answerImage}
                 alt={result.answerName}
+                width={80}
+                height={64}
+                loading="lazy"
+                decoding="async"
                 className="max-h-full max-w-full object-contain"
               />
             </div>

@@ -379,6 +379,10 @@ export function ConnectionsMode({
                         <img
                           src={card.iconLink}
                           alt={displayName}
+                          width={80}
+                          height={44}
+                          loading="lazy"
+                          decoding="async"
                           draggable={false}
                           onError={() => markImageFailed(card.id)}
                           className="max-h-full max-w-[90%] object-contain pointer-events-none"

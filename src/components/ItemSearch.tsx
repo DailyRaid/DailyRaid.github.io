@@ -247,7 +247,10 @@ export function ItemSearch<T extends SearchableItem>({
                     <img
                       src={item.iconLink}
                       alt=""
+                      width={48}
+                      height={36}
                       loading="lazy"
+                      decoding="async"
                       className="max-h-full max-w-full object-contain"
                     />
                   </div>

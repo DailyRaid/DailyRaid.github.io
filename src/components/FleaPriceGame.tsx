@@ -214,6 +214,10 @@ export function FleaPriceGame({
               <img
                 src={target.iconLink}
                 alt={targetName}
+                width={128}
+                height={128}
+                loading="lazy"
+                decoding="async"
                 onError={() => setImgFailed(true)}
                 className="relative max-h-full max-w-full object-contain"
               />

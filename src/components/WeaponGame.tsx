@@ -247,6 +247,10 @@ export function WeaponGame({
                       <img
                         src={weapon.iconLink}
                         alt={localizedName(weapon, lang)}
+                        width={80}
+                        height={32}
+                        loading="lazy"
+                        decoding="async"
                         className="h-8 w-20 object-contain"
                       />
                       <span className="text-[11px] font-semibold text-eft-text leading-tight line-clamp-1">

@@ -158,6 +158,10 @@ function RotatedItemIcon({ item, rotated, failed, onFail, className = '' }: Rota
           <img
             src={item.iconLink}
             alt={shortLabel}
+            width={item.width * 64}
+            height={item.height * 64}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             onError={() => onFail(item.id)}
             className="max-h-full max-w-full object-contain select-none"

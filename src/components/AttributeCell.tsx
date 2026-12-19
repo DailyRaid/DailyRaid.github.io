@@ -126,6 +126,10 @@ export function HintPanel({
             <img
               src={iconLink}
               alt="Target silhouette hint"
+              width={144}
+              height={80}
+              loading="lazy"
+              decoding="async"
               className="max-h-full max-w-full object-contain select-none pointer-events-none"
               style={{
                 filter: 'brightness(0) invert(0.8)',
