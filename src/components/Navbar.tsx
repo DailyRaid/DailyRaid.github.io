@@ -46,7 +46,7 @@ export function Navbar({
             <img
               src="/logo.png"
               alt="DailyRaid"
-              className="h-8 sm:h-9 w-auto object-contain block"
+              className="h-14 sm:h-16 md:h-20 w-auto object-contain block -my-2 sm:-my-3"
             />
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-eft-text-muted mt-0.5 leading-none">
               Raid #{dayNumber} · {completedCount}/{GAME_MODES.length} Done
