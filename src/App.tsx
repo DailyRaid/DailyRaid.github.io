@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ADS_ENABLED, BottomAdBanner, SideAdSlot } from './components/AdSlots'
+import { BottomAdBanner, SideAdSlot } from './components/AdSlots'
+import { useHasActiveBottomAd } from './hooks/useHasActiveBottomAd'
 import { AmmoGame } from './components/AmmoGame'
 import { ConnectionsMode } from './components/ConnectionsMode'
 import { ExtractTetrisMode } from './components/ExtractTetrisMode'
@@ -126,6 +127,7 @@ export function App() {
   } = useGameStore()
 
   const countdown = useUtcCountdown(syncUtcDate)
+  const hasActiveBottomAd = useHasActiveBottomAd()
   const [modalOpen, setModalOpen] = useState(false)
   const [adCollapsed, setAdCollapsed] = useState(false)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
@@ -731,7 +733,7 @@ export function App() {
 
       <footer
         className={`border-t border-eft-border pt-4 ${
-          ADS_ENABLED && !adCollapsed ? 'pb-[84px] md:pb-[128px]' : 'pb-6'
+          hasActiveBottomAd && !adCollapsed ? 'pb-[76px] md:pb-[118px]' : 'pb-6'
         }`}
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-eft-text-muted">
@@ -776,7 +778,7 @@ export function App() {
           role="status"
           aria-live="polite"
           className={`pointer-events-none fixed left-1/2 -translate-x-1/2 z-[60] inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-eft-correct bg-eft-bg-deep text-eft-text font-mono text-xs uppercase tracking-wider ${
-            ADS_ENABLED && !adCollapsed ? 'bottom-20 md:bottom-32' : 'bottom-6'
+            hasActiveBottomAd && !adCollapsed ? 'bottom-20 md:bottom-28' : 'bottom-6'
           }`}
         >
           <CheckIcon className="w-3.5 h-3.5 text-eft-correct" />
