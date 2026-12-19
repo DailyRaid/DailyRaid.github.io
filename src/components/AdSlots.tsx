@@ -4,9 +4,10 @@ import { AdsterraBanner } from './AdsterraBanner'
 
 interface SideAdSlotProps {
   id: 'ad-left' | 'ad-right'
+  refreshKey?: number
 }
 
-export function SideAdSlot({ id }: SideAdSlotProps) {
+export function SideAdSlot({ id, refreshKey = 0 }: SideAdSlotProps) {
   const isDesktop = useMediaQuery('(min-width: 1280px)')
   const unit = id === 'ad-left' ? ADSTERRA_CONFIG.units.left : ADSTERRA_CONFIG.units.right
 
@@ -22,11 +23,13 @@ export function SideAdSlot({ id }: SideAdSlotProps) {
       className="sticky top-[136px] w-[160px] h-[600px] shrink-0 overflow-hidden"
     >
       <AdsterraBanner
+        key={`${id}-${refreshKey}`}
         adKey={unit.key}
         width={unit.width}
         height={unit.height}
         scriptHost={ADSTERRA_CONFIG.scriptHost}
         scriptPathPrefix={ADSTERRA_CONFIG.scriptPathPrefix}
+        refreshKey={refreshKey}
       />
     </aside>
   )
@@ -34,14 +37,20 @@ export function SideAdSlot({ id }: SideAdSlotProps) {
 
 interface BottomAdBannerProps {
   collapsed: boolean
+  refreshKey?: number
   onToggleCollapse: () => void
 }
 
-export function BottomAdBanner({ collapsed, onToggleCollapse }: BottomAdBannerProps) {
+export function BottomAdBanner({
+  collapsed,
+  refreshKey = 0,
+  onToggleCollapse,
+}: BottomAdBannerProps) {
   const isDesktopBanner = useMediaQuery('(min-width: 768px)')
   const unit = isDesktopBanner
     ? ADSTERRA_CONFIG.units.bottomDesktop
     : ADSTERRA_CONFIG.units.bottomMobile
+  const slotVariant = isDesktopBanner ? 'desktop' : 'mobile'
 
   if (!isAdUnitActive(unit)) {
     return <div id="ad-bottom" data-ad-slot="ad-bottom" aria-hidden="true" className="hidden" />
@@ -70,14 +79,17 @@ export function BottomAdBanner({ collapsed, onToggleCollapse }: BottomAdBannerPr
       {!collapsed && (
         <div
           id="ad-bottom-frame"
+          style={{ minHeight: unit.height + 8 }}
           className="pointer-events-auto w-full border-t border-eft-border bg-eft-bg-deep py-1 px-2 flex items-center justify-center"
         >
           <AdsterraBanner
+            key={`ad-bottom-${slotVariant}-${refreshKey}`}
             adKey={unit.key}
             width={unit.width}
             height={unit.height}
             scriptHost={ADSTERRA_CONFIG.scriptHost}
             scriptPathPrefix={ADSTERRA_CONFIG.scriptPathPrefix}
+            refreshKey={refreshKey}
           />
         </div>
       )}

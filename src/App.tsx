@@ -114,6 +114,8 @@ const POOL_BY_MODE: Record<GameMode, readonly { id: string }[]> = {
   connections: CONNECTIONS_SEED_POOL,
 }
 
+const AD_REFRESH_COOLDOWN_MS = 15_000
+
 const weaponById = new Map(weapons.map((w) => [w.id, w]))
 const ammoById = new Map(ammo.map((a) => [a.id, a]))
 
@@ -140,9 +142,25 @@ export function App() {
   const hasActiveBottomAd = useHasActiveBottomAd()
   const [modalOpen, setModalOpen] = useState(false)
   const [adCollapsed, setAdCollapsed] = useState(false)
+  const [adRefreshCount, setAdRefreshCount] = useState(0)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const modalTimerRef = useRef<number | null>(null)
   const toastTimerRef = useRef<number | null>(null)
+  const lastAdRefreshRef = useRef<number>(0)
+
+  useEffect(() => {
+    if (lastAdRefreshRef.current === 0) {
+      lastAdRefreshRef.current = Date.now()
+    }
+  }, [])
+
+  const maybeRefreshAds = useCallback(() => {
+    if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return
+    const now = Date.now()
+    if (now - lastAdRefreshRef.current < AD_REFRESH_COOLDOWN_MS) return
+    lastAdRefreshRef.current = now
+    setAdRefreshCount((prev) => prev + 1)
+  }, [])
 
   const clearModalTimer = useCallback(() => {
     if (modalTimerRef.current !== null) {
@@ -164,9 +182,12 @@ export function App() {
     (mode: GameMode) => {
       clearModalTimer()
       setModalOpen(false)
+      if (mode !== activeMode) {
+        maybeRefreshAds()
+      }
       setActiveMode(mode)
     },
-    [clearModalTimer, setActiveMode]
+    [clearModalTimer, activeMode, maybeRefreshAds, setActiveMode]
   )
 
   const handleSelectPlayMode = useCallback(
@@ -292,8 +313,11 @@ export function App() {
     clearModalTimer()
     setModalOpen(false)
     setPlayMode('daily')
+    if (nextUnfinishedMode.id !== activeMode) {
+      maybeRefreshAds()
+    }
     setActiveMode(nextUnfinishedMode.id)
-  }, [nextUnfinishedMode, clearModalTimer, setPlayMode, setActiveMode])
+  }, [nextUnfinishedMode, clearModalTimer, setPlayMode, activeMode, maybeRefreshAds, setActiveMode])
 
   const handleNextEndlessForActive = useCallback(() => {
     clearModalTimer()
@@ -554,7 +578,7 @@ export function App() {
 
       <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-start justify-center gap-6">
-          <SideAdSlot id="ad-left" />
+          <SideAdSlot id="ad-left" refreshKey={adRefreshCount} />
 
           <div
             className={`w-full min-w-0 space-y-6 ${
@@ -762,7 +786,7 @@ export function App() {
         )}
           </div>
 
-          <SideAdSlot id="ad-right" />
+          <SideAdSlot id="ad-right" refreshKey={adRefreshCount} />
         </div>
       </main>
 
@@ -789,6 +813,7 @@ export function App() {
 
       <BottomAdBanner
         collapsed={adCollapsed}
+        refreshKey={adRefreshCount}
         onToggleCollapse={() => setAdCollapsed((prev) => !prev)}
       />
 

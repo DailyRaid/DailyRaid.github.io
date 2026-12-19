@@ -7,6 +7,7 @@ export interface AdsterraBannerProps {
   height: number
   scriptHost: string
   scriptPathPrefix?: string
+  refreshKey?: number
   className?: string
 }
 
@@ -29,6 +30,7 @@ export const AdsterraBanner = memo(function AdsterraBanner({
   height,
   scriptHost,
   scriptPathPrefix = '/22',
+  refreshKey = 0,
   className = '',
 }: AdsterraBannerProps) {
   const configured = isAdKeyConfigured(adKey)
@@ -49,6 +51,7 @@ export const AdsterraBanner = memo(function AdsterraBanner({
     const closeScript = '</' + 'script>'
     return [
       '<!doctype html>',
+      `<!-- r:${refreshKey} -->`,
       '<html><head><meta charset="utf-8">',
       '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;}</style>',
       '</head><body>',
@@ -56,7 +59,7 @@ export const AdsterraBanner = memo(function AdsterraBanner({
       `<script data-cfasync="false" src=${JSON.stringify(scriptUrl)}>${closeScript}`,
       '</body></html>',
     ].join('')
-  }, [configured, adKey, width, height, scriptHost, scriptPathPrefix])
+  }, [configured, adKey, width, height, scriptHost, scriptPathPrefix, refreshKey])
 
   if (!configured) return null
 
