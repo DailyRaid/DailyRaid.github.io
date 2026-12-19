@@ -10,6 +10,12 @@ export interface FleaItem {
   width: number
   height: number
   category: FleaCategory
+  types: string[]
+  bestTrader: string | null
+  isQuestItem: boolean
+  isFirQuestItem: boolean
+  isHideoutCraft: boolean
+  isBarterItem: boolean
 }
 
 export interface Weapon {
@@ -24,6 +30,7 @@ export interface Weapon {
   width: number
   height: number
   category: string
+  bestTrader: string | null
 }
 
 export interface Ammo {

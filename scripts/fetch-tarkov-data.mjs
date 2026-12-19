@@ -261,7 +261,77 @@ function pickBalancedFleaItems(candidates, limit, t, handbookCategories) {
   return picked
 }
 
-function buildFleaItems(items, handbookCategories, t) {
+function resolveBestTrader(item, traders, translateTrader) {
+  const sells = Array.isArray(item.sellToTrader) ? item.sellToTrader : []
+  let best = null
+  for (const offer of sells) {
+    if (!offer || typeof offer.priceRUB !== 'number' || !Number.isFinite(offer.priceRUB)) {
+      continue
+    }
+    if (!best || offer.priceRUB > best.priceRUB) {
+      best = offer
+    }
+  }
+  if (!best) return null
+  const trader = traders[best.trader]
+  if (!trader) return null
+  const translated = translateTrader(trader.name).trim()
+  if (translated && !isUnresolvedKey(translated) && !/Nickname$/i.test(translated)) {
+    return translated
+  }
+  if (typeof trader.normalizedName === 'string' && trader.normalizedName.length > 0) {
+    return trader.normalizedName.charAt(0).toUpperCase() + trader.normalizedName.slice(1)
+  }
+  return null
+}
+
+function buildUsageSets(tasksPayload, craftsPayload, bartersPayload) {
+  const questItems = new Set()
+  const firQuestItems = new Set()
+  const craftItems = new Set()
+  const barterItems = new Set()
+
+  const taskMap = tasksPayload?.data?.tasks ?? {}
+  for (const task of Object.values(taskMap)) {
+    for (const obj of task?.objectives ?? []) {
+      if (!obj || typeof obj !== 'object') continue
+      const objType = obj.type
+      if (objType === 'giveItem' || objType === 'findItem' || objType === 'plantItem') {
+        const ids = Array.isArray(obj.items)
+          ? obj.items
+          : obj.item
+            ? [obj.item]
+            : []
+        for (const id of ids) {
+          if (typeof id !== 'string') continue
+          questItems.add(id)
+          // Keep FiR quest tagging focused on specific named turn-ins rather than 50-item wildcard pools.
+          if (obj.foundInRaid === true && (objType === 'giveItem' || objType === 'findItem') && ids.length <= 5) {
+            firQuestItems.add(id)
+          }
+        }
+      }
+    }
+  }
+
+  const craftMap = craftsPayload?.data ?? {}
+  for (const craft of Object.values(craftMap)) {
+    for (const req of craft?.requiredItems ?? []) {
+      if (typeof req?.item === 'string') craftItems.add(req.item)
+    }
+  }
+
+  const barterMap = bartersPayload?.data ?? {}
+  for (const barter of Object.values(barterMap)) {
+    for (const req of barter?.requiredItems ?? []) {
+      if (typeof req?.item === 'string') barterItems.add(req.item)
+    }
+  }
+
+  return { questItems, firQuestItems, craftItems, barterItems }
+}
+
+function buildFleaItems(items, handbookCategories, t, traders, translateTrader, usageSets) {
   const buckets = {
     Barter: [],
     Meds: [],
@@ -327,6 +397,12 @@ function buildFleaItems(items, handbookCategories, t) {
         width: Math.round(item.width),
         height: Math.round(item.height),
         category,
+        types: Array.isArray(item.types) ? [...new Set(item.types)].sort() : [],
+        bestTrader: resolveBestTrader(item, traders, translateTrader),
+        isQuestItem: usageSets.questItems.has(item.id),
+        isFirQuestItem: usageSets.firQuestItems.has(item.id),
+        isHideoutCraft: usageSets.craftItems.has(item.id),
+        isBarterItem: usageSets.barterItems.has(item.id),
       })
     }
   }
@@ -359,7 +435,7 @@ function isCosmeticVariant(name) {
   )
 }
 
-function buildWeapons(items, itemCategories, t) {
+function buildWeapons(items, itemCategories, t, traders, translateTrader) {
   const candidates = []
 
   for (const item of Object.values(items)) {
@@ -417,6 +493,7 @@ function buildWeapons(items, itemCategories, t) {
         width: Math.round(width),
         height: Math.round(height),
         category,
+        bestTrader: resolveBestTrader(item, traders, translateTrader),
       },
     })
   }
@@ -596,26 +673,55 @@ function summarizeBy(list, key) {
 async function main() {
   const itemsUrl = `${API_BASE}/${GAME_MODE}/items`
   const localeUrl = `${API_BASE}/${GAME_MODE}/items_${LOCALE}`
+  const tradersUrl = `${API_BASE}/${GAME_MODE}/traders`
+  const tradersLocaleUrl = `${API_BASE}/${GAME_MODE}/traders_${LOCALE}`
+  const tasksUrl = `${API_BASE}/${GAME_MODE}/tasks`
+  const craftsUrl = `${API_BASE}/${GAME_MODE}/crafts`
+  const bartersUrl = `${API_BASE}/${GAME_MODE}/barters`
 
-  console.log(`Fetching Tarkov data from ${itemsUrl} (${LOCALE})...`)
-  const [itemsPayload, localePayload] = await Promise.all([
+  console.log(`Fetching Tarkov data from ${API_BASE}/${GAME_MODE}/* (${LOCALE})...`)
+  const [
+    itemsPayload,
+    localePayload,
+    tradersPayload,
+    tradersLocalePayload,
+    tasksPayload,
+    craftsPayload,
+    bartersPayload,
+  ] = await Promise.all([
     fetchJson(itemsUrl),
     fetchJson(localeUrl),
+    fetchJson(tradersUrl),
+    fetchJson(tradersLocaleUrl),
+    fetchJson(tasksUrl),
+    fetchJson(craftsUrl),
+    fetchJson(bartersUrl),
   ])
 
   const items = itemsPayload?.data?.items
   const itemCategories = itemsPayload?.data?.itemCategories
   const handbookCategories = itemsPayload?.data?.handbookCategories
   const dict = localePayload?.data
+  const traders = tradersPayload?.data ?? {}
+  const tradersDict = tradersLocalePayload?.data ?? {}
 
   if (!items || !itemCategories || !handbookCategories || !dict) {
     throw new Error('Unexpected response shape from json.tarkov.dev')
   }
 
   const t = makeTranslator(dict)
+  const translateTrader = makeTranslator(tradersDict)
+  const usageSets = buildUsageSets(tasksPayload, craftsPayload, bartersPayload)
 
-  const fleaItems = buildFleaItems(items, handbookCategories, t)
-  const weapons = buildWeapons(items, itemCategories, t)
+  const fleaItems = buildFleaItems(
+    items,
+    handbookCategories,
+    t,
+    traders,
+    translateTrader,
+    usageSets
+  )
+  const weapons = buildWeapons(items, itemCategories, t, traders, translateTrader)
   const ammo = buildAmmo(items, t)
 
   await mkdir(OUT_DIR, { recursive: true })
@@ -626,8 +732,13 @@ async function main() {
   ])
 
   console.log('\nDataset summary:')
-  console.log(`  fleaItems categories: ${summarizeBy(fleaItems, 'category')}`)
-  console.log(`  weapons categories:   ${summarizeBy(weapons, 'category')}`)
+  console.log(`  fleaItems categories:  ${summarizeBy(fleaItems, 'category')}`)
+  console.log(`  fleaItems bestTrader:  ${summarizeBy(fleaItems, 'bestTrader')}`)
+  console.log(
+    `  fleaItems flags:       quest=${fleaItems.filter((i) => i.isQuestItem).length}, firQuest=${fleaItems.filter((i) => i.isFirQuestItem).length}, craft=${fleaItems.filter((i) => i.isHideoutCraft).length}, barter=${fleaItems.filter((i) => i.isBarterItem).length}`
+  )
+  console.log(`  weapons categories:    ${summarizeBy(weapons, 'category')}`)
+  console.log(`  weapons bestTrader:    ${summarizeBy(weapons, 'bestTrader')}`)
   console.log(`  ammo calibers (${new Set(ammo.map((a) => a.caliber)).size}): ${summarizeBy(ammo, 'caliber')}`)
 }
 

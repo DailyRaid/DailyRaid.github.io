@@ -321,7 +321,10 @@ export function ConnectionsMode({
                 <p className="font-display font-bold text-lg sm:text-xl uppercase tracking-[0.06em] leading-tight">
                   {group.title}
                 </p>
-                <p className="font-mono text-[11px] sm:text-xs font-semibold mt-1 opacity-90 leading-snug">
+                <p className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider mt-0.5 opacity-80">
+                  {group.explanation}
+                </p>
+                <p className="font-mono text-[11px] sm:text-xs font-semibold mt-1.5 opacity-95 leading-snug">
                   {group.cards.map((c) => c.name).join(' · ')}
                 </p>
               </div>

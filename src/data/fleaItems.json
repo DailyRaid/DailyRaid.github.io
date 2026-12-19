@@ -8,7 +8,15 @@
     "weight": 0.22,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5d03794386f77420415576f5",
@@ -19,7 +27,15 @@
     "weight": 43.2,
     "width": 4,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5672cb124bdc2d1a0f8b4568",
@@ -30,7 +46,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5e2af4d286f7746d4159f07a",
@@ -41,7 +65,15 @@
     "weight": 0.14,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "62a09e73af34e73a266d932a",
@@ -52,7 +84,15 @@
     "weight": 0.25,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5bc9c049d4351e44f824d360",
@@ -63,7 +103,15 @@
     "weight": 0.4,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "62a08f4c4f842e1bd12d9d62",
@@ -74,7 +122,15 @@
     "weight": 0.38,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "6ad9cce9e1f879d17605ca33",
@@ -85,7 +141,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "57347c5b245977448d35f6e1",
@@ -96,7 +160,15 @@
     "weight": 0.4,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "59e361e886f774176c10a2a5",
@@ -107,7 +179,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c06779c86f77426e00dd782",
@@ -118,7 +198,15 @@
     "weight": 0.25,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "62a09ee4cf4a99369e262453",
@@ -129,7 +217,15 @@
     "weight": 0.32,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5733279d245977289b77ec24",
@@ -140,7 +236,15 @@
     "weight": 12,
     "width": 3,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c1267ee86f77416ec610f72",
@@ -151,7 +255,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5e2aee0a86f774755a234b62",
@@ -162,7 +274,15 @@
     "weight": 1.7,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5672cb304bdc2dc2088b456a",
@@ -173,7 +293,15 @@
     "weight": 0.08,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5d1b3f2d86f774253763b735",
@@ -184,7 +312,15 @@
     "weight": 0.06,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590a373286f774287540368b",
@@ -195,7 +331,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "59e35de086f7741778269d84",
@@ -206,7 +350,15 @@
     "weight": 1.2,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5d1b2fa286f77425227d1674",
@@ -217,7 +369,15 @@
     "weight": 1.4,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "690c70a2a1461a01d605a1bd",
@@ -228,7 +388,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "63a0b208f444d32d6f03ea1e",
@@ -239,7 +407,15 @@
     "weight": 5.5,
     "width": 2,
     "height": 5,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "6759e61067c8eb5cd10352f1",
@@ -250,7 +426,15 @@
     "weight": 0.1,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "poster"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5e2aedd986f7746d404f3aa4",
@@ -261,7 +445,15 @@
     "weight": 0.043,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5d6fc78386f77449d825f9dc",
@@ -272,7 +464,15 @@
     "weight": 0.6,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5d6fc87386f77449db3db94e",
@@ -283,7 +483,15 @@
     "weight": 0.6,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "590c5a7286f7747884343aea",
@@ -294,7 +502,15 @@
     "weight": 0.6,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5d1b317c86f7742523398392",
@@ -305,7 +521,15 @@
     "weight": 2.3,
     "width": 3,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "68f260d7b84c6e1f8a09cffd",
@@ -316,7 +540,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "69bb4203f94327bc0f0230cd",
@@ -327,7 +559,15 @@
     "weight": 3.6,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "66b37f114410565a8f6789e2",
@@ -338,7 +578,15 @@
     "weight": 0.533,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5734795124597738002c6176",
@@ -349,7 +597,15 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c12613b86f7743bbe2c3f76",
@@ -360,7 +616,15 @@
     "weight": 0.23,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5e2af29386f7746d4159f077",
@@ -371,7 +635,15 @@
     "weight": 0.15,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c0530ee86f774697952d952",
@@ -382,7 +654,15 @@
     "weight": 0.083,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5d1b392c86f77425243e98fe",
@@ -393,7 +673,15 @@
     "weight": 0.09,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "60b0f7057897d47c5b04ab94",
@@ -404,7 +692,15 @@
     "weight": 0.3,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5b4335ba86f7744d2837a264",
@@ -415,7 +711,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "619cc01e0a7c3a1a2731940c",
@@ -426,7 +730,15 @@
     "weight": 0.25,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "6ad9d46e5301ed3de9046687",
@@ -437,7 +749,15 @@
     "weight": 0.1,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "poster"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d40419286f774318526545f",
@@ -448,7 +768,15 @@
     "weight": 0.89,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "61bf7b6302b3924be92fa8c3",
@@ -459,7 +787,15 @@
     "weight": 0.45,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "62a0a16d0b9d3c46de5b6e97",
@@ -470,7 +806,15 @@
     "weight": 0.14,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5d03784a86f774203e7e0c4d",
@@ -481,7 +825,15 @@
     "weight": 0.9,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "69bb43df99f3fda8f1072483",
@@ -492,7 +844,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5bc9c377d4351e3bac12251b",
@@ -503,7 +863,15 @@
     "weight": 0.5,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5af0534a86f7743b6f354284",
@@ -514,7 +882,15 @@
     "weight": 0.067,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "59e35abd86f7741778269d82",
@@ -525,7 +901,15 @@
     "weight": 0.5,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c12688486f77426843c7d32",
@@ -536,7 +920,16 @@
     "weight": 0.35,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter",
+      "specialSlot"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "699f0b877c23862b4b0ee19c",
@@ -547,7 +940,15 @@
     "weight": 0.1,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "poster"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d1b3a5d86f774252167ba22",
@@ -558,7 +959,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c052e6986f7746b207bc3c9",
@@ -569,7 +978,15 @@
     "weight": 1.5,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5af0561e86f7745f5f3ad6ac",
@@ -580,7 +997,15 @@
     "weight": 0.3,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "577e1c9d2459773cd707c525",
@@ -591,7 +1016,15 @@
     "weight": 0.7,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "59fafb5d86f774067a6f2084",
@@ -602,7 +1035,15 @@
     "weight": 5.3,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "57347baf24597738002c6178",
@@ -613,7 +1054,15 @@
     "weight": 0.08,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590a358486f77429692b2790",
@@ -624,7 +1073,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5e2af4a786f7746d3f3c3400",
@@ -635,7 +1092,15 @@
     "weight": 0.09,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "59faf7ca86f7740dbe19f6c2",
@@ -646,7 +1111,15 @@
     "weight": 0.18,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "590c37d286f77443be3d7827",
@@ -657,7 +1130,15 @@
     "weight": 0.23,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "57347c77245977448d35f6e2",
@@ -668,7 +1149,15 @@
     "weight": 0.4,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590c621186f774138d11ea29",
@@ -679,7 +1168,15 @@
     "weight": 0.08,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "61bf7c024770ee6f9c6b8b53",
@@ -690,7 +1187,15 @@
     "weight": 0.25,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "62a0a0bb621468534a797ad5",
@@ -701,7 +1206,15 @@
     "weight": 0.45,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "61bf83814088ec1a363d7097",
@@ -712,7 +1225,15 @@
     "weight": 0.36,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590c35a486f774273531c822",
@@ -723,7 +1244,15 @@
     "weight": 1,
     "width": 1,
     "height": 3,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "590c651286f7741e566b6461",
@@ -734,7 +1263,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "675a1af21474133a0d0bb216",
@@ -745,7 +1282,15 @@
     "weight": 0.1,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "poster"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "590c392f86f77444754deb29",
@@ -756,7 +1301,15 @@
     "weight": 0.04,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5e2af37686f774755a234b65",
@@ -767,7 +1320,15 @@
     "weight": 0.06,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "66b37ea4c5d72b0277488439",
@@ -778,7 +1339,15 @@
     "weight": 0.438,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "590c2e1186f77425357b6124",
@@ -789,7 +1358,15 @@
     "weight": 0.9,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "62a0a124de7ac81993580542",
@@ -800,7 +1377,15 @@
     "weight": 0.27,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5e2af22086f7746d3f3c33fa",
@@ -811,7 +1396,15 @@
     "weight": 0.02,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c052fb986f7746b2101e909",
@@ -822,7 +1415,15 @@
     "weight": 0.5,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590a3d9c86f774385926e510",
@@ -833,7 +1434,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "6ad9cdece1f879d17605ca4c",
@@ -844,7 +1453,15 @@
     "weight": 0.1,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "poster"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "675a1c129422e1708e0e9baa",
@@ -855,7 +1472,15 @@
     "weight": 0.1,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "poster"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d1b385e86f774252167b98a",
@@ -866,7 +1491,15 @@
     "weight": 0.4,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590c5bbd86f774785762df04",
@@ -877,7 +1510,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590c5c9f86f77477c91c36e7",
@@ -888,7 +1529,15 @@
     "weight": 0.6,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5d1c819a86f774771b0acd6c",
@@ -899,7 +1548,15 @@
     "weight": 0.56,
     "width": 2,
     "height": 1,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "6ad9cf0b5394c084310cac90",
@@ -910,7 +1567,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "59e3647686f774176a362507",
@@ -921,7 +1586,15 @@
     "weight": 3,
     "width": 2,
     "height": 2,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "590c346786f77423e50ed342",
@@ -932,7 +1605,15 @@
     "weight": 0.8,
     "width": 1,
     "height": 3,
-    "category": "Barter"
+    "category": "Barter",
+    "types": [
+      "barter"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5c0e53c886f7747fa54205c7",
@@ -943,7 +1624,16 @@
     "weight": 2.8,
     "width": 3,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e51be86f774598e797894",
@@ -954,7 +1644,16 @@
     "weight": 2.8,
     "width": 3,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e5bab86f77461f55ed1f3",
@@ -965,7 +1664,16 @@
     "weight": 3.3,
     "width": 3,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e3eb886f7742015526062",
@@ -976,7 +1684,17 @@
     "weight": 7.1,
     "width": 3,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5aa7e373e5b5b000137b76f0",
@@ -987,7 +1705,16 @@
     "weight": 1.4,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "glasses",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5aafbde786f774389d0cbc0f",
@@ -998,7 +1725,17 @@
     "weight": 0.508,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "barter",
+      "container",
+      "markedOnly"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5ab8dced86f774646209ec87",
@@ -1009,7 +1746,17 @@
     "weight": 2.25,
     "width": 4,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "60b0f988c4449e4cb624c1da",
@@ -1020,7 +1767,15 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "619bdef8c9546643a67df6f6",
@@ -1031,7 +1786,15 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "62a09dd4621468534a797ac7",
@@ -1042,7 +1805,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "67600929bd0a0549d70993f6",
@@ -1053,7 +1824,15 @@
     "weight": 13,
     "width": 4,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "container"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5648a69d4bdc2ded0b8b457b",
@@ -1064,7 +1843,16 @@
     "weight": 1.8,
     "width": 3,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5b44d22286f774172b0c9de8",
@@ -1075,7 +1863,16 @@
     "weight": 3,
     "width": 3,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "60a7acf20c5cb24b01346648",
@@ -1086,7 +1883,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "66b5f22b78bbc0200425f904",
@@ -1097,7 +1902,16 @@
     "weight": 2.2,
     "width": 5,
     "height": 6,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "backpack",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "69413241b1ce1e5fbb09ed0a",
@@ -1108,7 +1922,16 @@
     "weight": 0.012,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "headphones",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "60a3c68c37ea821725773ef5",
@@ -1119,7 +1942,17 @@
     "weight": 6.9,
     "width": 4,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "628b9c7d45122232a872358f",
@@ -1130,7 +1963,17 @@
     "weight": 3.7,
     "width": 4,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6034d0230ca681766b6a0fb5",
@@ -1141,7 +1984,16 @@
     "weight": 0.75,
     "width": 2,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5f5f41f56760b4138443b352",
@@ -1152,7 +2004,16 @@
     "weight": 0.62,
     "width": 3,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6937f02dfd6488bb27024839",
@@ -1163,7 +2024,15 @@
     "weight": 0.35,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d96141523f0ea1b7f2aacab",
@@ -1174,7 +2043,15 @@
     "weight": 0.1,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5bd073a586f7747e6f135799",
@@ -1185,7 +2062,15 @@
     "weight": 0.07,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5f60b85bbdb8e27dee3dc985",
@@ -1196,7 +2081,15 @@
     "weight": 0.68,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5fd4c60f875c30179f5d04c2",
@@ -1207,7 +2100,16 @@
     "weight": 1,
     "width": 3,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "62a09e08de7ac81993580532",
@@ -1218,7 +2120,15 @@
     "weight": 0.28,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5b432c305acfc40019478128",
@@ -1229,7 +2139,15 @@
     "weight": 0.45,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "60363c0c92ec1c31037959f5",
@@ -1240,7 +2158,15 @@
     "weight": 0.6,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "64afd81707e2cf40e903a316",
@@ -1251,7 +2177,16 @@
     "weight": 1.3,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armorPlate",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "62a1b7fbc30cfa1d366af586",
@@ -1262,7 +2197,16 @@
     "weight": 1.4,
     "width": 5,
     "height": 6,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "backpack",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5b432b965acfc47a8774094e",
@@ -1273,7 +2217,16 @@
     "weight": 0.5,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "headphones",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5b44cf1486f77431723e3d05",
@@ -1284,7 +2237,16 @@
     "weight": 8.18,
     "width": 4,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "618aef6d0a5a59657e5f55ee",
@@ -1295,7 +2257,15 @@
     "weight": 0.18,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "62a09e410b9d3c46de5b6e78",
@@ -1306,7 +2276,16 @@
     "weight": 0.06,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "glasses",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "654a4f8bc721968a4404ef18",
@@ -1317,7 +2296,16 @@
     "weight": 1.1,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armorPlate",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "656f664200d62bcd2e024077",
@@ -1328,7 +2316,16 @@
     "weight": 3.4,
     "width": 2,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armorPlate",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5bd073c986f7747f627e796c",
@@ -1339,7 +2336,15 @@
     "weight": 0.2,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "628baf0b967de16aab5a4f36",
@@ -1350,7 +2355,16 @@
     "weight": 1.36,
     "width": 3,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5b432d215acfc4771e1c6624",
@@ -1361,7 +2375,16 @@
     "weight": 0.95,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "helmet",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c127c4486f7745625356c13",
@@ -1372,7 +2395,16 @@
     "weight": 3.94,
     "width": 3,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "container",
+      "markedOnly"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5c0e842486f77443a74d2976",
@@ -1383,7 +2415,16 @@
     "weight": 1.1,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "glasses",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "59fb016586f7746d0d4b423a",
@@ -1394,7 +2435,16 @@
     "weight": 5,
     "width": 3,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "container",
+      "markedOnly"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6759655674aa5e0825040d62",
@@ -1405,7 +2455,15 @@
     "weight": 1,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "61bca7cda0eae612383adf57",
@@ -1416,7 +2474,16 @@
     "weight": 0.8,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "helmet",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "628d0618d1ba6e4fa07ce5a4",
@@ -1427,7 +2494,17 @@
     "weight": 5.1,
     "width": 4,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5f5f41476bdad616ad46d631",
@@ -1438,7 +2515,16 @@
     "weight": 1.9,
     "width": 3,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c1a1cc52e221602b3136e3d",
@@ -1449,7 +2535,16 @@
     "weight": 0.032,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "glasses",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5a16badafcdbcb001865f72d",
@@ -1460,7 +2555,15 @@
     "weight": 1.2,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6033fa48ffd42c541047f728",
@@ -1471,7 +2574,16 @@
     "weight": 0.49,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "headphones",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "66a9f98f3bd5a41b162030f4",
@@ -1482,7 +2594,16 @@
     "weight": 0.7,
     "width": 4,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "backpack",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "628e4e576d783146b124c64d",
@@ -1493,7 +2614,16 @@
     "weight": 0.6,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "headphones",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "66b5f6985891c84aab75ca76",
@@ -1504,7 +2634,16 @@
     "weight": 0.379,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "headphones",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "68bf405779c8186398099017",
@@ -1515,7 +2654,16 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "headphones",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e6a1586f77404597b4965",
@@ -1526,7 +2674,16 @@
     "weight": 1.7,
     "width": 4,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5aa2b9aee5b5b00015693121",
@@ -1537,7 +2694,16 @@
     "weight": 0.08,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "glasses",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d235bb686f77443f4331278",
@@ -1548,7 +2714,16 @@
     "weight": 0.187,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "container",
+      "markedOnly"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "628b9784bcf6e2659e09b8a2",
@@ -1559,7 +2734,17 @@
     "weight": 1.32,
     "width": 3,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armor",
+      "rig",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "66b5f68de98be930d701c00e",
@@ -1570,7 +2755,16 @@
     "weight": 0.34,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "headphones",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5e997f0b86f7741ac73993e2",
@@ -1581,7 +2775,16 @@
     "weight": 1.44,
     "width": 4,
     "height": 4,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "backpack",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "69f9d319c906cd16da03b374",
@@ -1592,7 +2795,15 @@
     "weight": 5,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "container"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5e54f76986f7740366043752",
@@ -1603,7 +2814,15 @@
     "weight": 0.1,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6557458f83942d705f0c4962",
@@ -1614,7 +2833,16 @@
     "weight": 1,
     "width": 1,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "armorPlate",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c06c6a80db834001b735491",
@@ -1625,7 +2853,16 @@
     "weight": 1.5,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "helmet",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "557ff21e4bdc2d89578b4586",
@@ -1636,7 +2873,16 @@
     "weight": 0.05,
     "width": 2,
     "height": 1,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "glasses",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ab8f04f86f774585f4237d8",
@@ -1647,7 +2893,16 @@
     "weight": 0.48,
     "width": 3,
     "height": 3,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "backpack",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5ca20d5986f774331e7c9602",
@@ -1658,7 +2913,16 @@
     "weight": 1,
     "width": 4,
     "height": 5,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "backpack",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "59fb023c86f7746d0d4b423c",
@@ -1669,7 +2933,16 @@
     "weight": 9,
     "width": 5,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "container",
+      "markedOnly"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5a16bb52fcdbcb001a3b00dc",
@@ -1680,7 +2953,15 @@
     "weight": 0.5,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5aa7e4a4e5b5b000137b76f2",
@@ -1691,7 +2972,16 @@
     "weight": 3.7,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "helmet",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5aa7e454e5b5b0214e506fa2",
@@ -1702,7 +2992,16 @@
     "weight": 3.7,
     "width": 2,
     "height": 2,
-    "category": "Gear"
+    "category": "Gear",
+    "types": [
+      "helmet",
+      "wearable"
+    ],
+    "bestTrader": "Ragman",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "67c031b79320f644db06f456",
@@ -1713,7 +3012,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "69bb3ec9f609db77390b0e1a",
@@ -1724,7 +3031,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "69bb3e54d6c67f6265004ab9",
@@ -1735,7 +3050,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "63a397d3af870e651d58e65b",
@@ -1746,7 +3069,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "63a399193901f439517cafb6",
@@ -1757,7 +3088,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "63a39fc0af870e651d58e6ae",
@@ -1768,7 +3107,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6761a6f90575f25e020816a4",
@@ -1779,7 +3126,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "69bb3f278af9f360ee010a7a",
@@ -1790,7 +3145,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "69bb3f7df94327bc0f0230c9",
@@ -1801,7 +3164,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "64ccc1ec1779ad6ba200a137",
@@ -1812,7 +3183,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "63a39c7964283b5e9c56b280",
@@ -1823,7 +3202,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5a0f068686f7745b0d4ea242",
@@ -1834,7 +3221,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "59136a4486f774447a1ed172",
@@ -1845,7 +3240,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "591383f186f7744a4c5edcf3",
@@ -1856,7 +3259,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5938504186f7740991483f30",
@@ -1867,7 +3278,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "59148c8a86f774197930e983",
@@ -1878,7 +3297,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5938603e86f77435642354f4",
@@ -1889,7 +3316,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ad5db3786f7743568421cce",
@@ -1900,7 +3335,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5448ba0b4bdc2d02308b456c",
@@ -1911,7 +3354,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5a0eed4386f77405112912aa",
@@ -1922,7 +3373,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5a0f0f5886f7741c4e32a472",
@@ -1933,7 +3392,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5eff09cd30a7dc22fd1ddfed",
@@ -1944,7 +3411,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5a13ee1986f774794d4c14cd",
@@ -1955,7 +3430,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "61a6444b8c141d68246e2d2f",
@@ -1966,7 +3449,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5efde6b4f5448336730dbd61",
@@ -1977,7 +3468,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ad5d64486f774079b080af8",
@@ -1988,7 +3487,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5e42c81886f7742a01529f57",
@@ -1999,7 +3506,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6761a6ccd9bbb27ad703c48a",
@@ -2010,7 +3525,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ad5cfbd86f7742c825d6104",
@@ -2021,7 +3544,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ad5d20586f77449be26d877",
@@ -2032,7 +3563,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "62987c658081af308d7558c6",
@@ -2043,7 +3582,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d80c66d86f774405611c7d6",
@@ -2054,7 +3601,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d8e0db586f7744450412a42",
@@ -2065,7 +3620,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d8e0e0e86f774321140eb56",
@@ -2076,7 +3639,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d80ccdd86f77474f7575e02",
@@ -2087,7 +3658,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d80cd1a86f77402aa362f42",
@@ -2098,7 +3677,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d80cb3886f77440556dbf09",
@@ -2109,7 +3696,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "62a9cb937377a65d7b070cef",
@@ -2120,7 +3715,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "61aa81fcb225ac1ead7957c3",
@@ -2131,7 +3734,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d08d21286f774736e7c94c3",
@@ -2142,7 +3753,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "63a39fd1c9b3aa4b61683efb",
@@ -2153,7 +3772,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c94bbff86f7747ee735c08f",
@@ -2164,7 +3791,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5c1d0f4986f7744bb01837fa",
@@ -2175,7 +3810,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c1d0c5f86f7744bb2683cf0",
@@ -2186,7 +3829,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5c1e2a1e86f77431ea0ea84c",
@@ -2197,7 +3848,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c1e2d1f86f77431e9280bee",
@@ -2208,7 +3867,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "658199aa38c79576a2569e13",
@@ -2219,7 +3886,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "66acd6702b17692df20144c0",
@@ -2230,7 +3905,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5e42c71586f7747f245e1343",
@@ -2241,7 +3924,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "658199972dc4e60f6d556a2f",
@@ -2252,7 +3943,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "6581998038c79576a2569e11",
@@ -2263,7 +3962,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "62987e26a77ec735f90a2995",
@@ -2274,7 +3981,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "59148f8286f7741b951ea113",
@@ -2285,7 +4000,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "591ae8f986f77406f854be45",
@@ -2296,7 +4019,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": false,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "591afe0186f77431bd616a11",
@@ -2307,7 +4038,15 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Key"
+    "category": "Key",
+    "types": [
+      "keys"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "66507eabf5ddb0818b085b68",
@@ -2318,7 +4057,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ed515c8d380ab312177c0fa",
@@ -2329,7 +4078,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c10c8fd86f7743d7d706df3",
@@ -2340,7 +4099,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "60098ad7c2240c0fe85c570a",
@@ -2351,7 +4120,16 @@
     "weight": 0.8,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5ed515f6915ec335206e4152",
@@ -2362,7 +4140,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5755356824597772cb798962",
@@ -2373,7 +4161,16 @@
     "weight": 0.135,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5af0454c86f7746bf20992e8",
@@ -2384,7 +4181,16 @@
     "weight": 0.22,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "544fb37f4bdc2dee738b4567",
@@ -2395,7 +4201,16 @@
     "weight": 0.01,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "544fb25a4bdc2dfb738b4567",
@@ -2406,7 +4221,16 @@
     "weight": 0.04,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "590c695186f7741e566b64a2",
@@ -2417,7 +4241,16 @@
     "weight": 0.07,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "5e8488fa988a8701445df1e4",
@@ -2428,7 +4261,16 @@
     "weight": 0.043,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "590c661e86f7741e566b646a",
@@ -2439,7 +4281,16 @@
     "weight": 1,
     "width": 2,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "60098af40accd37ef2175f27",
@@ -2450,7 +4301,16 @@
     "weight": 0.08,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5d02778e86f774203e7dedbe",
@@ -2461,7 +4321,17 @@
     "weight": 0.4,
     "width": 2,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions",
+      "specialSlot"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5c0e534186f7747fa1419867",
@@ -2472,7 +4342,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5751a89d24597722aa0e8db0",
@@ -2483,7 +4363,16 @@
     "weight": 0.016,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "590c657e86f77412b013051d",
@@ -2494,7 +4383,16 @@
     "weight": 1.6,
     "width": 2,
     "height": 2,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5af0548586f7743a532b7e99",
@@ -2505,7 +4403,16 @@
     "weight": 0.07,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "590c678286f77426c9660122",
@@ -2516,7 +4423,16 @@
     "weight": 0.5,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "5ed515e03a40a50460332579",
@@ -2527,7 +4443,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ed51652f6c34d2cc26336a1",
@@ -2538,7 +4464,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ed5160a87bb8443d10680b5",
@@ -2549,7 +4485,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "544fb3f34bdc2d03748b456a",
@@ -2560,7 +4506,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": true
   },
   {
     "id": "637b60c3b7afa97bfc3d7001",
@@ -2571,7 +4527,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ed5166ad380ab312177c100",
@@ -2582,7 +4548,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5ed515ece452db0eb56fc028",
@@ -2593,7 +4569,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "637b6251104668754b72f8f9",
@@ -2604,7 +4590,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "637b6179104668754b72f8f5",
@@ -2615,7 +4611,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e530286f7747fa1419862",
@@ -2626,7 +4632,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "544fb45d4bdc2dee738b4568",
@@ -2637,7 +4653,16 @@
     "weight": 0.6,
     "width": 1,
     "height": 2,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e531286f7747fa54205c2",
@@ -2648,7 +4673,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   },
   {
     "id": "637b612fb7afa97bfc3d7005",
@@ -2659,7 +4694,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e531d86f7747fa23f4d42",
@@ -2670,7 +4715,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5fca13ca637ee0341a484f46",
@@ -2681,7 +4736,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5d02797c86f774203f38e30a",
@@ -2692,7 +4757,17 @@
     "weight": 1.2,
     "width": 3,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions",
+      "specialSlot"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "6937ecf8628ee476240c07cb",
@@ -2703,7 +4778,16 @@
     "weight": 0.22,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "637b620db7afa97bfc3d7009",
@@ -2714,7 +4798,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5755383e24597772cb798966",
@@ -2725,7 +4819,16 @@
     "weight": 0.016,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": false,
+    "isBarterItem": true
   },
   {
     "id": "5fca138c2a7b221b2852a5c6",
@@ -2736,7 +4839,17 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": true,
+    "isHideoutCraft": false,
+    "isBarterItem": false
   },
   {
     "id": "5c0e533786f7747fa23f4d47",
@@ -2747,6 +4860,16 @@
     "weight": 0.05,
     "width": 1,
     "height": 1,
-    "category": "Meds"
+    "category": "Meds",
+    "types": [
+      "injectors",
+      "meds",
+      "provisions"
+    ],
+    "bestTrader": "Therapist",
+    "isQuestItem": true,
+    "isFirQuestItem": false,
+    "isHideoutCraft": true,
+    "isBarterItem": false
   }
 ]
