@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { localizedName, localizedShortName, useLang } from '../i18n/LanguageContext'
 import type { GameStatus, ModeStats } from '../types/game'
 import { buildViralShareText } from '../utils/share'
 import {
@@ -14,6 +15,7 @@ import { ResultSummary } from './ResultSummary'
 
 export interface ZoomableIconItem extends SearchableItem {
   category: string
+  categoryRu: string
   source: 'flea' | 'weapon'
 }
 
@@ -54,6 +56,7 @@ export function ZoomedIconGame({
   onShare,
   onOpenModal,
 }: ZoomedIconGameProps) {
+  const { lang, t } = useLang()
   const [imgFailed, setImgFailed] = useState(false)
 
   const itemById = useMemo(
@@ -86,7 +89,7 @@ export function ZoomedIconGame({
   const shareText = useMemo(
     () =>
       buildViralShareText({
-        modeLabel: 'Zoomed Icon',
+        modeLabel: t.modes.zoomed.label,
         dayNumber,
         utcDate,
         attemptsUsed: guessedItems.length,
@@ -95,8 +98,10 @@ export function ZoomedIconGame({
         isEndless,
         currentStreak: stats.currentStreak,
         emojiGrid,
+        endlessLabel: t.share.endless,
+        streakLabel: t.share.streak(stats.currentStreak),
       }),
-    [dayNumber, utcDate, guessedItems.length, isWon, isEndless, stats.currentStreak, emojiGrid]
+    [t, dayNumber, utcDate, guessedItems.length, isWon, isEndless, stats.currentStreak, emojiGrid]
   )
 
   const handleSelect = (item: ZoomableIconItem) => {
@@ -117,10 +122,10 @@ export function ZoomedIconGame({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-              Flea items and weapons
+              {t.zoom.eyebrow}
             </p>
             <h3 className="font-display font-bold text-xl uppercase tracking-wide text-eft-text">
-              Guess the item
+              {t.zoom.heading}
             </h3>
           </div>
 
@@ -132,11 +137,11 @@ export function ZoomedIconGame({
                   : 'bg-eft-accent-muted border-eft-border-accent text-eft-accent-bright'
               }`}
             >
-              <span className="stat-mono">{zoomStage.zoomPercent}%</span> Zoom
-              {zoomStage.filterActive ? ' · Filtered' : ' · Clear'}
+              <span className="stat-mono">{t.zoom.zoomLabel(zoomStage.zoomPercent)}</span>
+              {zoomStage.filterActive ? ` · ${t.zoom.filtered}` : ` · ${t.zoom.clearState}`}
             </span>
             <span className="px-2.5 py-1 rounded-sm bg-eft-bg-deep border border-eft-border font-mono text-[11px]">
-              <span className="text-eft-text-muted uppercase mr-1">Left</span>
+              <span className="text-eft-text-muted uppercase mr-1">{t.common.left}</span>
               <span
                 className={`stat-mono font-semibold ${
                   attemptsLeft <= 1 && !isFinished
@@ -165,13 +170,13 @@ export function ZoomedIconGame({
             {imgFailed ? (
               <div className="h-full w-full flex items-center justify-center p-4 text-center">
                 <span className="font-mono text-xs uppercase tracking-widest text-eft-text-muted">
-                  Icon unavailable
+                  {t.zoom.iconUnavailable}
                 </span>
               </div>
             ) : (
               <img
                 src={target.iconLink}
-                alt={isFinished ? target.name : 'Zoomed mystery item'}
+                alt={isFinished ? localizedName(target, lang) : 'Zoomed mystery item'}
                 draggable={false}
                 onError={() => setImgFailed(true)}
                 className="relative h-full w-full object-contain p-3 select-none pointer-events-none"
@@ -221,8 +226,8 @@ export function ZoomedIconGame({
             <ItemSearch
               items={items}
               excludedIds={excludedIds}
-              placeholder="Search any Flea item or weapon..."
-              ariaLabel="Search items and weapons"
+              placeholder={t.search.zoomPlaceholder}
+              ariaLabel={t.search.zoomAria}
               onSelect={handleSelect}
             />
           </div>
@@ -235,14 +240,14 @@ export function ZoomedIconGame({
           won={isWon}
           attemptsUsed={guessedItems.length}
           maxAttempts={MAX_ZOOMED_ATTEMPTS}
-          revealLabel="Identified Target"
-          revealValue={target.name}
-          revealSubtext={`${target.category} · ${target.source === 'weapon' ? 'Weapon' : 'Flea Item'}`}
+          revealLabel={t.zoom.revealLabel}
+          revealValue={localizedName(target, lang)}
+          revealSubtext={`${lang === 'ru' ? target.categoryRu : target.category} · ${target.source === 'weapon' ? t.zoom.weaponSource : t.zoom.fleaSource}`}
           shareText={shareText}
           countdown={countdown}
           isEndless={isEndless}
           stats={stats}
-          nextButtonLabel="Next Random Icon"
+          nextButtonLabel={t.modes.zoomed.nextEndlessLabel}
           nextUnfinishedLabel={nextUnfinishedLabel}
           onNextUnfinished={onNextUnfinished}
           onNextEndless={onNextEndless}
@@ -254,13 +259,13 @@ export function ZoomedIconGame({
       {/* Guess history list */}
       <section className="tactical-card rounded-sm p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-eft-text-muted px-1">
-          <span>Guess History</span>
-          <span>Status</span>
+          <span>{t.common.guessHistory}</span>
+          <span>{t.common.status}</span>
         </div>
 
         {guessedItems.length === 0 ? (
           <div className="py-6 text-center text-sm text-eft-text-secondary">
-            No guesses yet. Zoom pulls back after each miss; filters turn off on guess 4.
+            {t.zoom.emptyHint}
           </div>
         ) : (
           <div className="space-y-2">
@@ -288,10 +293,10 @@ export function ZoomedIconGame({
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-eft-text truncate">
-                        {item.shortName}
+                        {localizedShortName(item, lang)}
                       </p>
                       <p className="text-[11px] text-eft-text-secondary truncate">
-                        {item.name}
+                        {localizedName(item, lang)}
                       </p>
                     </div>
                   </div>
@@ -305,10 +310,10 @@ export function ZoomedIconGame({
                   >
                     {matched ? (
                       <>
-                        <CheckIcon className="w-3 h-3" /> Match
+                        <CheckIcon className="w-3 h-3" /> {t.common.match}
                       </>
                     ) : (
-                      'Miss'
+                      t.common.miss
                     )}
                   </span>
                 </div>

@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
+import { localizedCategory, localizedName, localizedShortName, useLang } from '../i18n/LanguageContext'
 import type { GameStatus, ModeStats } from '../types/game'
 import type { FleaItem } from '../types/tarkov'
 import {
@@ -43,33 +44,35 @@ const QUICK_ADJUSTMENTS = [
 ] as const
 
 function ProximityBadge({ result }: { result: FleaGuessResult }) {
+  const { t } = useLang()
   if (result.proximity === 'win') {
     return (
       <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-sm border border-eft-correct bg-eft-correct-bg text-eft-correct font-mono text-[11px] font-bold uppercase tracking-wider min-w-[78px]">
-        WIN
+        {t.flea.badgeWin}
       </span>
     )
   }
   if (result.proximity === 'close') {
     return (
       <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-sm border border-eft-partial bg-eft-partial-bg text-eft-partial font-mono text-[11px] font-bold uppercase tracking-wider min-w-[78px]">
-        Close
+        {t.flea.badgeClose}
       </span>
     )
   }
   return (
     <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-sm border border-eft-wrong bg-eft-wrong-bg text-eft-wrong font-mono text-[11px] font-bold uppercase tracking-wider min-w-[78px]">
-      Far
+      {t.flea.badgeFar}
     </span>
   )
 }
 
 function DirectionLabel({ result }: { result: FleaGuessResult }) {
+  const { t } = useLang()
   if (result.direction === 'higher') {
     return (
       <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-eft-accent-bright">
         <ArrowUpIcon className="w-3.5 h-3.5" />
-        <span>Higher</span>
+        <span>{t.common.higher}</span>
       </span>
     )
   }
@@ -77,14 +80,14 @@ function DirectionLabel({ result }: { result: FleaGuessResult }) {
     return (
       <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-eft-info">
         <ArrowDownIcon className="w-3.5 h-3.5" />
-        <span>Lower</span>
+        <span>{t.common.lower}</span>
       </span>
     )
   }
   return (
     <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-eft-correct">
       <CheckIcon className="w-3.5 h-3.5" />
-      <span>Exact</span>
+      <span>{t.common.exact}</span>
     </span>
   )
 }
@@ -106,9 +109,13 @@ export function FleaPriceGame({
   onShare,
   onOpenModal,
 }: FleaPriceGameProps) {
+  const { lang, t } = useLang()
   const [inputValue, setInputValue] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [imgFailed, setImgFailed] = useState(false)
+  const targetName = localizedName(target, lang)
+  const targetShort = localizedShortName(target, lang)
+  const targetCategory = localizedCategory(target, lang)
 
   const results = useMemo<FleaGuessResult[]>(() => {
     return guesses
@@ -132,7 +139,7 @@ export function FleaPriceGame({
   const shareText = useMemo(
     () =>
       buildViralShareText({
-        modeLabel: 'Flea Price',
+        modeLabel: t.modes.flea.label,
         dayNumber,
         utcDate,
         attemptsUsed: results.length,
@@ -141,8 +148,10 @@ export function FleaPriceGame({
         isEndless,
         currentStreak: stats.currentStreak,
         emojiGrid: buildFleaEmojiGrid(results),
+        endlessLabel: t.share.endless,
+        streakLabel: t.share.streak(stats.currentStreak),
       }),
-    [dayNumber, utcDate, results, isWon, isEndless, stats.currentStreak]
+    [t, dayNumber, utcDate, results, isWon, isEndless, stats.currentStreak]
   )
 
   const handleInputChange = (raw: string) => {
@@ -162,7 +171,7 @@ export function FleaPriceGame({
 
     const value = parseRubInput(inputValue)
     if (value === null) {
-      setError('Enter a valid price in roubles (at least ₽1).')
+      setError(t.flea.invalidPrice)
       return
     }
 
@@ -199,12 +208,12 @@ export function FleaPriceGame({
             />
             {imgFailed ? (
               <span className="relative font-mono text-xs uppercase tracking-widest text-eft-text-muted text-center px-2">
-                {target.shortName}
+                {targetShort}
               </span>
             ) : (
               <img
                 src={target.iconLink}
-                alt={target.name}
+                alt={targetName}
                 onError={() => setImgFailed(true)}
                 className="relative max-h-full max-w-full object-contain"
               />
@@ -215,24 +224,24 @@ export function FleaPriceGame({
           <div className="flex-1 min-w-0 w-full text-center sm:text-left space-y-3">
             <div className="space-y-1">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-                24h Avg Flea Price
+                {t.flea.eyebrow}
               </p>
               <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight text-eft-text">
-                {target.name}
+                {targetName}
               </h3>
             </div>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
               <div className="px-3 py-1.5 rounded-sm bg-eft-bg-deep border border-eft-border text-xs font-mono">
                 <span className="text-eft-text-muted uppercase tracking-wider mr-1.5">
-                  Category
+                  {t.flea.category}
                 </span>
-                <span className="text-eft-text font-semibold">{target.category}</span>
+                <span className="text-eft-text font-semibold">{targetCategory}</span>
               </div>
 
               <div className="px-3 py-1.5 rounded-sm bg-eft-bg-deep border border-eft-border text-xs font-mono">
                 <span className="text-eft-text-muted uppercase tracking-wider mr-1.5">
-                  Weight
+                  {t.flea.weight}
                 </span>
                 <span className="stat-mono text-eft-text font-semibold">
                   {target.weight.toFixed(target.weight < 0.1 ? 3 : 2)} kg
@@ -241,7 +250,7 @@ export function FleaPriceGame({
 
               <div className="px-3 py-1.5 rounded-sm bg-eft-bg-deep border border-eft-border text-xs font-mono">
                 <span className="text-eft-text-muted uppercase tracking-wider mr-1.5">
-                  Tries Left
+                  {t.common.triesLeft}
                 </span>
                 <span
                   className={`stat-mono font-semibold ${
@@ -256,10 +265,10 @@ export function FleaPriceGame({
             </div>
 
             <p className="text-xs text-eft-text-muted font-mono">
-              Proximity key:{' '}
-              <span className="text-eft-correct">WIN ≤5%</span> ·{' '}
-              <span className="text-eft-partial">Close ≤20%</span> ·{' '}
-              <span className="text-eft-wrong">Far &gt;20%</span>
+              {t.flea.proximityKey}{' '}
+              <span className="text-eft-correct">{t.flea.winKey}</span> ·{' '}
+              <span className="text-eft-partial">{t.flea.closeKey}</span> ·{' '}
+              <span className="text-eft-wrong">{t.flea.farKey}</span>
             </p>
           </div>
         </div>
@@ -283,7 +292,7 @@ export function FleaPriceGame({
                 value={inputValue}
                 onChange={(e) => handleInputChange(e.target.value)}
                 placeholder="45,000"
-                aria-label="Guess item price in roubles"
+                aria-label={t.flea.priceAria}
                 className="w-full h-12 pl-9 pr-16 rounded-sm bg-eft-bg-deep border border-eft-border-strong focus:border-eft-accent focus:outline-none stat-mono text-lg font-semibold text-eft-text placeholder:text-eft-text-muted/60 transition-colors"
               />
               {inputValue && (
@@ -295,7 +304,7 @@ export function FleaPriceGame({
                   }}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-sm text-[10px] font-mono uppercase tracking-wider text-eft-text-muted hover:text-eft-text hover:bg-eft-card transition-colors cursor-pointer"
                 >
-                  Clear
+                  {t.common.clear}
                 </button>
               )}
             </div>
@@ -304,14 +313,14 @@ export function FleaPriceGame({
               type="submit"
               className="h-12 px-6 rounded-sm border border-eft-border-accent bg-eft-accent-muted hover:bg-eft-accent/25 text-eft-accent-bright font-display font-bold text-base uppercase tracking-[0.12em] transition-colors cursor-pointer shrink-0"
             >
-              Submit Guess
+              {t.flea.submitGuess}
             </button>
           </form>
 
           {/* Quick +/- adjustment buttons */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-eft-text-muted mr-1">
-              Adjust
+              {t.flea.adjust}
             </span>
             {QUICK_ADJUSTMENTS.map((adj) => {
               const isPositive = adj.delta > 0
@@ -346,18 +355,18 @@ export function FleaPriceGame({
           won={isWon}
           attemptsUsed={results.length}
           maxAttempts={MAX_FLEA_ATTEMPTS}
-          revealLabel="Exact 24h Avg Price"
+          revealLabel={t.flea.revealLabel}
           revealValue={`₽${formatRub(target.avg24hPrice)}`}
           revealSubtext={
             closestGuess
-              ? `Best guess: ${(closestGuess.percentOff * 100).toFixed(1)}% off`
+              ? t.flea.bestGuess((closestGuess.percentOff * 100).toFixed(1))
               : undefined
           }
           shareText={shareText}
           countdown={countdown}
           isEndless={isEndless}
           stats={stats}
-          nextButtonLabel="Next Random Item"
+          nextButtonLabel={t.modes.flea.nextEndlessLabel}
           nextUnfinishedLabel={nextUnfinishedLabel}
           onNextUnfinished={onNextUnfinished}
           onNextEndless={onNextEndless}
@@ -369,10 +378,10 @@ export function FleaPriceGame({
       {/* 6-row guess ledger */}
       <section className="tactical-card rounded-sm p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-eft-text-muted px-2">
-          <span>Guess History</span>
+          <span>{t.common.guessHistory}</span>
           <div className="hidden sm:flex items-center gap-12 pr-2">
-            <span>Direction</span>
-            <span>Proximity</span>
+            <span>{t.flea.direction}</span>
+            <span>{t.flea.proximity}</span>
           </div>
         </div>
 

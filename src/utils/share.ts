@@ -11,6 +11,8 @@ export interface ViralShareOptions {
   currentStreak: number
   emojiGrid: string
   scoreText?: string
+  endlessLabel?: string
+  streakLabel?: string
   url?: string
 }
 
@@ -26,8 +28,9 @@ export function buildViralShareText(options: ViralShareOptions): string {
   const score =
     options.scoreText ?? `${options.won ? options.attemptsUsed : 'X'}/${options.maxAttempts}`
   const datePart = !options.isEndless && options.utcDate ? ` (${options.utcDate})` : ''
+  const endlessTag = options.endlessLabel ?? 'Endless'
   const header = options.isEndless
-    ? `DAILYRAID · ${options.modeLabel} (Endless) ${score}`
+    ? `DAILYRAID · ${options.modeLabel} (${endlessTag}) ${score}`
     : `DAILYRAID #${options.dayNumber} · ${options.modeLabel}${datePart} ${score}`
 
   const lines = [header]
@@ -35,7 +38,7 @@ export function buildViralShareText(options: ViralShareOptions): string {
     const safeStreak = Number.isFinite(options.currentStreak)
       ? Math.max(0, Math.floor(options.currentStreak))
       : 0
-    lines.push(`Streak: ${safeStreak}`)
+    lines.push(options.streakLabel ?? `Streak: ${safeStreak}`)
   }
   if (options.emojiGrid.trim()) {
     lines.push('', options.emojiGrid.trim())

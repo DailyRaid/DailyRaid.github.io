@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { localizedName, localizedShortName, useLang } from '../i18n/LanguageContext'
 import type { GameStatus, ModeStats } from '../types/game'
 import {
   CONNECTIONS_GROUP_SIZE,
@@ -61,6 +62,7 @@ export function ConnectionsMode({
   onShare,
   onOpenModal,
 }: ConnectionsModeProps) {
+  const { lang, t } = useLang()
   const evalState = useMemo(
     () => evaluateConnectionsState(puzzle, rawGuesses),
     [puzzle, rawGuesses]
@@ -197,8 +199,11 @@ export function ConnectionsMode({
         isEndless,
         currentStreak: stats.currentStreak,
         emojiGrid: evalState.emojiGrid,
+        modeLabel: t.modes.connections.label,
+        endlessLabel: t.share.endless,
+        streakLabel: t.share.streak(stats.currentStreak),
       }),
-    [dayNumber, utcDate, isEndless, stats.currentStreak, evalState.emojiGrid]
+    [t, dayNumber, utcDate, isEndless, stats.currentStreak, evalState.emojiGrid]
   )
 
   const handleToggleCard = (cardId: string) => {
@@ -230,7 +235,7 @@ export function ConnectionsMode({
 
     const sortedKey = encodeConnectionsGuess(selectedIds)
     if (evalState.submittedKeys.has(sortedKey)) {
-      showFeedback('Already guessed')
+      showFeedback(t.connections.alreadyGuessed)
       return
     }
 
@@ -253,7 +258,7 @@ export function ConnectionsMode({
     } else {
       triggerShake(selectedIds)
       if (isOneAway) {
-        showFeedback('One away...')
+        showFeedback(t.connections.oneAway)
       }
       // If this mistake empties the remaining attempts, clear selection so remaining banners reveal cleanly.
       if (evalState.mistakesLeft <= 1) {
@@ -282,10 +287,10 @@ export function ConnectionsMode({
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-eft-border">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-              Find 4 Groups of 4
+              {t.connections.eyebrow}
             </p>
             <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-eft-text">
-              Intel Grid
+              {t.connections.title}
             </h3>
           </div>
 
@@ -300,7 +305,7 @@ export function ConnectionsMode({
               </span>
             )}
             <span className="px-2 py-1 rounded-sm border border-eft-border bg-eft-bg-deep font-mono text-[11px] uppercase tracking-wider text-eft-text-secondary">
-              {revealedGroups.length}/4 Groups
+              {t.connections.groupsCount(revealedGroups.length)}
             </span>
           </div>
         </div>
@@ -319,13 +324,13 @@ export function ConnectionsMode({
                 className="conn-pop w-full rounded-sm px-4 py-3 text-center"
               >
                 <p className="font-display font-bold text-lg sm:text-xl uppercase tracking-[0.06em] leading-tight">
-                  {group.title}
+                  {lang === 'ru' ? group.titleRu : group.title}
                 </p>
                 <p className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider mt-0.5 opacity-80">
-                  {group.explanation}
+                  {lang === 'ru' ? group.explanationRu : group.explanation}
                 </p>
                 <p className="font-mono text-[11px] sm:text-xs font-semibold mt-1.5 opacity-95 leading-snug">
-                  {group.cards.map((c) => c.name).join(' · ')}
+                  {group.cards.map((c) => localizedName(c, lang)).join(' · ')}
                 </p>
               </div>
             )
@@ -337,6 +342,8 @@ export function ConnectionsMode({
                 const isSelected = selectedIds.includes(card.id)
                 const isShaking = shakeIds.has(card.id)
                 const imgFailed = failedImages.has(card.id)
+                const displayName = localizedName(card, lang)
+                const displayShort = localizedShortName(card, lang)
 
                 return (
                   <button
@@ -345,7 +352,7 @@ export function ConnectionsMode({
                     disabled={isBoardLocked}
                     onClick={() => handleToggleCard(card.id)}
                     aria-pressed={isSelected}
-                    title={card.name}
+                    title={displayName}
                     style={
                       isSelected
                         ? {
@@ -366,12 +373,12 @@ export function ConnectionsMode({
                     <div className="h-9 sm:h-11 w-full flex items-center justify-center">
                       {imgFailed ? (
                         <span className="font-mono text-[10px] uppercase tracking-wider text-eft-text-muted">
-                          {card.shortName.slice(0, 4)}
+                          {displayShort.slice(0, 4)}
                         </span>
                       ) : (
                         <img
                           src={card.iconLink}
-                          alt={card.name}
+                          alt={displayName}
                           draggable={false}
                           onError={() => markImageFailed(card.id)}
                           className="max-h-full max-w-[90%] object-contain pointer-events-none"
@@ -379,7 +386,7 @@ export function ConnectionsMode({
                       )}
                     </div>
                     <span className="font-mono text-[10px] sm:text-[11px] font-bold leading-tight tracking-tight line-clamp-2 w-full">
-                      {card.shortName}
+                      {displayShort}
                     </span>
                   </button>
                 )
@@ -393,7 +400,7 @@ export function ConnectionsMode({
           {/* Mistakes Remaining dots */}
           <div className="flex items-center gap-2.5">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-eft-text-secondary">
-              Mistakes Remaining
+              {t.connections.mistakesRemaining}
             </span>
             <div
               className="flex items-center gap-1.5"
@@ -423,7 +430,7 @@ export function ConnectionsMode({
                 onClick={handleShuffle}
                 className="h-9 px-3.5 rounded-sm border border-eft-border-strong bg-eft-bg-deep hover:border-eft-accent text-eft-text-secondary hover:text-eft-text font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
-                Shuffle
+                {t.connections.shuffle}
               </button>
               <button
                 type="button"
@@ -435,7 +442,7 @@ export function ConnectionsMode({
                     : 'border-eft-border bg-eft-bg-deep/50 text-eft-text-muted/50 cursor-not-allowed'
                 }`}
               >
-                Deselect All
+                {t.connections.deselectAll}
               </button>
               <button
                 type="button"
@@ -447,7 +454,7 @@ export function ConnectionsMode({
                     : 'border-eft-border bg-eft-bg-deep text-eft-text-muted/50 cursor-not-allowed'
                 }`}
               >
-                Submit
+                {t.connections.submit}
               </button>
             </div>
           )}
@@ -463,18 +470,18 @@ export function ConnectionsMode({
           headline={
             isWon
               ? evalState.mistakesUsed === 0
-                ? 'Solved, 0 mistakes'
-                : `Solved, ${evalState.mistakesUsed} ${evalState.mistakesUsed === 1 ? 'mistake' : 'mistakes'}`
-              : 'Out of mistakes'
+                ? t.connections.headlinePerfect
+                : t.connections.headlineWon(evalState.mistakesUsed)
+              : t.connections.headlineLost
           }
-          revealLabel="Solved Groups"
+          revealLabel={t.connections.revealLabel}
           revealValue={`${evalState.solvedGroups.length}/4`}
-          revealSubtext={`${evalState.mistakesUsed}/${MAX_CONNECTIONS_MISTAKES} mistakes used`}
+          revealSubtext={t.connections.mistakesUsed(evalState.mistakesUsed, MAX_CONNECTIONS_MISTAKES)}
           shareText={shareText}
           countdown={countdown}
           isEndless={isEndless}
           stats={stats}
-          nextButtonLabel="Next Random Grid"
+          nextButtonLabel={t.modes.connections.nextEndlessLabel}
           nextUnfinishedLabel={nextUnfinishedLabel}
           onNextUnfinished={onNextUnfinished}
           onNextEndless={onNextEndless}
@@ -487,7 +494,7 @@ export function ConnectionsMode({
       {evalState.guesses.length > 0 && (
         <section className="tactical-card rounded-sm p-4 space-y-2.5">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-eft-text-muted">
-            Guess History
+            {t.common.guessHistory}
           </p>
           <div className="flex flex-wrap gap-2">
             {evalState.guesses.map((guess, idx) => (
@@ -501,7 +508,7 @@ export function ConnectionsMode({
                 <span className="tracking-wider text-sm leading-none">{guess.emojis}</span>
                 {guess.isOneAway && (
                   <span className="text-[10px] uppercase tracking-wider text-eft-partial">
-                    1 away
+                    {t.connections.oneAwayShort}
                   </span>
                 )}
               </div>

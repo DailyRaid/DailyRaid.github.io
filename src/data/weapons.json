@@ -2,7 +2,9 @@
   {
     "id": "5c07c60e0db834002330051f",
     "name": "ADAR 2-15 5.56x45 carbine",
+    "nameRu": "Карабин ADAR 2-15 5.56x45",
     "shortName": "ADAR 2-15",
+    "shortNameRu": "ADAR 2-15",
     "iconLink": "https://assets.tarkov.dev/5c10fcb186f774533e5529ab-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 800,
@@ -11,12 +13,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5d43021ca4b9362eab4b5e25",
     "name": "Lone Star TX-15 DML 5.56x45 carbine",
+    "nameRu": "Карабин Lone Star TX-15 DML 5.56x45",
     "shortName": "TX-15 DML",
+    "shortNameRu": "TX-15 DML",
     "iconLink": "https://assets.tarkov.dev/5d4d617f86f77449c463d107-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 800,
@@ -25,12 +31,34 @@
     "width": 6,
     "height": 2,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
+  },
+  {
+    "id": "587e02ff24597743df3deaeb",
+    "name": "Molot Arms Simonov OP-SKS 7.62x39 carbine",
+    "nameRu": "Самозарядный карабин Симонова Молот СКС 7.62x39 Охотничье-Промысловый",
+    "shortName": "OP-SKS",
+    "shortNameRu": "ОП-СКС",
+    "iconLink": "https://assets.tarkov.dev/59dcdbb386f77417b03f350d-icon.webp",
+    "caliber": "7.62x39mm",
+    "fireRate": 40,
+    "ergonomics": 37,
+    "weight": 3.793,
+    "width": 5,
+    "height": 1,
+    "category": "Assault Carbine",
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5c501a4d2e221602b412b540",
     "name": "Molot Arms VPO-101 Vepr-Hunter 7.62x51 carbine",
+    "nameRu": "Карабин Молот ВПО-101 \"Вепрь-Хантер\" 7.62x51",
     "shortName": "VPO-101",
+    "shortNameRu": "ВПО-101 \"Вепрь-Хантер\"",
     "iconLink": "https://assets.tarkov.dev/5c98bf9186f7740cf708c509-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 600,
@@ -39,12 +67,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "59e6152586f77473dc057aa1",
     "name": "Molot Arms VPO-136 Vepr-KM 7.62x39 carbine",
+    "nameRu": "Карабин Молот ВПО-136 \"Вепрь-КМ\" 7.62x39",
     "shortName": "VPO-136",
+    "shortNameRu": "ВПО-136",
     "iconLink": "https://assets.tarkov.dev/59ef24b986f77439987b8762-icon.webp",
     "caliber": "7.62x39mm",
     "fireRate": 600,
@@ -53,12 +85,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "628b5638ad252a16da6dd245",
     "name": "SAG AK-545 5.45x39 carbine",
+    "nameRu": "Карабин SAG АК-545 5.45x39",
     "shortName": "AK-545",
+    "shortNameRu": "АК-545",
     "iconLink": "https://assets.tarkov.dev/62971cf67af74c3ff577954b-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 650,
@@ -67,12 +103,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "628b9c37a733087d0d7fe84b",
     "name": "SAG AK-545 Short 5.45x39 carbine",
+    "nameRu": "Карабин SAG АК-545 Укороченный 5.45x39",
     "shortName": "AK-545 Short",
+    "shortNameRu": "АК-545 Кор.",
     "iconLink": "https://assets.tarkov.dev/629711787af74c3ff577951d-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 650,
@@ -81,12 +121,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "59f9cabd86f7743a10721f46",
     "name": "Saiga-9 9x19 carbine",
+    "nameRu": "Карабин Сайга-9 9x19",
     "shortName": "Saiga-9",
+    "shortNameRu": "Сайга-9",
     "iconLink": "https://assets.tarkov.dev/5a13df5286f774032f5454a0-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 650,
@@ -95,26 +139,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
-  },
-  {
-    "id": "643ea5b23db6f9f57107d9fd",
-    "name": "Tokarev SVT-40 7.62x54R rifle",
-    "shortName": "SVT-40",
-    "iconLink": "https://assets.tarkov.dev/64c151f83319a1cf380c4df7-icon.webp",
-    "caliber": "7.62x54mmR",
-    "fireRate": 50,
-    "ergonomics": 26,
-    "weight": 4.155,
-    "width": 6,
-    "height": 1,
-    "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "574d967124597745970e7c94",
     "name": "TOZ Simonov SKS 7.62x39 carbine",
+    "nameRu": "Самозарядный карабин Симонова ТОЗ СКС 7.62x39",
     "shortName": "SKS",
+    "shortNameRu": "СКС",
     "iconLink": "https://assets.tarkov.dev/58dffce486f77409f40f8162-icon.webp",
     "caliber": "7.62x39mm",
     "fireRate": 40,
@@ -123,12 +157,16 @@
     "width": 5,
     "height": 1,
     "category": "Assault Carbine",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовой карабин",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "674d6121c09f69dfb201a888",
     "name": "Aklys Defense Velociraptor .300 Blackout assault rifle",
+    "nameRu": "Автомат Aklys Defense Velociraptor .300 Blackout",
     "shortName": "Velociraptor",
+    "shortNameRu": "Velociraptor",
     "iconLink": "https://assets.tarkov.dev/675ff11da6335de2280d492a-icon.webp",
     "caliber": ".300 Blackout",
     "fireRate": 600,
@@ -137,26 +175,34 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
-    "id": "606587252535c57a13424cfd",
-    "name": "CMMG Mk47 Mutant 7.62x39 assault rifle",
-    "shortName": "Mk47",
-    "iconLink": "https://assets.tarkov.dev/60b7d76e2a3c79100f1979de-icon.webp",
-    "caliber": "7.62x39mm",
-    "fireRate": 650,
-    "ergonomics": 69,
-    "weight": 2.322,
-    "width": 4,
+    "id": "68a6399922b1e0bd360afe56",
+    "name": "Colt M16A2 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка Colt M16A2 5.56x45",
+    "shortName": "M16A2",
+    "shortNameRu": "M16A2",
+    "iconLink": "https://assets.tarkov.dev/68d669b220029562570c587a-icon.webp",
+    "caliber": "5.56x45mm NATO",
+    "fireRate": 800,
+    "ergonomics": 33,
+    "weight": 3.351,
+    "width": 6,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5447a9cd4bdc2dbd208b4567",
     "name": "Colt M4A1 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка Colt M4A1 5.56x45",
     "shortName": "M4A1",
+    "shortNameRu": "M4A1",
     "iconLink": "https://assets.tarkov.dev/5af08cf886f774223c269184-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 800,
@@ -165,12 +211,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "68c16b9ab6b75a8a480520a6",
     "name": "Custom Guns NL545 (DI) 5.45x39 assault rifle",
+    "nameRu": "Штурмовая винтовка CGNL NL545 (DI) 5.45x39",
     "shortName": "NL545 DI",
+    "shortNameRu": "NL545 DI",
     "iconLink": "https://assets.tarkov.dev/68d66850cc802b243f0627a9-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 800,
@@ -179,12 +229,34 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
+  },
+  {
+    "id": "68c2940aecc41cc5490bd40e",
+    "name": "Custom Guns NL545 (GP) 5.45x39 assault rifle",
+    "nameRu": "Штурмовая винтовка CGNL NL545 (GP) 5.45x39",
+    "shortName": "NL545 GP",
+    "shortNameRu": "NL545 GP",
+    "iconLink": "https://assets.tarkov.dev/68d6662644990caf770b8a2e-icon.webp",
+    "caliber": "5.45x39mm",
+    "fireRate": 850,
+    "ergonomics": 57,
+    "weight": 3.012,
+    "width": 5,
+    "height": 2,
+    "category": "Assault Rifle",
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5c488a752e221602b412af63",
     "name": "Desert Tech MDR 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка Desert Tech MDR 5.56x45",
     "shortName": "MDR",
+    "shortNameRu": "MDR",
     "iconLink": "https://assets.tarkov.dev/5c98bd7386f7740cfb15654e-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 650,
@@ -193,12 +265,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5b0bbe4e5acfc40dc528a72d",
     "name": "DS Arms SA58 7.62x51 assault rifle",
+    "nameRu": "Штурмовая винтовка DS Arms SA58 7.62x51",
     "shortName": "SA58",
+    "shortNameRu": "SA58",
     "iconLink": "https://assets.tarkov.dev/5b439b5686f77428bd137424-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 700,
@@ -207,12 +283,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "676176d362e0497044079f4c",
     "name": "FN SCAR-H X-17 7.62x51 assault rifle",
+    "nameRu": "Штурмовая винтовка FN SCAR-H \"X-17\" 7.62x51",
     "shortName": "X-17",
+    "shortNameRu": "X-17",
     "iconLink": "https://assets.tarkov.dev/707265736574000000000002-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 600,
@@ -221,12 +301,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "6184055050224f204c1da540",
     "name": "FN SCAR-L 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка FN SCAR-L 5.56x45",
     "shortName": "Mk 16",
+    "shortNameRu": "Mk 16",
     "iconLink": "https://assets.tarkov.dev/6193e18de693542ea37d11b3-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 650,
@@ -235,12 +319,16 @@
     "width": 6,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5bb2475ed4351e00853264e3",
     "name": "HK 416A5 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка HK 416A5 5.56x45",
     "shortName": "HK 416A5",
+    "shortNameRu": "HK 416A5",
     "iconLink": "https://assets.tarkov.dev/5c0d1e9386f77440120288b7-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 850,
@@ -249,12 +337,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "623063e994fc3f7b302a9696",
     "name": "HK G36 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка HK G36 5.56x45",
     "shortName": "G36",
+    "shortNameRu": "G36",
     "iconLink": "https://assets.tarkov.dev/6297738b9f1b474e440c45b5-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 750,
@@ -263,12 +355,16 @@
     "width": 6,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5ac66d015acfc400180ae6e4",
     "name": "Kalashnikov AK-102 5.56x45 assault rifle",
+    "nameRu": "Автомат Калашникова АК-102 5.56x45",
     "shortName": "AK-102",
+    "shortNameRu": "АК-102",
     "iconLink": "https://assets.tarkov.dev/5acf7dfc86f774401e19c390-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 600,
@@ -277,12 +373,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5ac66d725acfc43b321d4b60",
     "name": "Kalashnikov AK-104 7.62x39 assault rifle",
+    "nameRu": "Автомат Калашникова АК-104 7.62x39",
     "shortName": "AK-104",
+    "shortNameRu": "АК-104",
     "iconLink": "https://assets.tarkov.dev/5acf7e4c86f774499a3f3bdd-icon.webp",
     "caliber": "7.62x39mm",
     "fireRate": 600,
@@ -291,12 +391,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5ac66d9b5acfc4001633997a",
     "name": "Kalashnikov AK-105 5.45x39 assault rifle",
+    "nameRu": "Автомат Калашникова АК-105 5.45x39",
     "shortName": "AK-105",
+    "shortNameRu": "АК-105",
     "iconLink": "https://assets.tarkov.dev/5acf7e7986f774401e19c3a0-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 600,
@@ -305,12 +409,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "6499849fc93611967b034949",
     "name": "Kalashnikov AK-12 5.45x39 assault rifle",
+    "nameRu": "Автомат Калашникова АК-12 5.45x39",
     "shortName": "AK-12",
+    "shortNameRu": "АК-12",
     "iconLink": "https://assets.tarkov.dev/64c1510bda0f6d156000cc17-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 700,
@@ -319,40 +427,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
-  },
-  {
-    "id": "689166b6c2d6fa42e7044756",
-    "name": "Kalashnikov AK-308 7.62x51 assault rifle",
-    "shortName": "AK-308",
-    "iconLink": "https://assets.tarkov.dev/68d6788b2704678f29096b85-icon.webp",
-    "caliber": "7.62x51mm",
-    "fireRate": 700,
-    "ergonomics": 60,
-    "weight": 3.889,
-    "width": 5,
-    "height": 2,
-    "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
-  },
-  {
-    "id": "5644bd2b4bdc2d3b4c8b4572",
-    "name": "Kalashnikov AK-74N 5.45x39 assault rifle",
-    "shortName": "AK-74N",
-    "iconLink": "https://assets.tarkov.dev/5841474424597759ba49be91-icon.webp",
-    "caliber": "5.45x39mm",
-    "fireRate": 650,
-    "ergonomics": 48,
-    "weight": 3.42,
-    "width": 5,
-    "height": 2,
-    "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "59ff346386f77477562ff5e2",
     "name": "Kalashnikov AKMS 7.62x39 assault rifle",
+    "nameRu": "Автомат Калашникова АКМС 7.62x39",
     "shortName": "AKMS",
+    "shortNameRu": "АКМС",
     "iconLink": "https://assets.tarkov.dev/5a327f4a86f774766866140b-icon.webp",
     "caliber": "7.62x39mm",
     "fireRate": 600,
@@ -361,26 +445,34 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
-    "id": "57dc2fa62459775949412633",
-    "name": "Kalashnikov AKS-74U 5.45x39 assault rifle",
-    "shortName": "AKS-74U",
-    "iconLink": "https://assets.tarkov.dev/584147732459775a2b6d9f12-icon.webp",
+    "id": "5bf3e0490db83400196199af",
+    "name": "Kalashnikov AKS-74 5.45x39 assault rifle",
+    "nameRu": "Автомат Калашникова АКС-74 5.45x39",
+    "shortName": "AKS-74",
+    "shortNameRu": "АКС-74",
+    "iconLink": "https://assets.tarkov.dev/5c0c1d2b86f77401c119d01f-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 650,
-    "ergonomics": 67,
-    "weight": 2.694,
-    "width": 4,
+    "ergonomics": 55,
+    "weight": 3.134,
+    "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5839a40f24597726f856b511",
     "name": "Kalashnikov AKS-74UB 5.45x39 assault rifle",
+    "nameRu": "Автомат Калашникова АКС-74УБ 5.45x39",
     "shortName": "AKS-74UB",
+    "shortNameRu": "АКС-74УБ",
     "iconLink": "https://assets.tarkov.dev/584147982459775a6c55e931-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 650,
@@ -389,12 +481,34 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
+  },
+  {
+    "id": "583990e32459771419544dd2",
+    "name": "Kalashnikov AKS-74UN 5.45x39 assault rifle",
+    "nameRu": "Автомат Калашникова АКС-74УН 5.45x39",
+    "shortName": "AKS-74UN",
+    "shortNameRu": "АКС-74УН",
+    "iconLink": "https://assets.tarkov.dev/584147ed2459775a77263501-icon.webp",
+    "caliber": "5.45x39mm",
+    "fireRate": 650,
+    "ergonomics": 67,
+    "weight": 2.735,
+    "width": 4,
+    "height": 2,
+    "category": "Assault Rifle",
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "644674a13d52156624001fbc",
     "name": "KBP 9A-91 9x39 compact assault rifle",
+    "nameRu": "Автомат КБП 9А-91 9x39",
     "shortName": "9A-91",
+    "shortNameRu": "9А-91",
     "iconLink": "https://assets.tarkov.dev/657eb19b7ba4217c5e65b689-icon.webp",
     "caliber": "9x39mm",
     "fireRate": 700,
@@ -403,12 +517,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "6895bb82c4519957df062f82",
     "name": "Radian Weapons Model 1 FA 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка Radian Weapons Model 1 FA AR-15 5.56x45",
     "shortName": "Model 1",
+    "shortNameRu": "Model 1",
     "iconLink": "https://assets.tarkov.dev/68d3db3e0c47fe28c2067ab9-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 800,
@@ -417,12 +535,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "628a60ae6b1d481ff772e9c8",
     "name": "Rifle Dynamics RD-704 7.62x39 assault rifle",
+    "nameRu": "Автомат Rifle Dynamics RD-704 7.62x39",
     "shortName": "RD-704",
+    "shortNameRu": "RD-704",
     "iconLink": "https://assets.tarkov.dev/62972a7d91492d1a34152fbe-icon.webp",
     "caliber": "7.62x39mm",
     "fireRate": 600,
@@ -431,12 +553,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5fbcc1d9016cce60e8341ab3",
     "name": "SIG MCX .300 Blackout assault rifle",
+    "nameRu": "Штурмовая винтовка SIG MCX .300 Blackout",
     "shortName": "MCX",
+    "shortNameRu": "MCX .300 BLK",
     "iconLink": "https://assets.tarkov.dev/5fd251a31189a17bcc172662-icon.webp",
     "caliber": ".300 Blackout",
     "fireRate": 800,
@@ -445,12 +571,16 @@
     "width": 4,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "65290f395ae2ae97b80fdf2d",
     "name": "SIG MCX-SPEAR 6.8x51 assault rifle",
+    "nameRu": "Штурмовая винтовка SIG MCX-SPEAR 6.8x51",
     "shortName": "SPEAR 6.8",
+    "shortNameRu": "SPEAR 6.8",
     "iconLink": "https://assets.tarkov.dev/657eb3773271d8578610fe28-icon.webp",
     "caliber": "6.8x51mm",
     "fireRate": 800,
@@ -459,12 +589,16 @@
     "width": 6,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "62e7c4fba689e8c9c50dfc38",
     "name": "Steyr AUG A1 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка Steyr AUG A1 5.56x45",
     "shortName": "AUG A1",
+    "shortNameRu": "AUG A1",
     "iconLink": "https://assets.tarkov.dev/6398636bb483a550805be5e5-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 715,
@@ -473,12 +607,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "63171672192e68c5460cebc5",
     "name": "Steyr AUG A3 5.56x45 assault rifle",
+    "nameRu": "Штурмовая винтовка Steyr AUG A3 5.56x45",
     "shortName": "AUG A3",
+    "shortNameRu": "AUG A3",
     "iconLink": "https://assets.tarkov.dev/63986752a28b76105a33c095-icon.webp",
     "caliber": "5.56x45mm NATO",
     "fireRate": 715,
@@ -487,12 +625,16 @@
     "width": 5,
     "height": 2,
     "category": "Assault Rifle",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Штурмовая винтовка",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "6513ef33e06849f06c0957ca",
     "name": "Degtyarev RPD 7.62x39 machine gun",
+    "nameRu": "Ручной пулемет Дегтярева РПД 7.62x39",
     "shortName": "RPD",
+    "shortNameRu": "РПД",
     "iconLink": "https://assets.tarkov.dev/657eb281b0bc0f28b178311e-icon.webp",
     "caliber": "7.62x39mm",
     "fireRate": 700,
@@ -501,12 +643,16 @@
     "width": 6,
     "height": 3,
     "category": "Machine Gun",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "65268d8ecb944ff1e90ea385",
     "name": "Degtyarev RPDN 7.62x39 machine gun",
+    "nameRu": "Ручной пулемет Дегтярева РПДН 7.62x39",
     "shortName": "RPDN",
+    "shortNameRu": "РПДН",
     "iconLink": "https://assets.tarkov.dev/657eb30326f0eb0718056204-icon.webp",
     "caliber": "7.62x39mm",
     "fireRate": 700,
@@ -515,12 +661,16 @@
     "width": 6,
     "height": 3,
     "category": "Machine Gun",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "64637076203536ad5600c990",
     "name": "Kalashnikov PKM 7.62x54R machine gun",
+    "nameRu": "Пулемет Калашникова Модернизированный ПКМ 7.62x54R",
     "shortName": "PKM",
+    "shortNameRu": "ПКМ",
     "iconLink": "https://assets.tarkov.dev/64cbdff43ccb85468628d5fc-icon.webp",
     "caliber": "7.62x54mmR",
     "fireRate": 650,
@@ -529,12 +679,16 @@
     "width": 6,
     "height": 3,
     "category": "Machine Gun",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5beed0f50db834001c062b12",
     "name": "RPK-16 5.45x39 light machine gun",
+    "nameRu": "Ручной пулемет РПК-16 5.45x39",
     "shortName": "RPK-16",
+    "shortNameRu": "РПК-16",
     "iconLink": "https://assets.tarkov.dev/5c0d1ec986f77439512a1a72-icon.webp",
     "caliber": "5.45x39mm",
     "fireRate": 650,
@@ -543,12 +697,16 @@
     "width": 5,
     "height": 2,
     "category": "Machine Gun",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "65fb023261d5829b2d090755",
     "name": "U.S. Ordnance M60E4 7.62x51 light machine gun",
+    "nameRu": "Ручной пулемет U.S. Ordnance M60E4 7.62x51",
     "shortName": "Mk 43 Mod 1",
+    "shortNameRu": "Mk 43 Mod 1",
     "iconLink": "https://assets.tarkov.dev/66b091a1d7a3ce164221e2cf-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 550,
@@ -557,12 +715,16 @@
     "width": 5,
     "height": 2,
     "category": "Machine Gun",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "661ceb1b9311543c7104149b",
     "name": "U.S. Ordnance M60E6 7.62x51 light machine gun",
+    "nameRu": "Ручной пулемет U.S. Ordnance M60E6 7.62x51",
     "shortName": "M60E6",
+    "shortNameRu": "M60E6",
     "iconLink": "https://assets.tarkov.dev/66b09220ae030a24a5663808-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 550,
@@ -571,12 +733,16 @@
     "width": 5,
     "height": 2,
     "category": "Machine Gun",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "6176aca650224f204c1da3fb",
     "name": "HK G28 7.62x51 marksman rifle",
+    "nameRu": "Марксманская винтовка HK G28 7.62x51",
     "shortName": "G28",
+    "shortNameRu": "G28",
     "iconLink": "https://assets.tarkov.dev/6193e590069d61205d490dd8-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 700,
@@ -585,12 +751,16 @@
     "width": 6,
     "height": 3,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "645e0c6b3b381ede770e1cc9",
     "name": "KBP VSK-94 9x39 rifle",
+    "nameRu": "Винтовка КБП ВСК-94 9x39",
     "shortName": "VSK-94",
+    "shortNameRu": "ВСК-94",
     "iconLink": "https://assets.tarkov.dev/657eb1fa2ce80354b8259889-icon.webp",
     "caliber": "9x39mm",
     "fireRate": 700,
@@ -599,12 +769,16 @@
     "width": 5,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5f2a9575926fd9352339381f",
     "name": "Kel-Tec RFB 7.62x51 rifle",
+    "nameRu": "Винтовка Kel-Tec RFB 7.62x51",
     "shortName": "RFB",
+    "shortNameRu": "RFB",
     "iconLink": "https://assets.tarkov.dev/5f676b779ab5ec19f028eaf3-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 700,
@@ -613,12 +787,16 @@
     "width": 4,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5df8ce05b11454561e39243b",
     "name": "Knight's Armament Company SR-25 7.62x51 marksman rifle",
+    "nameRu": "Марксманская винтовка Knight's Armament Company SR-25 7.62x51",
     "shortName": "SR-25",
+    "shortNameRu": "SR-25",
     "iconLink": "https://assets.tarkov.dev/5e03511086f7744ccb1fb6cf-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 700,
@@ -627,12 +805,16 @@
     "width": 5,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5a367e5dc4a282000e49738f",
     "name": "Remington R11 RSASS 7.62x51 marksman rifle",
+    "nameRu": "Марксманская винтовка Remington R11 RSASS 7.62x51",
     "shortName": "RSASS",
+    "shortNameRu": "RSASS",
     "iconLink": "https://assets.tarkov.dev/5a3a85af86f774745637d46c-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 700,
@@ -641,12 +823,16 @@
     "width": 6,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5aafa857e5b5b00018480968",
     "name": "Springfield Armory M1A 7.62x51 rifle",
+    "nameRu": "Винтовка Springfield Armory M1A 7.62x51",
     "shortName": "M1A",
+    "shortNameRu": "M1A",
     "iconLink": "https://assets.tarkov.dev/5ac4ad3686f774181345c3da-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 700,
@@ -655,12 +841,16 @@
     "width": 5,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5c46fbd72e2216398b5a8c9c",
     "name": "SVDS 7.62x54R sniper rifle",
+    "nameRu": "Снайперская винтовка СВДС 7.62x54R",
     "shortName": "SVDS",
+    "shortNameRu": "СВДС",
     "iconLink": "https://assets.tarkov.dev/5c98be1e86f7741cc96ffd79-icon.webp",
     "caliber": "7.62x54mmR",
     "fireRate": 700,
@@ -669,12 +859,16 @@
     "width": 6,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5fc22d7c187fea44d52eda44",
     "name": "SWORD International Mk-18 .338 LM marksman rifle",
+    "nameRu": "Марксманская винтовка SWORD International Mk-18 .338 LM",
     "shortName": "Mk-18 Mjölnir",
+    "shortNameRu": "Mk-18 Mjölnir",
     "iconLink": "https://assets.tarkov.dev/5fd25119dd870108a754a163-icon.webp",
     "caliber": ".338 LM",
     "fireRate": 30,
@@ -683,12 +877,16 @@
     "width": 6,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "67d0576f29f580ebc10efd08",
     "name": "TheAKGuy AK-50 .50 BMG anti-materiel rifle",
+    "nameRu": "Крупнокалиберная винтовка TheAKGuy AK-50 .50 BMG",
     "shortName": "AK-50",
+    "shortNameRu": "AK-50",
     "iconLink": "https://assets.tarkov.dev/707265736574000000000000-icon.webp",
     "caliber": ".50 BMG",
     "fireRate": 30,
@@ -697,12 +895,16 @@
     "width": 7,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "57838ad32459774a17445cd2",
     "name": "VSS Vintorez 9x39 special sniper rifle",
+    "nameRu": "Винтовка Снайперская Специальная ВСС \"Винторез\" 9x39",
     "shortName": "VSS Vintorez",
+    "shortNameRu": "ВСС \"Винторез\"",
     "iconLink": "https://assets.tarkov.dev/58414a3f2459775a77263531-icon.webp",
     "caliber": "9x39mm",
     "fireRate": 900,
@@ -711,12 +913,16 @@
     "width": 5,
     "height": 2,
     "category": "Marksman Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Марксманская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5cadc190ae921500103bb3b6",
     "name": "Beretta M9A3 9x19 pistol",
+    "nameRu": "Пистолет Beretta M9A3 9x19",
     "shortName": "M9A3",
+    "shortNameRu": "M9A3",
     "iconLink": "https://assets.tarkov.dev/5d3f0bc986f7743cb332abdc-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 30,
@@ -725,12 +931,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5f36a0e5fbf956000b716b65",
     "name": "Colt M45A1 .45 ACP pistol",
+    "nameRu": "Пистолет Colt M45A1 .45 ACP",
     "shortName": "M45A1",
+    "shortNameRu": "M45A1",
     "iconLink": "https://assets.tarkov.dev/5f6762e964af6a2aa319deeb-icon.webp",
     "caliber": ".45 ACP",
     "fireRate": 30,
@@ -739,12 +949,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5d3eb3b0a4b93615055e84d2",
     "name": "FN Five-seveN MK2 5.7x28 pistol",
+    "nameRu": "Пистолет FN Five-seveN MK2 5.7x28",
     "shortName": "FN 5-7",
+    "shortNameRu": "FN 5-7",
     "iconLink": "https://assets.tarkov.dev/5d51290186f77419093e7c24-icon.webp",
     "caliber": "5.7x28mm",
     "fireRate": 30,
@@ -753,12 +967,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5a7ae0c351dfba0017554310",
     "name": "Glock 17 9x19 pistol",
+    "nameRu": "Пистолет Glock 17 9x19",
     "shortName": "Glock 17",
+    "shortNameRu": "Glock 17",
     "iconLink": "https://assets.tarkov.dev/5a88acfb86f77457fd2c0d8f-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 30,
@@ -767,12 +985,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "63088377b5cd696784087147",
     "name": "Glock 19X 9x19 pistol",
+    "nameRu": "Пистолет Glock 19X 9x19",
     "shortName": "Glock 19X",
+    "shortNameRu": "Glock 19X",
     "iconLink": "https://assets.tarkov.dev/6398685ee678457197138035-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 30,
@@ -781,26 +1003,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
-  },
-  {
-    "id": "6193a720f8ee7e52e42109ed",
-    "name": "HK USP .45 ACP pistol",
-    "shortName": "USP .45",
-    "iconLink": "https://assets.tarkov.dev/619d267f36b5be1f3236f9ba-icon.webp",
-    "caliber": ".45 ACP",
-    "fireRate": 30,
-    "ergonomics": 91,
-    "weight": 0.888,
-    "width": 2,
-    "height": 1,
-    "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "602a9740da11d6478d5a06dc",
     "name": "Lebedev PL-15 9x19 pistol",
+    "nameRu": "Пистолет Лебедева ПЛ-15 9x19",
     "shortName": "PL-15",
+    "shortNameRu": "ПЛ-15",
     "iconLink": "https://assets.tarkov.dev/60479fb29c15b12b9a480fb0-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 30,
@@ -809,12 +1021,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "669fa409933e898cce0c2166",
     "name": "Magnum Research Desert Eagle L5 .357 pistol",
+    "nameRu": "Пистолет Magnum Research Desert Eagle L5 .357",
     "shortName": "Desert Eagle L5",
+    "shortNameRu": "Desert Eagle L5",
     "iconLink": "https://assets.tarkov.dev/66b092dcd7a3ce164221e2dc-icon.webp",
     "caliber": ".357 Magnum",
     "fireRate": 30,
@@ -823,12 +1039,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "669fa3f88abd2662d80eee77",
     "name": "Magnum Research Desert Eagle L5 .50 AE pistol",
+    "nameRu": "Пистолет Magnum Research Desert Eagle L5 .50 AE",
     "shortName": "Desert Eagle L5",
+    "shortNameRu": "Desert Eagle L5",
     "iconLink": "https://assets.tarkov.dev/66b09315c5987b623d6e0ea1-icon.webp",
     "caliber": ".50 AE",
     "fireRate": 30,
@@ -837,26 +1057,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
-  },
-  {
-    "id": "669fa39b48fc9f8db6035a0c",
-    "name": "Magnum Research Desert Eagle L6 .50 AE pistol",
-    "shortName": "Desert Eagle L6",
-    "iconLink": "https://assets.tarkov.dev/66b0935ad11b1e4a1e1c9c04-icon.webp",
-    "caliber": ".50 AE",
-    "fireRate": 30,
-    "ergonomics": 69,
-    "weight": 1.755,
-    "width": 2,
-    "height": 1,
-    "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "668fe5a998b5ad715703ddd6",
     "name": "Magnum Research Desert Eagle Mk XIX .50 AE pistol",
+    "nameRu": "Пистолет Magnum Research Desert Eagle Mk XIX .50 AE",
     "shortName": "Desert Eagle Mk XIX",
+    "shortNameRu": "Desert Eagle Mk XIX",
     "iconLink": "https://assets.tarkov.dev/66b093bfae030a24a566381f-icon.webp",
     "caliber": ".50 AE",
     "fireRate": 30,
@@ -865,12 +1075,52 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
+  },
+  {
+    "id": "56e0598dd2720bb5668b45a6",
+    "name": "PB 9x18PM silenced pistol",
+    "nameRu": "Пистолет Бесшумный ПБ 9x18ПМ",
+    "shortName": "PB",
+    "shortNameRu": "ПБ",
+    "iconLink": "https://assets.tarkov.dev/584149452459775992479702-icon.webp",
+    "caliber": "9x18mm PM",
+    "fireRate": 30,
+    "ergonomics": 60,
+    "weight": 0.952,
+    "width": 3,
+    "height": 1,
+    "category": "Pistol",
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
+  },
+  {
+    "id": "59f98b4986f7746f546d2cef",
+    "name": "Serdyukov SR-1MP Gyurza 9x21 pistol",
+    "nameRu": "Пистолет Сердюкова СР-1МП Гюрза 9x21",
+    "shortName": "SR-1MP",
+    "shortNameRu": "СР-1МП",
+    "iconLink": "https://assets.tarkov.dev/5a327f6386f77479010da870-icon.webp",
+    "caliber": "9x21mm",
+    "fireRate": 30,
+    "ergonomics": 81,
+    "weight": 0.895,
+    "width": 2,
+    "height": 1,
+    "category": "Pistol",
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "576a581d2459771e7b1bc4f1",
     "name": "Yarygin MP-443 Grach 9x19 pistol",
+    "nameRu": "Пистолет Ярыгина MP-443 \"Грач\" 9x19",
     "shortName": "MP-443 Grach",
+    "shortNameRu": "MP-443 \"Грач\"",
     "iconLink": "https://assets.tarkov.dev/584148a524597759eb357a44-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 30,
@@ -879,12 +1129,16 @@
     "width": 2,
     "height": 1,
     "category": "Pistol",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "624c2e8614da335f1e034d8c",
     "name": "Chiappa Rhino 200DS 9x19 revolver",
+    "nameRu": "Револьвер Chiappa Rhino 200DS 9x19",
     "shortName": "CR 200DS",
+    "shortNameRu": "CR 200DS",
     "iconLink": "https://assets.tarkov.dev/624d7b2881a57812413b7954-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 30,
@@ -893,12 +1147,16 @@
     "width": 1,
     "height": 1,
     "category": "Revolver",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Револьвер",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "61a4c8884f95bc3b2c5dc96f",
     "name": "Chiappa Rhino 50DS .357 revolver",
+    "nameRu": "Револьвер Chiappa Rhino 50DS .357",
     "shortName": "CR 50DS",
+    "shortNameRu": "CR 50DS",
     "iconLink": "https://assets.tarkov.dev/624d7a3691f0160c7324c3f4-icon.webp",
     "caliber": ".357 Magnum",
     "fireRate": 30,
@@ -907,12 +1165,16 @@
     "width": 2,
     "height": 1,
     "category": "Revolver",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Револьвер",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "633ec7c2a6918cb895019c6c",
     "name": "RSh-12 12.7x55 revolver",
+    "nameRu": "Револьвер РШ-12 12.7x55",
     "shortName": "RSh-12",
+    "shortNameRu": "РШ-12",
     "iconLink": "https://assets.tarkov.dev/639868a207a3eb0207197bb5-icon.webp",
     "caliber": "12.7x55mm",
     "fireRate": 30,
@@ -921,12 +1183,16 @@
     "width": 2,
     "height": 1,
     "category": "Revolver",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Револьвер",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "6259b864ebedf17603599e88",
     "name": "Benelli M3 Super 90 12ga dual-mode shotgun",
+    "nameRu": "Ружье Benelli M3 Super 90 12к",
     "shortName": "M3 Super 90",
+    "shortNameRu": "M3 Super 90",
     "iconLink": "https://assets.tarkov.dev/62975de85c32d414f8797433-icon.webp",
     "caliber": "12ga",
     "fireRate": 60,
@@ -935,12 +1201,16 @@
     "width": 5,
     "height": 2,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5e870397991fd70db46995c8",
     "name": "Mossberg 590A1 12ga pump-action shotgun",
+    "nameRu": "Помповое ружье Mossberg 590A1 12к",
     "shortName": "590A1",
+    "shortNameRu": "590A1",
     "iconLink": "https://assets.tarkov.dev/5f06d6bb4010601e3232cd22-icon.webp",
     "caliber": "12ga",
     "fireRate": 30,
@@ -949,12 +1219,16 @@
     "width": 5,
     "height": 1,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "54491c4f4bdc2db1078b4568",
     "name": "MP-133 12ga pump-action shotgun",
+    "nameRu": "Помповое ружье MP-133 12к",
     "shortName": "MP-133",
+    "shortNameRu": "MP-133",
     "iconLink": "https://assets.tarkov.dev/584148f2245977598f1ad387-icon.webp",
     "caliber": "12ga",
     "fireRate": 30,
@@ -963,26 +1237,16 @@
     "width": 5,
     "height": 1,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
-  },
-  {
-    "id": "606dae0ab0e443224b421bb7",
-    "name": "MP-155 12ga semi-automatic shotgun",
-    "shortName": "MP-155",
-    "iconLink": "https://assets.tarkov.dev/60b7c28ee53e4c5c8945dd73-icon.webp",
-    "caliber": "12ga",
-    "fireRate": 40,
-    "ergonomics": 51,
-    "weight": 3.464,
-    "width": 6,
-    "height": 1,
-    "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "64748cb8de82c85eaf0a273a",
     "name": "MP-43 12ga sawed-off double-barrel shotgun",
+    "nameRu": "Обрез двуствольного ружья MP-43 12к",
     "shortName": "Sawed-off",
+    "shortNameRu": "Обрез",
     "iconLink": "https://assets.tarkov.dev/64c152953319a1cf380c4e1b-icon.webp",
     "caliber": "12ga",
     "fireRate": 900,
@@ -991,12 +1255,16 @@
     "width": 3,
     "height": 1,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5580223e4bdc2d1c128b457f",
     "name": "MP-43-1C 12ga double-barrel shotgun",
+    "nameRu": "Двуствольное ружье MP-43-1C 12к",
     "shortName": "MP-43-1C",
+    "shortNameRu": "MP-43-1C",
     "iconLink": "https://assets.tarkov.dev/6197d1f3585c515a052ad88f-icon.webp",
     "caliber": "12ga",
     "fireRate": 900,
@@ -1005,12 +1273,16 @@
     "width": 6,
     "height": 1,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "66ffa9b66e19cc902401c5e8",
     "name": "MPS Auto Assault-12 Gen 1 12ga automatic shotgun",
+    "nameRu": "Автоматический дробовик MPS Auto Assault-12 Gen 1 12к",
     "shortName": "AA-12 Gen 1",
+    "shortNameRu": "AA-12 Gen 1",
     "iconLink": "https://assets.tarkov.dev/671a3d97939f4b37710e00f7-icon.webp",
     "caliber": "12ga",
     "fireRate": 330,
@@ -1019,12 +1291,16 @@
     "width": 5,
     "height": 2,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "67124dcfa3541f2a1f0e788b",
     "name": "MPS Auto Assault-12 Gen 2 12ga automatic shotgun",
+    "nameRu": "Автоматический дробовик MPS Auto Assault-12 Gen 2 12к",
     "shortName": "AA-12 Gen 2",
+    "shortNameRu": "AA-12 Gen 2",
     "iconLink": "https://assets.tarkov.dev/671a3daf0d3ec0f0fe04fad5-icon.webp",
     "caliber": "12ga",
     "fireRate": 330,
@@ -1033,12 +1309,34 @@
     "width": 5,
     "height": 2,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
+  },
+  {
+    "id": "5a7828548dc32e5a9c28b516",
+    "name": "Remington Model 870 12ga pump-action shotgun",
+    "nameRu": "Помповое ружье Remington Model 870 12к",
+    "shortName": "M870",
+    "shortNameRu": "M870",
+    "iconLink": "https://assets.tarkov.dev/5ac4ad7586f7747d14551da3-icon.webp",
+    "caliber": "12ga",
+    "fireRate": 30,
+    "ergonomics": 54,
+    "weight": 3.276,
+    "width": 5,
+    "height": 1,
+    "category": "Shotgun",
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "674fe9a75e51f1c47c04ec23",
     "name": "Saiga-12K 12ga automatic shotgun",
+    "nameRu": "Автоматический дробовик Сайга-12К",
     "shortName": "Saiga-12K FA",
+    "shortNameRu": "Сайга FA",
     "iconLink": "https://assets.tarkov.dev/6764089eba9ecbb20a0052f4-icon.webp",
     "caliber": "12ga",
     "fireRate": 450,
@@ -1047,12 +1345,16 @@
     "width": 6,
     "height": 2,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "576165642459773c7a400233",
     "name": "Saiga-12K ver.10 12ga semi-automatic shotgun",
+    "nameRu": "Самозарядный карабин Сайга-12К исп.10",
     "shortName": "Saiga-12K",
+    "shortNameRu": "Сайга-12К исп.10",
     "iconLink": "https://assets.tarkov.dev/58414a052459775a2b6d9f1e-icon.webp",
     "caliber": "12ga",
     "fireRate": 40,
@@ -1061,12 +1363,16 @@
     "width": 5,
     "height": 2,
     "category": "Shotgun",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Дробовик",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5cc82d76e24e8d00134b4b83",
     "name": "FN P90 5.7x28 submachine gun",
+    "nameRu": "Пистолет-пулемет FN P90 5.7x28",
     "shortName": "P90",
+    "shortNameRu": "P90",
     "iconLink": "https://assets.tarkov.dev/5d23376786f77459bb77d838-icon.webp",
     "caliber": "5.7x28mm",
     "fireRate": 900,
@@ -1075,12 +1381,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5926bb2186f7744b1c6c6e60",
     "name": "HK MP5 9x19 submachine gun (Navy 3 Round Burst)",
+    "nameRu": "Пистолет-пулемет HK MP5 9x19 (Navy 3 Round Burst)",
     "shortName": "MP5",
+    "shortNameRu": "MP5",
     "iconLink": "https://assets.tarkov.dev/59411aa786f7747aeb37f9a5-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 800,
@@ -1089,12 +1399,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5d2f0d8048f0356c925bc3b0",
     "name": "HK MP5K 9x19 submachine gun",
+    "nameRu": "Пистолет-пулемет HK MP5K 9x19",
     "shortName": "MP5K-N",
+    "shortNameRu": "MP5K-N",
     "iconLink": "https://assets.tarkov.dev/5d3f06c886f7743bb5318c6a-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 900,
@@ -1103,12 +1417,16 @@
     "width": 2,
     "height": 1,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5ba26383d4351e00334c93d9",
     "name": "HK MP7A1 4.6x30 submachine gun",
+    "nameRu": "Пистолет-пулемет HK MP7A1 4.6x30",
     "shortName": "MP7A1",
+    "shortNameRu": "MP7A1",
     "iconLink": "https://assets.tarkov.dev/5bd056fa86f7743aba7658cd-icon.webp",
     "caliber": "4.6x30mm",
     "fireRate": 950,
@@ -1117,12 +1435,16 @@
     "width": 3,
     "height": 1,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5bd70322209c4d00d7167b8f",
     "name": "HK MP7A2 4.6x30 submachine gun",
+    "nameRu": "Пистолет-пулемет HK MP7A2 4.6x30",
     "shortName": "MP7A2",
+    "shortNameRu": "MP7A2",
     "iconLink": "https://assets.tarkov.dev/5bdb3ac186f77405f232ad22-icon.webp",
     "caliber": "4.6x30mm",
     "fireRate": 950,
@@ -1131,12 +1453,16 @@
     "width": 3,
     "height": 1,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5fc3e272f8b6a877a729eac5",
     "name": "HK UMP .45 ACP submachine gun",
+    "nameRu": "Пистолет-пулемет HK UMP .45 ACP",
     "shortName": "UMP 45",
+    "shortNameRu": "UMP 45",
     "iconLink": "https://assets.tarkov.dev/5fd2517dbdd50d684f73a474-icon.webp",
     "caliber": ".45 ACP",
     "fireRate": 600,
@@ -1145,12 +1471,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "66992b349950f5f4cd06029f",
     "name": "IWI UZI 9x19 submachine gun",
+    "nameRu": "Пистолет-пулемет IWI UZI 9x19",
     "shortName": "UZI",
+    "shortNameRu": "UZI",
     "iconLink": "https://assets.tarkov.dev/66b090946f11600e4e48bad5-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 600,
@@ -1159,12 +1489,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "6680304edadb7aa61d00cef0",
     "name": "IWI UZI PRO Pistol 9x19 submachine gun",
+    "nameRu": "Пистолет-пулемет IWI UZI PRO Pistol 9x19",
     "shortName": "UZI PRO Pistol",
+    "shortNameRu": "UZI PRO Pistol",
     "iconLink": "https://assets.tarkov.dev/66b091116f11600e4e48badd-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 1075,
@@ -1173,12 +1507,16 @@
     "width": 2,
     "height": 1,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "668e71a8dadf42204c032ce1",
     "name": "IWI UZI PRO SMG 9x19 submachine gun",
+    "nameRu": "Пистолет-пулемет IWI UZI PRO SMG 9x19",
     "shortName": "UZI PRO SMG",
+    "shortNameRu": "UZI PRO SMG",
     "iconLink": "https://assets.tarkov.dev/66b0916b1516622c22700a30-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 1075,
@@ -1187,12 +1525,16 @@
     "width": 2,
     "height": 1,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "59984ab886f7743e98271174",
     "name": "PP-19-01 Vityaz 9x19 submachine gun",
+    "nameRu": "Пистолет-пулемет ПП-19-01 \"Витязь\" 9x19",
     "shortName": "PP-19-01",
+    "shortNameRu": "ПП-19-01",
     "iconLink": "https://assets.tarkov.dev/59b81f7386f77421ac688a0a-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 700,
@@ -1201,12 +1543,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "57d14d2524597714373db789",
     "name": "PP-91 Kedr 9x18PM submachine gun",
+    "nameRu": "Пистолет-пулемет ПП-91 \"Кедр\" 9x18ПМ",
     "shortName": "PP-91 Kedr",
+    "shortNameRu": "ПП-91 \"Кедр\"",
     "iconLink": "https://assets.tarkov.dev/584149c42459775a77263510-icon.webp",
     "caliber": "9x18mm PM",
     "fireRate": 900,
@@ -1215,12 +1561,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "58948c8e86f77409493f7266",
     "name": "SIG MPX 9x19 submachine gun",
+    "nameRu": "Пистолет-пулемет SIG MPX 9x19",
     "shortName": "MPX",
+    "shortNameRu": "MPX",
     "iconLink": "https://assets.tarkov.dev/58dffca786f774083a256ab1-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 850,
@@ -1229,12 +1579,16 @@
     "width": 4,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "62e14904c2699c0ec93adc47",
     "name": "SR-2M Veresk 9x21 submachine gun",
+    "nameRu": "Пистолет-пулемет СР-2М \"Вереск\" 9x21",
     "shortName": "SR-2M",
+    "shortNameRu": "СР-2М",
     "iconLink": "https://assets.tarkov.dev/63986a38608a960125446db5-icon.webp",
     "caliber": "9x21mm",
     "fireRate": 950,
@@ -1243,12 +1597,16 @@
     "width": 3,
     "height": 1,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5fb64bc92b1b027b1f50bcf2",
     "name": "TDI KRISS Vector Gen.2 .45 ACP submachine gun",
+    "nameRu": "Пистолет-пулемет TDI KRISS Vector Gen.2 .45 ACP",
     "shortName": "Vector .45ACP",
+    "shortNameRu": "Vector .45ACP",
     "iconLink": "https://assets.tarkov.dev/5fd251ee16cac650092f5d02-icon.webp",
     "caliber": ".45 ACP",
     "fireRate": 1100,
@@ -1257,12 +1615,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "5fc3f2d5900b1d5091531e57",
     "name": "TDI KRISS Vector Gen.2 9x19 submachine gun",
+    "nameRu": "Пистолет-пулемет TDI KRISS Vector Gen.2 9x19",
     "shortName": "Vector 9x19",
+    "shortNameRu": "Vector 9x19",
     "iconLink": "https://assets.tarkov.dev/5fd251c90d9c95034825edb5-icon.webp",
     "caliber": "9x19mm",
     "fireRate": 950,
@@ -1271,12 +1633,16 @@
     "width": 3,
     "height": 2,
     "category": "SMG",
-    "bestTrader": "Mechanic"
+    "categoryRu": "Пистолет-пулемет",
+    "bestTrader": "Mechanic",
+    "bestTraderRu": "Механик"
   },
   {
     "id": "627e14b21713922ded6f2c15",
     "name": "Accuracy International AXMC .338 LM bolt-action sniper rifle",
+    "nameRu": "Снайперская винтовка Accuracy International AXMC .338 LM",
     "shortName": "AXMC",
+    "shortNameRu": "AXMC",
     "iconLink": "https://assets.tarkov.dev/62973e474bb5ab23071c2a70-icon.webp",
     "caliber": ".338 LM",
     "fireRate": 30,
@@ -1285,12 +1651,16 @@
     "width": 6,
     "height": 2,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "588892092459774ac91d4b11",
     "name": "Lobaev Arms DVL-10 7.62x51 bolt-action sniper rifle",
+    "nameRu": "Снайперская винтовка Lobaev Arms ДВЛ-10 7.62x51",
     "shortName": "DVL-10",
+    "shortNameRu": "ДВЛ-10",
     "iconLink": "https://assets.tarkov.dev/58dffc5d86f77407c744a847-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 30,
@@ -1299,12 +1669,16 @@
     "width": 6,
     "height": 2,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "67c6de3ce39861860909e8e5",
     "name": "Marlin MXLR .308 ME lever-action rifle",
+    "nameRu": "Рычажная винтовка Marlin MXLR .308 ME",
     "shortName": "MXLR",
+    "shortNameRu": "MXLR",
     "iconLink": "https://assets.tarkov.dev/68d67d0affacb2bc8b07e468-icon.webp",
     "caliber": ".308 ME",
     "fireRate": 100,
@@ -1313,12 +1687,16 @@
     "width": 5,
     "height": 1,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5bfd297f0db834001a669119",
     "name": "Mosin 7.62x54R bolt-action rifle (Infantry)",
+    "nameRu": "Винтовка Мосина 1891г. 7.62x54R (Пехотная)",
     "shortName": "Mosin Infantry",
+    "shortNameRu": "Мосина Пехотная",
     "iconLink": "https://assets.tarkov.dev/5c0c1e7486f7744dba7a289b-icon.webp",
     "caliber": "7.62x54mmR",
     "fireRate": 30,
@@ -1327,12 +1705,16 @@
     "width": 6,
     "height": 1,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5ae08f0a5acfc408fb1398a1",
     "name": "Mosin 7.62x54R bolt-action rifle (Sniper)",
+    "nameRu": "Винтовка Мосина 1891г. 7.62x54R (Снайперская)",
     "shortName": "Mosin Sniper",
+    "shortNameRu": "Мосина Снайперская",
     "iconLink": "https://assets.tarkov.dev/5b8683a486f77467f2423114-icon.webp",
     "caliber": "7.62x54mmR",
     "fireRate": 30,
@@ -1341,12 +1723,16 @@
     "width": 6,
     "height": 1,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "61f7c9e189e6fb1a5e3ea78d",
     "name": "MP-18 7.62x54R single-shot rifle",
+    "nameRu": "Однозарядное ружье MP-18 7.62x54R",
     "shortName": "MP-18",
+    "shortNameRu": "MP-18",
     "iconLink": "https://assets.tarkov.dev/629792f0fd6eda47d6466fe8-icon.webp",
     "caliber": "7.62x54mmR",
     "fireRate": 10,
@@ -1355,12 +1741,16 @@
     "width": 5,
     "height": 1,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5df24cf80dee1b22f862e9bc",
     "name": "ORSIS T-5000M 7.62x51 bolt-action sniper rifle",
+    "nameRu": "Снайперская винтовка ОРСИС T-5000M 7.62x51",
     "shortName": "T-5000M",
+    "shortNameRu": "T-5000M",
     "iconLink": "https://assets.tarkov.dev/5e0354f786f77425b53eb6c5-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 30,
@@ -1369,12 +1759,16 @@
     "width": 6,
     "height": 2,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "5bfea6e90db834001b7347f3",
     "name": "Remington Model 700 7.62x51 bolt-action sniper rifle",
+    "nameRu": "Снайперская винтовка Remington Model 700 7.62x51",
     "shortName": "M700",
+    "shortNameRu": "M700",
     "iconLink": "https://assets.tarkov.dev/5c0c1d6586f7743e5335d264-icon.webp",
     "caliber": "7.62x51mm",
     "fireRate": 30,
@@ -1383,12 +1777,16 @@
     "width": 5,
     "height": 1,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   },
   {
     "id": "55801eed4bdc2d89578b4588",
     "name": "SV-98 7.62x54R bolt-action sniper rifle",
+    "nameRu": "Снайперская винтовка СВ-98 7.62x54R",
     "shortName": "SV-98",
+    "shortNameRu": "СВ-98",
     "iconLink": "https://assets.tarkov.dev/58414a16245977599247970a-icon.webp",
     "caliber": "7.62x54mmR",
     "fireRate": 30,
@@ -1397,6 +1795,8 @@
     "width": 6,
     "height": 2,
     "category": "Sniper Rifle",
-    "bestTrader": "Jaeger"
+    "categoryRu": "Снайперская винтовка",
+    "bestTrader": "Jaeger",
+    "bestTraderRu": "Егерь"
   }
 ]

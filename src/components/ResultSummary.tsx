@@ -1,3 +1,4 @@
+import { useLang } from '../i18n/LanguageContext'
 import type { ModeStats } from '../types/game'
 import { ArrowRightIcon, ClockIcon, RefreshIcon, ShareIcon } from './Icons'
 
@@ -40,6 +41,7 @@ export function ResultSummary({
   onShare,
   onOpenModal,
 }: ResultSummaryProps) {
+  const { t } = useLang()
   return (
     <div
       role="status"
@@ -57,13 +59,13 @@ export function ResultSummary({
               won ? 'text-eft-correct' : 'text-eft-wrong'
             }`}
           >
-            {won ? 'Cleared' : 'Out of tries'}
+            {won ? t.modal.cleared : t.modal.failed}
           </p>
           <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wide text-eft-text">
             {headline ??
               (won
-                ? `Solved in ${attemptsUsed}/${maxAttempts}`
-                : 'Missed')}
+                ? t.modal.guessesBadge(String(attemptsUsed), maxAttempts)
+                : t.modal.failed)}
           </h3>
         </div>
 
@@ -85,24 +87,24 @@ export function ResultSummary({
       <div className="pt-4 border-t border-eft-border/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         {isEndless ? (
           <p className="font-mono text-xs text-eft-text-secondary uppercase tracking-wider">
-            Endless round. Daily streak unaffected.
+            {t.modal.endlessNote}
           </p>
         ) : (
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
             <span className="text-eft-text-secondary">
-              STREAK{' '}
+              {t.stats.streak.toUpperCase()}{' '}
               <strong className="stat-mono text-eft-text font-semibold">
                 {stats.currentStreak}
               </strong>
             </span>
             <span className="text-eft-text-secondary">
-              MAX{' '}
+              {t.stats.max.toUpperCase()}{' '}
               <strong className="stat-mono text-eft-text font-semibold">
                 {stats.maxStreak}
               </strong>
             </span>
             <span className="text-eft-text-secondary">
-              WINS{' '}
+              {t.stats.wins.toUpperCase()}{' '}
               <strong className="stat-mono text-eft-text font-semibold">
                 {stats.totalWins}
               </strong>
@@ -121,7 +123,7 @@ export function ResultSummary({
               onClick={onOpenModal}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-eft-border-strong bg-eft-bg-deep hover:bg-eft-card-elevated text-eft-text-secondary hover:text-eft-text font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
-              Summary
+              {t.common.summary}
             </button>
           )}
 
@@ -132,7 +134,7 @@ export function ResultSummary({
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm border border-eft-border-accent bg-eft-accent-muted hover:bg-eft-accent/25 text-eft-accent-bright font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
               <ShareIcon className="w-3.5 h-3.5" />
-              <span>Share Result</span>
+              <span>{t.common.shareResult}</span>
             </button>
           )}
 
@@ -153,7 +155,7 @@ export function ResultSummary({
               onClick={onNextUnfinished}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-eft-correct/70 bg-eft-correct-bg hover:bg-eft-correct/30 text-eft-text font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
-              <span>Next: {nextUnfinishedLabel}</span>
+              <span>{t.common.nextMode(nextUnfinishedLabel)}</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
             </button>
           )}

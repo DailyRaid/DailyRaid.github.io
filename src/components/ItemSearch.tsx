@@ -1,11 +1,15 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { localizedName, localizedShortName, useLang } from '../i18n/LanguageContext'
 
 export interface SearchableItem {
   id: string
   name: string
+  nameRu?: string
   shortName: string
+  shortNameRu?: string
   iconLink: string
   subtitle?: string
+  subtitleRu?: string
 }
 
 interface ItemSearchProps<T extends SearchableItem> {
@@ -18,41 +22,51 @@ interface ItemSearchProps<T extends SearchableItem> {
 }
 
 function normalizeQuery(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]/g, '')
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 }
 
-function scoreMatch(item: SearchableItem, rawQuery: string, normQuery: string): number {
-  const shortLower = item.shortName.toLowerCase()
-  const nameLower = item.name.toLowerCase()
-  const shortNorm = normalizeQuery(item.shortName)
-  const nameNorm = normalizeQuery(item.name)
-
-  if (shortLower === rawQuery || nameLower === rawQuery) return 100
-  if (shortLower.startsWith(rawQuery)) return 90
-  if (shortNorm.startsWith(normQuery) && normQuery.length > 0) return 80
-  if (nameLower.startsWith(rawQuery)) return 75
-  if (shortLower.includes(rawQuery)) return 65
-  if (nameLower.includes(rawQuery)) return 55
-  if (normQuery.length > 0 && (shortNorm.includes(normQuery) || nameNorm.includes(normQuery))) {
-    return 45
-  }
+function scoreField(text: string, rawQuery: string, normQuery: string, base: number): number {
+  const lower = text.toLowerCase()
+  const norm = normalizeQuery(text)
+  if (lower === rawQuery) return base + 35
+  if (lower.startsWith(rawQuery)) return base + 25
+  if (normQuery.length > 0 && norm.startsWith(normQuery)) return base + 18
+  if (lower.includes(rawQuery)) return base + 8
+  if (normQuery.length > 0 && norm.includes(normQuery)) return base + 3
   return 0
+}
+
+/**
+ * Matches queries against both English and Russian names/shortNames so players
+ * can search "LEDX", "M4A1", or "SJ6" even while the UI is set to Russian.
+ */
+function scoreMatch(item: SearchableItem, rawQuery: string, normQuery: string): number {
+  const candidates = [
+    scoreField(item.shortName, rawQuery, normQuery, 65),
+    scoreField(item.name, rawQuery, normQuery, 50),
+    item.shortNameRu ? scoreField(item.shortNameRu, rawQuery, normQuery, 65) : 0,
+    item.nameRu ? scoreField(item.nameRu, rawQuery, normQuery, 50) : 0,
+  ]
+  return Math.max(...candidates)
 }
 
 export function ItemSearch<T extends SearchableItem>({
   items,
   excludedIds,
-  placeholder = 'Search by name or short name...',
+  placeholder,
   ariaLabel = 'Search items',
   disabled = false,
   onSelect,
 }: ItemSearchProps<T>) {
+  const { lang, t } = useLang()
   const [query, setQuery] = useState('')
   const [isOpen, setIsOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const listboxId = useId()
+
+  const effectivePlaceholder = placeholder ?? t.search.defaultPlaceholder
 
   const filtered = useMemo(() => {
     const trimmed = query.trim().toLowerCase()
@@ -66,14 +80,16 @@ export function ItemSearch<T extends SearchableItem>({
     return available
       .map((item) => ({ item, score: scoreMatch(item, trimmed, norm) }))
       .filter((entry) => entry.score > 0)
-      .sort((a, b) => b.score - a.score || a.item.shortName.localeCompare(b.item.shortName))
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score
+        return localizedShortName(a.item, lang).localeCompare(localizedShortName(b.item, lang))
+      })
       .slice(0, 15)
       .map((entry) => entry.item)
-  }, [items, excludedIds, query])
+  }, [items, excludedIds, query, lang])
 
   const safeActiveIndex = filtered.length === 0 ? -1 : Math.min(activeIndex, filtered.length - 1)
 
-  // Close dropdown on outside click.
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -84,7 +100,6 @@ export function ItemSearch<T extends SearchableItem>({
     return () => document.removeEventListener('mousedown', handlePointerDown)
   }, [])
 
-  // Keep the highlighted option scrolled into view during arrow navigation.
   useEffect(() => {
     if (!isOpen || safeActiveIndex < 0) return
     const activeEl = listRef.current?.children[safeActiveIndex] as HTMLElement | undefined
@@ -172,7 +187,7 @@ export function ItemSearch<T extends SearchableItem>({
           }
           disabled={disabled}
           value={query}
-          placeholder={placeholder}
+          placeholder={effectivePlaceholder}
           onFocus={() => setIsOpen(true)}
           onChange={(e) => {
             setQuery(e.target.value)
@@ -202,11 +217,15 @@ export function ItemSearch<T extends SearchableItem>({
         >
           {filtered.length === 0 ? (
             <li className="px-4 py-3 text-xs font-mono uppercase tracking-wider text-eft-text-muted">
-              No matching unguessed items
+              {t.search.empty}
             </li>
           ) : (
             filtered.map((item, idx) => {
               const isHighlighted = idx === safeActiveIndex
+              const displayShort = localizedShortName(item, lang)
+              const displayName = localizedName(item, lang)
+              const displaySub = lang === 'ru' && item.subtitleRu ? item.subtitleRu : item.subtitle
+
               return (
                 <li
                   key={item.id}
@@ -215,7 +234,6 @@ export function ItemSearch<T extends SearchableItem>({
                   aria-selected={isHighlighted}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onMouseDown={(e) => {
-                    // Prevent input blur before selection fires.
                     e.preventDefault()
                     handleChoose(item)
                   }}
@@ -235,18 +253,14 @@ export function ItemSearch<T extends SearchableItem>({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-semibold text-sm truncate">
-                        {item.shortName}
-                      </span>
-                      {item.subtitle && (
+                      <span className="font-semibold text-sm truncate">{displayShort}</span>
+                      {displaySub && (
                         <span className="font-mono text-[10px] uppercase tracking-wider text-eft-text-muted shrink-0">
-                          {item.subtitle}
+                          {displaySub}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-eft-text-secondary truncate">
-                      {item.name}
-                    </p>
+                    <p className="text-[11px] text-eft-text-secondary truncate">{displayName}</p>
                   </div>
                 </li>
               )

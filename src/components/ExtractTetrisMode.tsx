@@ -6,6 +6,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
+import { localizedName, localizedShortName, useLang } from '../i18n/LanguageContext'
 import type { GameStatus, ModeStats } from '../types/game'
 import type { FleaItem } from '../types/tarkov'
 import {
@@ -128,6 +129,8 @@ interface RotatedItemIconProps {
  * around its center so rotated rectangular items fill their swapped grid slots completely.
  */
 function RotatedItemIcon({ item, rotated, failed, onFail, className = '' }: RotatedItemIconProps) {
+  const { lang } = useLang()
+  const shortLabel = localizedShortName(item, lang)
   const isRot = rotated && item.width !== item.height
   const innerStyle = isRot
     ? {
@@ -149,12 +152,12 @@ function RotatedItemIcon({ item, rotated, failed, onFail, className = '' }: Rota
       >
         {failed ? (
           <span className="font-mono text-[10px] uppercase tracking-wider text-eft-text-muted text-center leading-tight">
-            {item.shortName}
+            {shortLabel}
           </span>
         ) : (
           <img
             src={item.iconLink}
-            alt={item.shortName}
+            alt={shortLabel}
             draggable={false}
             onError={() => onFail(item.id)}
             className="max-h-full max-w-full object-contain select-none"
@@ -183,6 +186,7 @@ export function ExtractTetrisMode({
   onShare,
   onOpenModal,
 }: ExtractTetrisModeProps) {
+  const { lang, t } = useLang()
   const isLocked = status !== 'playing'
 
   const itemById = useMemo(() => new Map(items.map((item) => [item.id, item])), [items])
@@ -330,10 +334,11 @@ export function ExtractTetrisMode({
     [placements, items, solution]
   )
 
+  const rankLabel = t.tetris.ranks[evaluation.rank.code].label
   const shareText = useMemo(
     () =>
       buildViralShareText({
-        modeLabel: 'Loot Bag',
+        modeLabel: t.modes.tetris.label,
         dayNumber,
         utcDate,
         attemptsUsed: 1,
@@ -342,9 +347,11 @@ export function ExtractTetrisMode({
         isEndless,
         currentStreak: stats.currentStreak,
         emojiGrid: evaluation.emojiGrid,
-        scoreText: `${evaluation.efficiency}% (${evaluation.rank.label})`,
+        scoreText: `${evaluation.efficiency}% (${rankLabel})`,
+        endlessLabel: t.share.endless,
+        streakLabel: t.share.streak(stats.currentStreak),
       }),
-    [dayNumber, utcDate, evaluation, isEndless, stats.currentStreak]
+    [t, dayNumber, utcDate, evaluation, rankLabel, isEndless, stats.currentStreak]
   )
 
   const computeCellFromPointer = useCallback(
@@ -755,23 +762,22 @@ export function ExtractTetrisMode({
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-eft-border">
             <div className="space-y-0.5">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-                {isLocked ? 'Unpacked' : 'Click or drag'}
+                {isLocked ? t.tetris.lootEyebrowLocked : t.tetris.lootEyebrow}
               </p>
               <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-eft-text">
-                {isLocked ? 'Left Behind' : 'Dead PMC Loot'}
+                {isLocked ? t.tetris.lootTitleLocked : t.tetris.lootTitle}
               </h3>
             </div>
 
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
               <span className="px-2 py-1 rounded-sm border border-eft-border bg-eft-bg-deep text-eft-text-secondary">
-                {unplacedItems.length} {unplacedItems.length === 1 ? 'Item' : 'Items'}
+                {t.tetris.itemCount(unplacedItems.length)}
               </span>
               {!isLocked && (
                 <span
                   className="px-2 py-1 rounded-sm border border-eft-border bg-eft-bg-deep text-eft-text-muted"
-                  title="Combined size of all 10 items in the loot pile"
                 >
-                  {totalArea} Slots Total
+                  {t.tetris.totalSlots(totalArea)}
                 </span>
               )}
             </div>
@@ -780,9 +786,7 @@ export function ExtractTetrisMode({
           {unplacedItems.length === 0 ? (
             <div className="min-h-[140px] rounded-sm border border-dashed border-eft-border bg-eft-bg-deep/50 flex items-center justify-center p-6 text-center">
               <p className="font-mono text-xs uppercase tracking-wider text-eft-text-muted">
-                {isLocked
-                  ? 'Every item was packed.'
-                  : 'All items packed. Click an item in the bag to return it.'}
+                {isLocked ? t.tetris.allPackedLocked : t.tetris.allPackedActive}
               </p>
             </div>
           ) : (
@@ -808,8 +812,18 @@ export function ExtractTetrisMode({
                     }}
                     title={
                       isLocked
-                        ? `${item.name} - ₽${formatRub(item.avg24hPrice)} (${item.width}x${item.height})`
-                        : `${item.name} (${item.width}x${item.height}) - click or drag to pack`
+                        ? t.tetris.itemTooltipLocked(
+                            localizedName(item, lang),
+                            formatRub(item.avg24hPrice),
+                            item.width,
+                            item.height
+                          )
+                        : t.tetris.itemTooltipActive(
+                            localizedName(item, lang),
+                            item.width,
+                            item.height,
+                            false
+                          )
                     }
                     className={`group relative rounded-sm border bg-eft-bg-deep overflow-hidden text-left transition-[border-color,box-shadow,opacity,transform] ${
                       isLocked ? 'cursor-default' : 'cursor-grab active:cursor-grabbing touch-none select-none'
@@ -852,18 +866,18 @@ export function ExtractTetrisMode({
                           : 'bg-eft-bg-deep/90 text-eft-text-muted border border-eft-border/80'
                       }`}
                     >
-                      {wasOptimalMiss ? 'OPT' : `${item.width}×${item.height}`}
+                      {wasOptimalMiss ? t.tetris.optTag : `${item.width}x${item.height}`}
                     </span>
 
                     {/* Top-left shortName */}
                     <span className="pointer-events-none absolute top-0.5 left-0.5 max-w-[78%] truncate px-1 rounded-[2px] bg-eft-bg-deep/85 font-mono text-[9px] font-semibold text-eft-text leading-tight">
-                      {item.shortName}
+                      {localizedShortName(item, lang)}
                     </span>
 
                     {/* Held tag */}
                     {isHeldHere && (
                       <span className="pointer-events-none absolute bottom-0.5 inset-x-0.5 text-center rounded-[2px] bg-eft-accent text-eft-bg-deep font-mono text-[9px] font-bold uppercase tracking-wider leading-tight">
-                        Selected
+                        {t.tetris.selectedTag}
                       </span>
                     )}
 
@@ -888,13 +902,11 @@ export function ExtractTetrisMode({
 
           {!isLocked && (
             <div className="pt-2.5 border-t border-eft-border/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-eft-text-muted">
-              <span>Prices stay hidden until you extract.</span>
+              <span>{t.tetris.pricesHidden}</span>
               {held?.origin === 'bag' ? (
-                <span className="text-eft-accent-bright">Tap here to return item to loot</span>
+                <span className="text-eft-accent-bright">{t.tetris.tapToReturn}</span>
               ) : (
-                <span>
-                  Press <kbd className="px-1.5 py-0.5 rounded-[2px] border border-eft-border-strong bg-eft-bg-deep text-eft-text">R</kbd> to rotate
-                </span>
+                <span>{t.tetris.pressR}</span>
               )}
             </div>
           )}
@@ -909,11 +921,11 @@ export function ExtractTetrisMode({
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
                 {isLocked && viewMode === 'optimal'
-                  ? 'Solver Benchmark'
-                  : 'Tactical Rig · 5×4 Grid'}
+                  ? t.tetris.bagEyebrowOptimal
+                  : t.tetris.bagEyebrow}
               </p>
               <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-eft-text">
-                {isLocked && viewMode === 'optimal' ? 'Optimal Bag' : 'Your Backpack'}
+                {isLocked && viewMode === 'optimal' ? t.tetris.bagTitleOptimal : t.tetris.bagTitle}
               </h3>
             </div>
 
@@ -921,7 +933,7 @@ export function ExtractTetrisMode({
               <p className="stat-mono text-sm font-bold text-eft-text">
                 {isLocked && viewMode === 'optimal' ? solution.usedSlots : usedSlots} / {GRID_AREA}{' '}
                 <span className="font-mono text-[10px] uppercase tracking-wider text-eft-text-muted font-normal">
-                  slots
+                  {t.tetris.slotsUnit}
                 </span>
               </p>
               <div className="w-28 h-1.5 rounded-[2px] bg-eft-bg-deep border border-eft-border overflow-hidden mt-1">
@@ -1011,8 +1023,8 @@ export function ExtractTetrisMode({
                     tabIndex={isLocked ? undefined : 0}
                     aria-label={
                       isLocked
-                        ? `${item.name}, ₽${formatRub(item.avg24hPrice)}`
-                        : `${item.name}, placed at column ${p.x + 1} row ${p.y + 1}. Click or drag to move.`
+                        ? `${localizedName(item, lang)}, ₽${formatRub(item.avg24hPrice)}`
+                        : `${localizedName(item, lang)}, ${p.x + 1},${p.y + 1}`
                     }
                     onPointerDown={(e) => {
                       if (!isLocked) startItemPointerDown(e, item, 'bag', p)
@@ -1034,8 +1046,17 @@ export function ExtractTetrisMode({
                     }}
                     title={
                       isLocked
-                        ? `${item.name} - ₽${formatRub(item.avg24hPrice)} (₽${formatRub(Math.round(item.avg24hPrice / (item.width * item.height)))}/slot)`
-                        : `${item.name} (${p.width}x${p.height}${p.rotated ? ', rotated' : ''}) - click or drag to move`
+                        ? t.tetris.bagTooltipLocked(
+                            localizedName(item, lang),
+                            formatRub(item.avg24hPrice),
+                            formatRub(Math.round(item.avg24hPrice / (item.width * item.height)))
+                          )
+                        : t.tetris.itemTooltipActive(
+                            localizedName(item, lang),
+                            p.width,
+                            p.height,
+                            p.rotated
+                          )
                     }
                     className={`group relative w-full h-full rounded-[2px] border overflow-hidden ${
                       isLocked
@@ -1064,7 +1085,7 @@ export function ExtractTetrisMode({
 
                     {/* Item shortName */}
                     <span className="pointer-events-none absolute top-0.5 left-0.5 max-w-[76%] truncate px-1 rounded-[2px] bg-black/75 font-mono text-[9px] font-semibold text-eft-text leading-tight">
-                      {item.shortName}
+                      {localizedShortName(item, lang)}
                     </span>
 
                     {/* Rotation badge */}
@@ -1081,7 +1102,7 @@ export function ExtractTetrisMode({
                     {!isLocked && (
                       <button
                         type="button"
-                        aria-label={`Remove ${item.shortName} from backpack`}
+                        aria-label={t.tetris.removeAria(localizedShortName(item, lang))}
                         onPointerDown={(e) => e.stopPropagation()}
                         onClick={(e) => {
                           e.stopPropagation()
@@ -1161,7 +1182,7 @@ export function ExtractTetrisMode({
                   }`}
                 >
                   <RefreshIcon className="w-3.5 h-3.5" />
-                  <span>Rotate (R)</span>
+                  <span>{t.tetris.rotateBtn}</span>
                 </button>
 
                 {held?.origin === 'bag' && (
@@ -1170,7 +1191,7 @@ export function ExtractTetrisMode({
                     onClick={() => returnItemToLoot(held.itemId)}
                     className="h-10 px-3 rounded-sm border border-eft-border-strong bg-eft-card-elevated hover:bg-eft-wrong-bg hover:border-eft-wrong text-eft-text-secondary hover:text-eft-text font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
                   >
-                    Return
+                    {t.tetris.returnBtn}
                   </button>
                 )}
 
@@ -1180,7 +1201,7 @@ export function ExtractTetrisMode({
                     onClick={handleClearBag}
                     className="h-10 px-3 rounded-sm border border-eft-border bg-eft-bg-deep hover:border-eft-border-strong text-eft-text-muted hover:text-eft-text font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
                   >
-                    Clear
+                    {t.tetris.clearBtn}
                   </button>
                 )}
               </div>
@@ -1195,7 +1216,7 @@ export function ExtractTetrisMode({
                     : 'border-eft-border bg-eft-bg-deep text-eft-text-muted/60 cursor-not-allowed'
                 }`}
               >
-                {placements.length > 0 ? 'Extract' : 'Pack at least 1 item'}
+                {placements.length > 0 ? t.tetris.extractBtn : t.tetris.packOneMin}
               </button>
             </div>
           ) : (
@@ -1204,7 +1225,7 @@ export function ExtractTetrisMode({
               <div className="grid grid-cols-2 gap-2 rounded-sm border border-eft-border bg-eft-bg-deep p-2.5">
                 <div>
                   <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-eft-text-muted">
-                    Your Haul
+                    {t.tetris.yourHaul}
                   </p>
                   <p className="stat-mono text-base font-bold text-eft-text">
                     ₽{formatRub(animatedPlayerValue)}
@@ -1212,7 +1233,7 @@ export function ExtractTetrisMode({
                 </div>
                 <div className="text-right">
                   <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-eft-correct">
-                    Optimal Haul
+                    {t.tetris.optimalHaul}
                   </p>
                   <p className="stat-mono text-base font-bold text-eft-correct">
                     ₽{formatRub(animatedOptimalValue)}
@@ -1234,8 +1255,8 @@ export function ExtractTetrisMode({
               >
                 <span>
                   {viewMode === 'optimal'
-                    ? 'Back to Your Bag'
-                    : 'Compare with Optimal Bag'}
+                    ? t.tetris.backToYourBag
+                    : t.tetris.compareOptimal}
                 </span>
               </button>
             </div>
@@ -1251,16 +1272,16 @@ export function ExtractTetrisMode({
               <div
                 className={`px-3.5 py-2 rounded-sm border-2 font-display font-bold text-2xl sm:text-3xl tracking-[0.08em] uppercase leading-none ${getRankBadgeClasses(evaluation.rank)}`}
               >
-                {evaluation.rank.label}
+                {rankLabel}
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-eft-text-muted">
-                  Extraction Efficiency
+                  {t.tetris.efficiencyLabel}
                 </p>
                 <p className="stat-mono text-2xl font-bold text-eft-text leading-tight">
                   {evaluation.efficiency}%{' '}
                   <span className="text-xs font-mono font-normal text-eft-text-secondary">
-                    ({evaluation.won ? 'Cleared ≥70%' : 'Below 70%'})
+                    ({evaluation.won ? t.tetris.clearedThreshold : t.tetris.belowThreshold})
                   </span>
                 </p>
               </div>
@@ -1269,18 +1290,18 @@ export function ExtractTetrisMode({
             <div className="text-left sm:text-right font-mono text-xs">
               {valueGap === 0 ? (
                 <p className="text-eft-correct font-semibold uppercase tracking-wider">
-                  Optimal bag
+                  {t.tetris.optimalBagText}
                 </p>
               ) : (
                 <p className="text-eft-text-secondary">
-                  Left on the table:{' '}
+                  {t.tetris.leftOnTable}{' '}
                   <span className="stat-mono text-eft-accent-bright font-bold">
                     ₽{formatRub(valueGap)}
                   </span>
                 </p>
               )}
               <p className="text-[10px] text-eft-text-muted mt-0.5 uppercase tracking-wider">
-                Exact optimal solved in {solution.solveTimeMs}ms
+                {t.tetris.solvedIn(solution.solveTimeMs)}
               </p>
             </div>
           </section>
@@ -1291,19 +1312,19 @@ export function ExtractTetrisMode({
             maxAttempts={1}
             headline={
               evaluation.efficiency >= 95
-                ? `Best haul (${evaluation.efficiency}%)`
+                ? t.tetris.headlineBest(evaluation.efficiency)
                 : evaluation.won
-                  ? `Extracted at ${evaluation.efficiency}%`
-                  : `Low haul (${evaluation.efficiency}%)`
+                  ? t.tetris.headlineWon(evaluation.efficiency)
+                  : t.tetris.headlineLow(evaluation.efficiency)
             }
-            revealLabel={`Rank ${evaluation.rank.label}`}
+            revealLabel={`${t.tetris.rankPrefix} ${rankLabel}`}
             revealValue={`${evaluation.efficiency}%`}
             revealSubtext={`₽${formatRub(evaluation.playerValue)} / ₽${formatRub(evaluation.optimalValue)}`}
             shareText={shareText}
             countdown={countdown}
             isEndless={isEndless}
             stats={stats}
-            nextButtonLabel="Next Random Bag"
+            nextButtonLabel={t.modes.tetris.nextEndlessLabel}
             nextUnfinishedLabel={nextUnfinishedLabel}
             onNextUnfinished={onNextUnfinished}
             onNextEndless={onNextEndless}
@@ -1340,7 +1361,7 @@ export function ExtractTetrisMode({
             onFail={markImageFailed}
           />
           <span className="absolute top-0.5 left-0.5 px-1 rounded-[2px] bg-black/80 font-mono text-[9px] font-semibold text-eft-text">
-            {activeItem.shortName}
+            {localizedShortName(activeItem, lang)}
           </span>
         </div>
       )}

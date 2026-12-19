@@ -53,7 +53,9 @@ export type VisualCue = 'weapon' | 'ammo' | 'meds' | 'key' | 'gear' | 'barter'
 export interface ConnectionCard {
   id: string
   name: string
+  nameRu: string
   shortName: string
+  shortNameRu: string
   iconLink: string
   source: ConnectionSource
   visualCue: VisualCue
@@ -66,7 +68,9 @@ export interface ConnectionGroup {
   id: string
   tier: ConnectionTier
   title: string
+  titleRu: string
   explanation: string
+  explanationRu: string
   cards: ConnectionCard[]
 }
 
@@ -103,7 +107,9 @@ interface CategoryRule {
   id: string
   tier: ConnectionTier
   title: string
+  titleRu: string
   explanation: string
+  explanationRu: string
   families: readonly string[]
   matches: (card: ConnectionCard) => boolean
   requireMixedWeaponClasses?: boolean
@@ -137,7 +143,9 @@ export function buildUnifiedCards(
     pushUnique({
       id: w.id,
       name: w.name,
+      nameRu: w.nameRu,
       shortName: w.shortName,
+      shortNameRu: w.shortNameRu,
       iconLink: w.iconLink,
       source: 'weapon',
       visualCue: getVisualCue('weapon'),
@@ -148,7 +156,9 @@ export function buildUnifiedCards(
     pushUnique({
       id: a.id,
       name: a.name,
+      nameRu: a.nameRu,
       shortName: a.shortName,
+      shortNameRu: a.shortNameRu,
       iconLink: a.iconLink,
       source: 'ammo',
       visualCue: getVisualCue('ammo'),
@@ -159,7 +169,9 @@ export function buildUnifiedCards(
     pushUnique({
       id: f.id,
       name: f.name,
+      nameRu: f.nameRu,
       shortName: f.shortName,
+      shortNameRu: f.shortNameRu,
       iconLink: f.iconLink,
       source: 'flea',
       visualCue: getVisualCue('flea', f.category),
@@ -174,7 +186,6 @@ function isSameNormalizedLabel(a: string, b: string): boolean {
 }
 
 function buildCategoryRules(
-  allCards: readonly ConnectionCard[],
   weapons: readonly Weapon[]
 ): CategoryRule[] {
   const rules: CategoryRule[] = []
@@ -185,7 +196,9 @@ function buildCategoryRules(
       id: 't1-2x2-slots',
       tier: 1,
       title: '2×2 Slot Items',
+      titleRu: 'Предметы 2×2 слота',
       explanation: 'All 4 take up exactly 2×2 inventory slots',
+      explanationRu: 'Все 4 занимают ровно 2×2 слота в схроне',
       families: ['slot-2x2', 'slot-size'],
       matches: (card) => {
         if (card.source === 'flea') return card.flea?.width === 2 && card.flea?.height === 2
@@ -197,7 +210,9 @@ function buildCategoryRules(
       id: 't1-tracer-rounds',
       tier: 1,
       title: 'Tracer Rounds',
+      titleRu: 'Трассирующие патроны',
       explanation: 'All 4 cartridges leave a visible tracer trail',
+      explanationRu: 'Все 4 патрона являются трассерами',
       families: ['ammo-tracer'],
       matches: (card) => card.source === 'ammo' && Boolean(card.ammo?.tracer),
     },
@@ -205,7 +220,9 @@ function buildCategoryRules(
       id: 't1-rpm-800',
       tier: 1,
       title: 'Weapons with 800+ RPM',
+      titleRu: 'Оружие со скорострельностью 800+',
       explanation: 'All 4 firearms have a fire rate of 800 RPM or higher',
+      explanationRu: 'Все 4 ствола имеют темп стрельбы 800 выстр/мин или выше',
       families: ['weapon-rpm'],
       matches: (card) => card.source === 'weapon' && (card.weapon?.fireRate ?? 0) >= 800,
     },
@@ -213,7 +230,9 @@ function buildCategoryRules(
       id: 't1-under-01kg',
       tier: 1,
       title: 'Items Weighing Under 0.1 kg',
+      titleRu: 'Предметы легче 0.1 кг',
       explanation: 'All 4 loot items weigh strictly less than 0.10 kg',
+      explanationRu: 'Все 4 предмета весят строго меньше 0.10 кг',
       families: ['flea-weight'],
       matches: (card) => card.source === 'flea' && (card.flea?.weight ?? Infinity) < 0.1,
     },
@@ -221,7 +240,9 @@ function buildCategoryRules(
       id: 't1-long-3-slot',
       tier: 1,
       title: '3-Slot Long Items (1×3 or 3×1)',
+      titleRu: 'Узкие предметы на 3 слота (1×3 / 3×1)',
       explanation: 'All 4 occupy a straight 1×3 or 3×1 strip in your stash',
+      explanationRu: 'Все 4 занимают полосу 1×3 или 3×1 в схроне',
       families: ['slot-3long', 'slot-size'],
       matches: (card) => {
         const w = card.source === 'flea' ? card.flea?.width : card.weapon?.width
@@ -243,7 +264,9 @@ function buildCategoryRules(
       id: 't2-trader-therapist',
       tier: 2,
       title: 'Best Sold to Therapist',
+      titleRu: 'Выгоднее продать Терапевту',
       explanation: 'All 4 fetch the highest trader payout from Therapist',
+      explanationRu: 'За все 4 максимальную цену платит Терапевт',
       families: ['best-trader'],
       matches: (card) => getBestTrader(card) === 'Therapist',
     },
@@ -251,7 +274,9 @@ function buildCategoryRules(
       id: 't2-trader-mechanic',
       tier: 2,
       title: 'Best Sold to Mechanic',
+      titleRu: 'Выгоднее продать Механику',
       explanation: 'All 4 fetch the highest trader payout from Mechanic',
+      explanationRu: 'За все 4 максимальную цену платит Механик',
       families: ['best-trader'],
       matches: (card) => getBestTrader(card) === 'Mechanic',
     },
@@ -259,7 +284,9 @@ function buildCategoryRules(
       id: 't2-trader-jaeger',
       tier: 2,
       title: 'Best Sold to Jaeger',
+      titleRu: 'Выгоднее продать Егерю',
       explanation: 'All 4 fetch the highest trader payout from Jaeger',
+      explanationRu: 'За все 4 максимальную цену платит Егерь',
       families: ['best-trader'],
       matches: (card) => getBestTrader(card) === 'Jaeger',
     },
@@ -267,7 +294,9 @@ function buildCategoryRules(
       id: 't2-trader-ragman',
       tier: 2,
       title: 'Best Sold to Ragman',
+      titleRu: 'Выгоднее продать Барахольщику',
       explanation: 'All 4 fetch the highest trader payout from Ragman',
+      explanationRu: 'За все 4 максимальную цену платит Барахольщик',
       families: ['best-trader'],
       matches: (card) => getBestTrader(card) === 'Ragman',
     },
@@ -275,7 +304,9 @@ function buildCategoryRules(
       id: 't2-price-over-150k',
       tier: 2,
       title: 'Flea Price Over 150,000 ₽',
+      titleRu: 'Цена на Барахолке выше 150,000 ₽',
       explanation: 'All 4 average more than 150,000 ₽ on the flea market',
+      explanationRu: 'Средняя цена всех 4 на Барахолке выше 150,000 ₽',
       families: ['flea-price'],
       matches: (card) => card.source === 'flea' && (card.flea?.avg24hPrice ?? 0) > 150_000,
     },
@@ -283,7 +314,9 @@ function buildCategoryRules(
       id: 't2-1slot-40k',
       tier: 2,
       title: '1-Slot Items Worth 40k+ ₽',
+      titleRu: '1-слотовые предметы от 40к ₽',
       explanation: 'All 4 are single-slot items averaging 40,000 ₽ or more',
+      explanationRu: 'Все 4 занимают 1 слот и стоят от 40,000 ₽',
       families: ['flea-price', 'slot-size'],
       matches: (card) =>
         card.source === 'flea' &&
@@ -299,7 +332,9 @@ function buildCategoryRules(
       id: 't3-pen-45',
       tier: 3,
       title: 'Ammo with 45+ Penetration',
+      titleRu: 'Патроны с пробитием 45+',
       explanation: 'All 4 rounds have 45 or higher penetration power',
+      explanationRu: 'У всех 4 патронов пробитие 45 или выше',
       families: ['ammo-pen'],
       matches: (card) => card.source === 'ammo' && (card.ammo?.penetrationPower ?? 0) >= 45,
     },
@@ -307,7 +342,9 @@ function buildCategoryRules(
       id: 't3-dmg-80',
       tier: 3,
       title: 'Ammo with 80+ Flesh Damage',
+      titleRu: 'Патроны с уроном 80+',
       explanation: 'All 4 rounds deal 80 or more flesh damage per hit',
+      explanationRu: 'Все 4 патрона наносят от 80 урона по плоти',
       families: ['ammo-dmg'],
       matches: (card) => card.source === 'ammo' && (card.ammo?.damage ?? 0) >= 80,
     },
@@ -315,7 +352,9 @@ function buildCategoryRules(
       id: 't3-smg-under-25kg',
       tier: 3,
       title: 'Submachine Guns Under 2.5 kg',
+      titleRu: 'Пистолеты-пулеметы легче 2.5 кг',
       explanation: 'All 4 are SMGs weighing strictly less than 2.50 kg',
+      explanationRu: 'Все 4 являются ПП весом меньше 2.50 кг',
       families: ['weapon-weight'],
       matches: (card) =>
         card.source === 'weapon' &&
@@ -326,7 +365,9 @@ function buildCategoryRules(
       id: 't3-fir-quests',
       tier: 3,
       title: 'Required for Found-in-Raid Quests',
+      titleRu: 'Нужны с галочкой (в рейде) для квестов',
       explanation: 'All 4 are specifically required Found-in-Raid for tasks',
+      explanationRu: 'Все 4 требуются с меткой "Найдено в рейде" по квестам',
       families: ['flea-quest'],
       matches: (card) => card.source === 'flea' && Boolean(card.flea?.isFirQuestItem),
     },
@@ -334,7 +375,9 @@ function buildCategoryRules(
       id: 't3-hideout-crafts',
       tier: 3,
       title: 'Used in Hideout Crafts',
+      titleRu: 'Используются в крафтах Убежища',
       explanation: 'All 4 are ingredients in at least one Hideout craft',
+      explanationRu: 'Все 4 нужны для крафтов в Убежище',
       families: ['flea-craft'],
       matches: (card) => card.source === 'flea' && Boolean(card.flea?.isHideoutCraft),
     },
@@ -342,70 +385,75 @@ function buildCategoryRules(
       id: 't3-trader-barters',
       tier: 3,
       title: 'Used in Trader Barters',
+      titleRu: 'Используются в бартерах у торговцев',
       explanation: 'All 4 are required ingredients in trader barter trades',
+      explanationRu: 'Все 4 нужны для обменов у торговцев',
       families: ['flea-barter-use'],
       matches: (card) => card.source === 'flea' && Boolean(card.flea?.isBarterItem),
     }
   )
 
-  // Tier 4 (Purple - Deceptive / Wordplay / Deep Lore)
+  // Tier 4 (Purple - Language-agnostic mechanical/ballistic/economy + bilingual-safe wordplay)
   rules.push(
     {
       id: 't4-shortname-number',
       tier: 4,
       title: 'ShortNames Containing a Number',
+      titleRu: 'Короткие названия с цифрой',
       explanation: 'All 4 shortNames include a digit (0-9)',
+      explanationRu: 'Во всех 4 коротких названиях есть цифра (0-9)',
       families: ['wordplay-number'],
       preferMixedVisualCues: true,
-      matches: (card) => /\d/.test(card.shortName),
+      matches: (card) => /\d/.test(card.shortName) && /\d/.test(card.shortNameRu),
     },
     {
       id: 't4-shortname-3chars',
       tier: 4,
       title: 'Exact 3-Character ShortNames',
+      titleRu: 'Короткие названия ровно из 3 символов',
       explanation: 'All 4 shortNames are strictly 3 characters long',
+      explanationRu: 'Все 4 коротких названия состоят ровно из 3 символов',
       families: ['wordplay-len'],
       preferMixedVisualCues: true,
-      matches: (card) => card.shortName.trim().length === 3,
+      matches: (card) =>
+        card.shortName.trim().length === 3 && card.shortNameRu.trim().length === 3,
     },
     {
       id: 't4-bulky-traps',
       tier: 4,
       title: 'Bulky Traps (4+ Slots, <10k ₽/Slot)',
+      titleRu: 'Дешевый крупногабарит (4+ слота, <10к ₽/слот)',
       explanation: 'All 4 take 4+ slots while averaging under 10,000 ₽ per slot',
+      explanationRu: 'Все 4 занимают 4+ слота при цене ниже 10,000 ₽ за слот',
       families: ['flea-price', 'slot-size'],
       matches: (card) => {
         if (card.source !== 'flea' || !card.flea) return false
         const area = card.flea.width * card.flea.height
         return area >= 4 && card.flea.avg24hPrice / area < 10_000
       },
+    },
+    {
+      id: 't4-heavy-weapons',
+      tier: 4,
+      title: 'Heavy Firearms (4.0+ kg)',
+      titleRu: 'Тяжелое оружие (от 4.0 кг)',
+      explanation: 'All 4 stock weapons weigh 4.00 kg or more',
+      explanationRu: 'Все 4 ствола в стоке весят 4.00 кг или больше',
+      families: ['weapon-weight'],
+      requireMixedWeaponClasses: true,
+      matches: (card) => card.source === 'weapon' && (card.weapon?.weight ?? 0) >= 4,
+    },
+    {
+      id: 't4-low-pen-ammo',
+      tier: 4,
+      title: 'Low-Pen Flesh Ammo (<=15 Pen)',
+      titleRu: 'Патроны по мясу (пробитие <=15)',
+      explanation: 'All 4 rounds have penetration power of 15 or less',
+      explanationRu: 'У всех 4 патронов пробитие 15 или ниже',
+      families: ['ammo-pen'],
+      matches: (card) => card.source === 'ammo' && (card.ammo?.penetrationPower ?? 999) <= 15,
     }
   )
-
-  // Dynamic Purple: ShortNames starting with the same letter across multiple item types.
-  const byFirstLetter = new Map<string, ConnectionCard[]>()
-  for (const card of allCards) {
-    const ch = card.shortName.trim().charAt(0).toUpperCase()
-    if (!/^[A-Z]$/.test(ch)) continue
-    const list = byFirstLetter.get(ch)
-    if (list) list.push(card)
-    else byFirstLetter.set(ch, [card])
-  }
-  for (const [letter, list] of [...byFirstLetter.entries()].sort()) {
-    const uniqueLabels = new Set(list.map((c) => c.shortName.trim().toLowerCase()))
-    const cues = new Set(list.map((c) => c.visualCue))
-    if (uniqueLabels.size >= CONNECTIONS_GROUP_SIZE && cues.size >= 2) {
-      rules.push({
-        id: `t4-starts-with-${letter.toLowerCase()}`,
-        tier: 4,
-        title: `ShortNames Starting With "${letter}"`,
-        explanation: `All 4 item shortNames begin with the letter "${letter}"`,
-        families: ['wordplay-letter'],
-        preferMixedVisualCues: true,
-        matches: (card) => card.shortName.trim().charAt(0).toUpperCase() === letter,
-      })
-    }
-  }
 
   // Dynamic Purple: Weapons sharing exact ergonomics across mixed weapon classes.
   const byErgo = new Map<number, Weapon[]>()
@@ -421,7 +469,9 @@ function buildCategoryRules(
         id: `t4-weapon-ergo-${ergo}`,
         tier: 4,
         title: `Exact ${ergo} Ergonomics (Mixed Classes)`,
+        titleRu: `Ровно ${ergo} эргономики (разные классы)`,
         explanation: `All 4 firearms share a base factory ergonomics of ${ergo}`,
+        explanationRu: `Базовая эргономика всех 4 стволов равна ${ergo}`,
         families: ['weapon-ergo'],
         requireMixedWeaponClasses: true,
         matches: (card) => card.source === 'weapon' && card.weapon?.ergonomics === ergo,
@@ -443,7 +493,9 @@ function buildCategoryRules(
         id: `t4-weapon-cal-${caliber.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
         tier: 4,
         title: `${caliber} Firearms (Mixed Classes)`,
+        titleRu: `Оружие под ${caliber} (разные классы)`,
         explanation: `All 4 weapons chamber ${caliber} across different weapon classes`,
+        explanationRu: `Все 4 ствола используют ${caliber} в разных классах`,
         families: ['weapon-caliber'],
         requireMixedWeaponClasses: true,
         matches: (card) => card.source === 'weapon' && card.weapon?.caliber === caliber,
@@ -580,7 +632,7 @@ function generatePuzzleWithRng(
   rng: () => number
 ): ConnectionsPuzzle {
   const allCards = buildUnifiedCards(weapons, ammo, fleaItems)
-  const allRules = buildCategoryRules(allCards, weapons)
+  const allRules = buildCategoryRules(weapons)
 
   const matchingByRuleId = new Map<string, ConnectionCard[]>()
   for (const rule of allRules) {
@@ -686,7 +738,9 @@ function generatePuzzleWithRng(
         id: rule.id,
         tier: rule.tier,
         title: rule.title,
+        titleRu: rule.titleRu,
         explanation: rule.explanation,
+        explanationRu: rule.explanationRu,
         cards: result.picked,
       })
     }
@@ -768,7 +822,9 @@ function generatePuzzleWithRng(
       id: rule.id,
       tier: rule.tier,
       title: rule.title,
+      titleRu: rule.titleRu,
       explanation: rule.explanation,
+      explanationRu: rule.explanationRu,
       cards: picked,
     })
   }
@@ -910,17 +966,22 @@ export function buildConnectionsShareText(options: {
   isEndless: boolean
   currentStreak?: number
   emojiGrid: string
+  modeLabel?: string
+  endlessLabel?: string
+  streakLabel?: string
   url?: string
 }): string {
+  const modeName = options.modeLabel ?? 'Intel Grid'
+  const endlessTag = options.endlessLabel ?? 'Endless'
   const header = options.isEndless
-    ? `DAILYRAID · Intel Grid (Endless)`
-    : `DAILYRAID #${options.dayNumber} · Intel Grid (${options.utcDate})`
+    ? `DAILYRAID · ${modeName} (${endlessTag})`
+    : `DAILYRAID #${options.dayNumber} · ${modeName} (${options.utcDate})`
   const lines = [header]
   if (!options.isEndless && typeof options.currentStreak === 'number') {
     const safeStreak = Number.isFinite(options.currentStreak)
       ? Math.max(0, Math.floor(options.currentStreak))
       : 0
-    lines.push(`Streak: ${safeStreak}`)
+    lines.push(options.streakLabel ?? `Streak: ${safeStreak}`)
   }
   if (options.emojiGrid.trim()) {
     lines.push('', options.emojiGrid.trim())

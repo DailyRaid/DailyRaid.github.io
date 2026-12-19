@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { localizedName, localizedShortName, useLang } from '../i18n/LanguageContext'
 import type { GameStatus, ModeStats } from '../types/game'
 import type { Ammo } from '../types/tarkov'
 import {
@@ -35,15 +36,6 @@ interface SearchableAmmo extends SearchableItem {
   ammo: Ammo
 }
 
-const HEADERS = [
-  'Round',
-  'Caliber',
-  'Damage',
-  'Penetration',
-  'Armor Dmg %',
-  'Tracer',
-] as const
-
 export function AmmoGame({
   ammoList,
   target,
@@ -62,6 +54,7 @@ export function AmmoGame({
   onShare,
   onOpenModal,
 }: AmmoGameProps) {
+  const { lang, t } = useLang()
   // Capture initial hydrated count so saved rows do not replay flip animations on load.
   const [initialGuessCount] = useState(guesses.length)
 
@@ -75,9 +68,12 @@ export function AmmoGame({
       ammoList.map((ammo) => ({
         id: ammo.id,
         name: ammo.name,
+        nameRu: ammo.nameRu,
         shortName: ammo.shortName,
+        shortNameRu: ammo.shortNameRu,
         iconLink: ammo.iconLink,
         subtitle: ammo.caliber,
+        subtitleRu: ammo.categoryRu,
         ammo,
       })),
     [ammoList]
@@ -99,7 +95,7 @@ export function AmmoGame({
   const shareText = useMemo(
     () =>
       buildViralShareText({
-        modeLabel: 'Ammo',
+        modeLabel: t.modes.ammo.label,
         dayNumber,
         utcDate,
         attemptsUsed: evaluations.length,
@@ -108,8 +104,10 @@ export function AmmoGame({
         isEndless,
         currentStreak: stats.currentStreak,
         emojiGrid: buildAmmoEmojiGrid(evaluations),
+        endlessLabel: t.share.endless,
+        streakLabel: t.share.streak(stats.currentStreak),
       }),
-    [dayNumber, utcDate, evaluations, isWon, isEndless, stats.currentStreak]
+    [t, dayNumber, utcDate, evaluations, isWon, isEndless, stats.currentStreak]
   )
 
   const displayRows = useMemo(
@@ -138,16 +136,16 @@ export function AmmoGame({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-              Close range: ±15%
+              {t.ammo.eyebrow}
             </p>
             <h3 className="font-display font-bold text-xl uppercase tracking-wide text-eft-text">
-              Guess the ammo
+              {t.ammo.heading}
             </h3>
           </div>
 
           <div className="px-3 py-1.5 rounded-sm bg-eft-bg-deep border border-eft-border font-mono text-xs">
             <span className="text-eft-text-muted uppercase tracking-wider mr-1.5">
-              Tries Left
+              {t.common.triesLeft}
             </span>
             <span
               className={`stat-mono font-semibold ${
@@ -165,8 +163,8 @@ export function AmmoGame({
           <ItemSearch
             items={searchableAmmo}
             excludedIds={excludedIds}
-            placeholder="Type an ammo round (e.g. M855A1, BP, M61, Flechette)..."
-            ariaLabel="Search ammo rounds"
+            placeholder={t.search.ammoPlaceholder}
+            ariaLabel={t.search.ammoAria}
             onSelect={handleSelect}
           />
         )}
@@ -175,8 +173,8 @@ export function AmmoGame({
           wrongCount={wrongCount}
           isFinished={isFinished}
           iconLink={target.iconLink}
-          shortName={target.shortName}
-          hintSubtitle="Cartridge silhouette and opening character of the round's short name."
+          shortName={localizedShortName(target, lang)}
+          hintSubtitle={t.ammo.hintSubtitle}
         />
       </section>
 
@@ -186,14 +184,14 @@ export function AmmoGame({
           won={isWon}
           attemptsUsed={evaluations.length}
           maxAttempts={MAX_AMMO_ATTEMPTS}
-          revealLabel="Target Cartridge"
-          revealValue={target.name}
-          revealSubtext={`DMG ${target.damage} · PEN ${target.penetrationPower} · ARM ${target.armorDamage}% · ${target.tracer ? 'Tracer' : 'Non-Tracer'}`}
+          revealLabel={t.ammo.revealLabel}
+          revealValue={localizedName(target, lang)}
+          revealSubtext={`DMG ${target.damage} · PEN ${target.penetrationPower} · ARM ${target.armorDamage}% · ${target.tracer ? t.ammo.tracer : t.ammo.nonTracer}`}
           shareText={shareText}
           countdown={countdown}
           isEndless={isEndless}
           stats={stats}
-          nextButtonLabel="Next Random Round"
+          nextButtonLabel={t.modes.ammo.nextEndlessLabel}
           nextUnfinishedLabel={nextUnfinishedLabel}
           onNextUnfinished={onNextUnfinished}
           onNextEndless={onNextEndless}
@@ -207,17 +205,17 @@ export function AmmoGame({
         {displayRows.length === 0 ? (
           <div className="py-10 text-center space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-eft-text-muted">
-              No guesses yet
+              {t.common.noGuessesYet}
             </p>
             <p className="text-sm text-eft-text-secondary">
-              Pick a round above to compare stats.
+              {t.ammo.emptyHint}
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto pb-1">
             <div className="min-w-[660px] space-y-2">
               <div className="grid grid-cols-[1.5fr_1.15fr_0.85fr_0.9fr_0.95fr_0.75fr] gap-2 px-1">
-                {HEADERS.map((header) => (
+                {t.ammo.headers.map((header) => (
                   <div
                     key={header}
                     className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-eft-text-muted pb-1 border-b border-eft-border"
@@ -243,21 +241,21 @@ export function AmmoGame({
                           ? 'bg-eft-correct-bg border-eft-correct'
                           : 'bg-eft-bg-deep border-eft-border-strong'
                       } ${animate ? 'flip-tile' : ''}`}
-                      title={ammo.name}
+                      title={localizedName(ammo, lang)}
                     >
                       <img
                         src={ammo.iconLink}
-                        alt={ammo.name}
+                        alt={localizedName(ammo, lang)}
                         className="h-8 w-10 object-contain"
                       />
                       <span className="text-[11px] font-semibold text-eft-text leading-tight line-clamp-1">
-                        {ammo.shortName}
+                        {localizedShortName(ammo, lang)}
                       </span>
                     </div>
 
                     <AttributeCell
                       match={evaluation.caliber}
-                      value={ammo.caliber}
+                      value={lang === 'ru' ? ammo.categoryRu : ammo.caliber}
                       delayMs={90}
                       animate={animate}
                       mono
@@ -288,7 +286,7 @@ export function AmmoGame({
                     />
                     <AttributeCell
                       match={evaluation.tracer}
-                      value={ammo.tracer ? 'Yes' : 'No'}
+                      value={ammo.tracer ? t.common.yes : t.common.no}
                       delayMs={450}
                       animate={animate}
                     />

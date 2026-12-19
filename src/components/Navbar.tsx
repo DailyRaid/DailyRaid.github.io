@@ -1,3 +1,4 @@
+import { useLang } from '../i18n/LanguageContext'
 import {
   GAME_MODES,
   type GameMode,
@@ -27,6 +28,8 @@ export function Navbar({
   onSelectMode,
   onSelectPlayMode,
 }: NavbarProps) {
+  const { lang, setLang, t } = useLang()
+
   const completedCount = GAME_MODES.filter(
     (m) => dailyState[m.id].status !== 'playing'
   ).length
@@ -41,7 +44,7 @@ export function Navbar({
             type="button"
             onClick={() => onSelectMode('flea')}
             className="flex flex-col items-start text-left cursor-pointer shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-eft-accent rounded-sm"
-            aria-label="DailyRaid home"
+            aria-label={t.brand.homeAria}
           >
             <img
               src="/logo.png"
@@ -49,20 +52,52 @@ export function Navbar({
               className="h-14 sm:h-16 md:h-20 w-auto object-contain block -my-2 sm:-my-3"
             />
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-eft-text-muted mt-0.5 leading-none">
-              Raid #{dayNumber} · {completedCount}/{GAME_MODES.length} Done
+              {t.brand.raidLabel(dayNumber, completedCount, GAME_MODES.length)}
             </span>
           </button>
 
-          {/* Right controls: UTC countdown + Daily/Endless toggle */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          {/* Right controls: Language switch + UTC countdown + Daily/Endless toggle */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            {/* Compact EN | RU switch */}
             <div
-              className="flex items-center gap-2 px-3 py-1.5 rounded-sm bg-eft-card border border-eft-border"
-              title={`Daily targets reset at 00:00 UTC (current date: ${utcDate})`}
+              role="group"
+              aria-label="Language"
+              className="inline-flex rounded-sm border border-eft-border bg-eft-bg p-0.5"
+            >
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+                className={`px-2 py-1 rounded-[2px] text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-eft-accent-muted text-eft-accent-bright border border-eft-border-accent'
+                    : 'text-eft-text-muted hover:text-eft-text border border-transparent'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('ru')}
+                aria-pressed={lang === 'ru'}
+                className={`px-2 py-1 rounded-[2px] text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${
+                  lang === 'ru'
+                    ? 'bg-eft-accent-muted text-eft-accent-bright border border-eft-border-accent'
+                    : 'text-eft-text-muted hover:text-eft-text border border-transparent'
+                }`}
+              >
+                RU
+              </button>
+            </div>
+
+            <div
+              className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-sm bg-eft-card border border-eft-border"
+              title={t.brand.utcTooltip(utcDate)}
             >
               <ClockIcon className="w-3.5 h-3.5 text-eft-accent shrink-0" />
               <div className="flex items-baseline gap-1.5 leading-none">
                 <span className="hidden sm:inline text-[10px] font-mono uppercase tracking-[0.16em] text-eft-text-muted">
-                  UTC Reset
+                  {t.brand.utcReset}
                 </span>
                 <span className="stat-mono text-xs sm:text-sm font-semibold text-eft-text tracking-wider">
                   {countdown}
@@ -72,7 +107,7 @@ export function Navbar({
 
             <div
               role="group"
-              aria-label="Play mode"
+              aria-label={t.playMode.groupAria}
               className="inline-flex rounded-sm border border-eft-border bg-eft-bg p-0.5"
             >
               <button
@@ -86,7 +121,7 @@ export function Navbar({
                 }`}
               >
                 <CalendarIcon className="w-3 h-3" />
-                <span>Daily</span>
+                <span>{t.playMode.daily}</span>
               </button>
               <button
                 type="button"
@@ -99,7 +134,7 @@ export function Navbar({
                 }`}
               >
                 <InfinityIcon className="w-3.5 h-3.5" />
-                <span>Endless</span>
+                <span>{t.playMode.endless}</span>
               </button>
             </div>
           </div>
@@ -107,7 +142,7 @@ export function Navbar({
 
         {/* 6-tab mode switcher */}
         <nav
-          aria-label="Game modes"
+          aria-label={t.playMode.navAria}
           className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 pb-2.5 pt-1 border-t border-eft-border/70"
         >
           {GAME_MODES.map((mode) => {
@@ -115,6 +150,7 @@ export function Navbar({
             const modeDaily = dailyState[mode.id]
             const isCompleted = modeDaily.status !== 'playing'
             const isWon = modeDaily.status === 'won'
+            const localizedMode = t.modes[mode.id]
 
             return (
               <button
@@ -134,21 +170,17 @@ export function Navbar({
                     isActive ? 'text-eft-accent' : 'text-eft-text-muted'
                   }`}
                 />
-                <span className="truncate">{mode.tabLabel ?? mode.label}</span>
+                <span className="truncate">{localizedMode.tabLabel}</span>
 
                 {isCompleted && (
                   <span
                     className="inline-flex items-center justify-center h-4 w-4 rounded-[2px] bg-eft-correct text-eft-text shrink-0"
                     title={
                       isWon
-                        ? mode.id === 'tetris'
-                          ? 'Extracted today'
-                          : mode.id === 'connections'
-                            ? 'Decoded today'
-                            : `Completed today (${modeDaily.guesses.length} guesses)`
-                        : 'Finished for today'
+                        ? localizedMode.completedTooltip(modeDaily.guesses.length)
+                        : localizedMode.finishedTooltip
                     }
-                    aria-label={isWon ? 'Completed today (won)' : 'Completed today'}
+                    aria-label={isWon ? t.playMode.cleared : t.playMode.completed}
                   >
                     <CheckIcon className="w-2.5 h-2.5" />
                   </span>

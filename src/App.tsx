@@ -22,6 +22,7 @@ import fleaItemsData from './data/fleaItems.json'
 import weaponsData from './data/weapons.json'
 import { useGameStore } from './hooks/useGameStore'
 import { useUtcCountdown } from './hooks/useUtcCountdown'
+import { localizedCategory, localizedName, useLang } from './i18n/LanguageContext'
 import { GAME_MODES, type GameMode, type PlayMode } from './types/game'
 import type { Ammo, FleaItem, Weapon } from './types/tarkov'
 import {
@@ -67,19 +68,27 @@ const zoomedIcons: ZoomableIconItem[] = [
   ...fleaItems.map((item) => ({
     id: item.id,
     name: item.name,
+    nameRu: item.nameRu,
     shortName: item.shortName,
+    shortNameRu: item.shortNameRu,
     iconLink: item.iconLink,
     subtitle: item.category,
+    subtitleRu: item.categoryRu,
     category: item.category,
+    categoryRu: item.categoryRu,
     source: 'flea' as const,
   })),
   ...weapons.map((weapon) => ({
     id: weapon.id,
     name: weapon.name,
+    nameRu: weapon.nameRu,
     shortName: weapon.shortName,
+    shortNameRu: weapon.shortNameRu,
     iconLink: weapon.iconLink,
     subtitle: weapon.category,
+    subtitleRu: weapon.categoryRu,
     category: weapon.category,
+    categoryRu: weapon.categoryRu,
     source: 'weapon' as const,
   })),
 ]
@@ -109,6 +118,7 @@ const weaponById = new Map(weapons.map((w) => [w.id, w]))
 const ammoById = new Map(ammo.map((a) => [a.id, a]))
 
 export function App() {
+  const { lang, t } = useLang()
   const {
     state,
     utcDate,
@@ -182,9 +192,9 @@ export function App() {
   const handleShare = useCallback(
     async (shareText: string) => {
       const ok = await copyToClipboard(shareText)
-      showToast(ok ? 'Copied' : 'Copy failed')
+      showToast(ok ? t.toast.copied : t.toast.copyFailed)
     },
-    [showToast]
+    [showToast, t.toast.copied, t.toast.copyFailed]
   )
 
   const handleComplete = useCallback(
@@ -302,18 +312,22 @@ export function App() {
         .filter((val): val is number => val !== null)
         .map((val) => evaluateFleaGuess(val, fleaTarget.avg24hPrice))
       const emojiGrid = buildFleaEmojiGrid(evals)
+      const label = t.modes.flea.label
       return {
         mode: 'flea',
-        modeLabel: 'Flea Price',
+        modeLabel: label,
         won,
         attemptsUsed: evals.length,
         maxAttempts: MAX_FLEA_ATTEMPTS,
-        answerName: fleaTarget.name,
-        answerSubtext: `₽${formatRub(fleaTarget.avg24hPrice)} · ${fleaTarget.category}`,
+        answerName: localizedName(fleaTarget, lang),
+        answerSubtext: t.flea.answerSubtext(
+          formatRub(fleaTarget.avg24hPrice),
+          localizedCategory(fleaTarget, lang)
+        ),
         answerImage: fleaTarget.iconLink,
         emojiGrid,
         shareText: buildViralShareText({
-          modeLabel: 'Flea Price',
+          modeLabel: label,
           dayNumber,
           utcDate,
           attemptsUsed: evals.length,
@@ -322,6 +336,8 @@ export function App() {
           isEndless,
           currentStreak: state.stats.flea.currentStreak,
           emojiGrid,
+          endlessLabel: t.share.endless,
+          streakLabel: t.share.streak(state.stats.flea.currentStreak),
         }),
       }
     }
@@ -332,18 +348,19 @@ export function App() {
         .filter((w): w is Weapon => Boolean(w))
         .map((w) => evaluateWeaponGuess(w, weaponTarget))
       const emojiGrid = buildWeaponEmojiGrid(evals)
+      const label = t.modes.weapon.label
       return {
         mode: 'weapon',
-        modeLabel: 'Weapon',
+        modeLabel: label,
         won,
         attemptsUsed: evals.length,
         maxAttempts: MAX_WEAPON_ATTEMPTS,
-        answerName: weaponTarget.name,
+        answerName: localizedName(weaponTarget, lang),
         answerSubtext: `${weaponTarget.caliber} · ${weaponTarget.fireRate} RPM · ${weaponTarget.width}x${weaponTarget.height}`,
         answerImage: weaponTarget.iconLink,
         emojiGrid,
         shareText: buildViralShareText({
-          modeLabel: 'Weapon',
+          modeLabel: label,
           dayNumber,
           utcDate,
           attemptsUsed: evals.length,
@@ -352,6 +369,8 @@ export function App() {
           isEndless,
           currentStreak: state.stats.weapon.currentStreak,
           emojiGrid,
+          endlessLabel: t.share.endless,
+          streakLabel: t.share.streak(state.stats.weapon.currentStreak),
         }),
       }
     }
@@ -362,18 +381,19 @@ export function App() {
         .filter((a): a is Ammo => Boolean(a))
         .map((a) => evaluateAmmoGuess(a, ammoTarget))
       const emojiGrid = buildAmmoEmojiGrid(evals)
+      const label = t.modes.ammo.label
       return {
         mode: 'ammo',
-        modeLabel: 'Ammo',
+        modeLabel: label,
         won,
         attemptsUsed: evals.length,
         maxAttempts: MAX_AMMO_ATTEMPTS,
-        answerName: ammoTarget.name,
+        answerName: localizedName(ammoTarget, lang),
         answerSubtext: `DMG ${ammoTarget.damage} · PEN ${ammoTarget.penetrationPower} · ARM ${ammoTarget.armorDamage}%`,
         answerImage: ammoTarget.iconLink,
         emojiGrid,
         shareText: buildViralShareText({
-          modeLabel: 'Ammo',
+          modeLabel: label,
           dayNumber,
           utcDate,
           attemptsUsed: evals.length,
@@ -382,6 +402,8 @@ export function App() {
           isEndless,
           currentStreak: state.stats.ammo.currentStreak,
           emojiGrid,
+          endlessLabel: t.share.endless,
+          streakLabel: t.share.streak(state.stats.ammo.currentStreak),
         }),
       }
     }
@@ -397,21 +419,27 @@ export function App() {
           .sort((a, b) => b.avg24hPrice - a.avg24hPrice)[0] ??
         itemById.get(tetrisSolution.optimalPlacements[0]?.itemId ?? '') ??
         tetrisPuzzle.items[0]
+      const rankLabel = t.tetris.ranks[evalResult.rank.code].label
+      const label = t.modes.tetris.label
 
       return {
         mode: 'tetris',
-        modeLabel: 'Loot Bag',
+        modeLabel: label,
         won: evalResult.won,
         attemptsUsed: 1,
         maxAttempts: 1,
-        answerLabel: 'Extracted Haul',
-        answerName: `₽${formatRub(evalResult.playerValue)} · ${evalResult.rank.label}`,
-        answerSubtext: `${evalResult.efficiency}% efficiency · Optimal ₽${formatRub(evalResult.optimalValue)} · ${evalResult.usedSlots}/20 slots`,
+        answerLabel: t.tetris.answerLabel,
+        answerName: `₽${formatRub(evalResult.playerValue)} · ${rankLabel}`,
+        answerSubtext: t.tetris.shareSubtext(
+          evalResult.efficiency,
+          formatRub(evalResult.optimalValue),
+          evalResult.usedSlots
+        ),
         answerImage: showcaseItem.iconLink,
         emojiGrid: evalResult.emojiGrid,
-        scoreBadge: `${evalResult.efficiency}% · ${evalResult.rank.label}`,
+        scoreBadge: `${evalResult.efficiency}% · ${rankLabel}`,
         shareText: buildViralShareText({
-          modeLabel: 'Loot Bag',
+          modeLabel: label,
           dayNumber,
           utcDate,
           attemptsUsed: 1,
@@ -420,7 +448,9 @@ export function App() {
           isEndless,
           currentStreak: state.stats.tetris.currentStreak,
           emojiGrid: evalResult.emojiGrid,
-          scoreText: `${evalResult.efficiency}% (${evalResult.rank.label})`,
+          scoreText: `${evalResult.efficiency}% (${rankLabel})`,
+          endlessLabel: t.share.endless,
+          streakLabel: t.share.streak(state.stats.tetris.currentStreak),
         }),
       }
     }
@@ -429,41 +459,50 @@ export function App() {
       const summary = evaluateConnectionsState(connectionsPuzzle, guesses)
       const showcaseCard =
         summary.solvedGroups[0]?.cards[0] ?? connectionsPuzzle.cards[0]
+      const label = t.modes.connections.label
       return {
         mode: 'connections',
-        modeLabel: 'Intel Grid',
+        modeLabel: label,
         won: summary.status === 'won',
         attemptsUsed: summary.mistakesUsed,
         maxAttempts: MAX_CONNECTIONS_MISTAKES,
-        answerLabel: 'Categories Decoded',
-        answerName: `${summary.solvedGroups.length}/4 Groups Solved`,
-        answerSubtext: `${summary.mistakesUsed}/${MAX_CONNECTIONS_MISTAKES} mistakes · ${utcDate}`,
+        answerLabel: t.connections.answerLabel,
+        answerName: t.connections.answerName(summary.solvedGroups.length),
+        answerSubtext: t.connections.answerSubtext(
+          summary.mistakesUsed,
+          MAX_CONNECTIONS_MISTAKES,
+          utcDate
+        ),
         answerImage: showcaseCard.iconLink,
         emojiGrid: summary.emojiGrid,
-        scoreBadge: `${summary.mistakesUsed}/${MAX_CONNECTIONS_MISTAKES} Mistakes`,
+        scoreBadge: t.connections.scoreBadge(summary.mistakesUsed, MAX_CONNECTIONS_MISTAKES),
         shareText: buildConnectionsShareText({
           dayNumber,
           utcDate,
           isEndless,
           currentStreak: state.stats.connections.currentStreak,
           emojiGrid: summary.emojiGrid,
+          modeLabel: label,
+          endlessLabel: t.share.endless,
+          streakLabel: t.share.streak(state.stats.connections.currentStreak),
         }),
       }
     }
 
     const emojiGrid = buildZoomedEmojiGrid(guesses, zoomedTarget.id)
+    const label = t.modes.zoomed.label
     return {
       mode: 'zoomed',
-      modeLabel: 'Zoomed Icon',
+      modeLabel: label,
       won,
       attemptsUsed: guesses.length,
       maxAttempts: MAX_ZOOMED_ATTEMPTS,
-      answerName: zoomedTarget.name,
-      answerSubtext: `${zoomedTarget.category} · ${zoomedTarget.source === 'weapon' ? 'Weapon' : 'Flea Item'}`,
+      answerName: localizedName(zoomedTarget, lang),
+      answerSubtext: `${lang === 'ru' ? zoomedTarget.categoryRu : zoomedTarget.category} · ${zoomedTarget.source === 'weapon' ? t.zoom.weaponSource : t.zoom.fleaSource}`,
       answerImage: zoomedTarget.iconLink,
       emojiGrid,
       shareText: buildViralShareText({
-        modeLabel: 'Zoomed Icon',
+        modeLabel: label,
         dayNumber,
         utcDate,
         attemptsUsed: guesses.length,
@@ -472,6 +511,8 @@ export function App() {
         isEndless,
         currentStreak: state.stats.zoomed.currentStreak,
         emojiGrid,
+        endlessLabel: t.share.endless,
+        streakLabel: t.share.streak(state.stats.zoomed.currentStreak),
       }),
     }
   }, [
@@ -489,20 +530,14 @@ export function App() {
     dayNumber,
     isEndless,
     state.stats,
+    lang,
+    t,
   ])
 
-  const nextEndlessLabel =
-    activeMode === 'flea'
-      ? 'Next Random Item'
-      : activeMode === 'weapon'
-        ? 'Next Random Weapon'
-        : activeMode === 'ammo'
-          ? 'Next Random Round'
-          : activeMode === 'tetris'
-            ? 'Next Random Bag'
-            : activeMode === 'connections'
-              ? 'Next Random Grid'
-              : 'Next Random Icon'
+  const nextEndlessLabel = t.modes[activeMode].nextEndlessLabel
+  const nextUnfinishedLabel = nextUnfinishedMode
+    ? t.modes[nextUnfinishedMode.id].label
+    : undefined
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -542,11 +577,11 @@ export function App() {
                 }`}
               >
                 {playMode === 'daily' ? (
-                  <span>Daily #{dayNumber}</span>
+                  <span>{t.playMode.dailyBadge(dayNumber)}</span>
                 ) : (
                   <>
                     <InfinityIcon className="w-3 h-3" />
-                    <span>Endless · Round {activeEndless.round}</span>
+                    <span>{t.playMode.endlessBadge(activeEndless.round)}</span>
                   </>
                 )}
               </span>
@@ -554,7 +589,7 @@ export function App() {
               {playMode === 'daily' && isCompletedDaily && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-eft-correct-bg border border-eft-correct text-eft-correct font-mono text-[10px] uppercase tracking-widest">
                   <CheckIcon className="w-3 h-3" />
-                  <span>{activeDaily.status === 'won' ? 'Cleared' : 'Completed'}</span>
+                  <span>{activeDaily.status === 'won' ? t.playMode.cleared : t.playMode.completed}</span>
                 </span>
               )}
             </div>
@@ -562,12 +597,12 @@ export function App() {
             <div className="flex items-center gap-3">
               <ModeIcon mode={activeMode} className="w-6 h-6 text-eft-accent shrink-0" />
               <h2 className="font-display font-bold text-3xl uppercase tracking-wide text-eft-text">
-                {currentModeMeta.label}
+                {t.modes[activeMode].label}
               </h2>
             </div>
 
             <p className="text-sm text-eft-text-secondary max-w-2xl">
-              {currentModeMeta.description}
+              {t.modes[activeMode].description}
             </p>
           </div>
 
@@ -576,7 +611,7 @@ export function App() {
             <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3.5 py-2.5 min-w-[92px]">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-eft-text-muted">
                 <FlameIcon className="w-3 h-3 text-eft-accent" />
-                <span>Streak</span>
+                <span>{t.stats.streak}</span>
               </div>
               <p className="stat-mono text-xl font-bold text-eft-text mt-1">
                 {activeStats.currentStreak}
@@ -586,7 +621,7 @@ export function App() {
             <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3.5 py-2.5 min-w-[92px]">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-eft-text-muted">
                 <AwardIcon className="w-3 h-3 text-eft-accent" />
-                <span>Max</span>
+                <span>{t.stats.max}</span>
               </div>
               <p className="stat-mono text-xl font-bold text-eft-text mt-1">
                 {activeStats.maxStreak}
@@ -596,7 +631,7 @@ export function App() {
             <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3.5 py-2.5 min-w-[92px]">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-eft-text-muted">
                 <TrophyIcon className="w-3 h-3 text-eft-accent" />
-                <span>Wins</span>
+                <span>{t.stats.wins}</span>
               </div>
               <p className="stat-mono text-xl font-bold text-eft-text mt-1">
                 {activeStats.totalWins}
@@ -617,7 +652,7 @@ export function App() {
             utcDate={utcDate}
             countdown={countdown.formatted}
             isEndless={isEndless}
-            nextUnfinishedLabel={nextUnfinishedMode?.label}
+            nextUnfinishedLabel={nextUnfinishedLabel}
             onNextUnfinished={nextUnfinishedMode ? handleNextUnfinished : undefined}
             onSubmitGuess={(guess) => submitGuess('flea', guess)}
             onComplete={(won) => handleComplete('flea', won)}
@@ -637,7 +672,7 @@ export function App() {
             utcDate={utcDate}
             countdown={countdown.formatted}
             isEndless={isEndless}
-            nextUnfinishedLabel={nextUnfinishedMode?.label}
+            nextUnfinishedLabel={nextUnfinishedLabel}
             onNextUnfinished={nextUnfinishedMode ? handleNextUnfinished : undefined}
             onSubmitGuess={(weaponId) => submitGuess('weapon', weaponId)}
             onComplete={(won) => handleComplete('weapon', won)}
@@ -657,7 +692,7 @@ export function App() {
             utcDate={utcDate}
             countdown={countdown.formatted}
             isEndless={isEndless}
-            nextUnfinishedLabel={nextUnfinishedMode?.label}
+            nextUnfinishedLabel={nextUnfinishedLabel}
             onNextUnfinished={nextUnfinishedMode ? handleNextUnfinished : undefined}
             onSubmitGuess={(ammoId) => submitGuess('ammo', ammoId)}
             onComplete={(won) => handleComplete('ammo', won)}
@@ -677,7 +712,7 @@ export function App() {
             utcDate={utcDate}
             countdown={countdown.formatted}
             isEndless={isEndless}
-            nextUnfinishedLabel={nextUnfinishedMode?.label}
+            nextUnfinishedLabel={nextUnfinishedLabel}
             onNextUnfinished={nextUnfinishedMode ? handleNextUnfinished : undefined}
             onSubmitGuess={(itemId) => submitGuess('zoomed', itemId)}
             onComplete={(won) => handleComplete('zoomed', won)}
@@ -698,7 +733,7 @@ export function App() {
             utcDate={utcDate}
             countdown={countdown.formatted}
             isEndless={isEndless}
-            nextUnfinishedLabel={nextUnfinishedMode?.label}
+            nextUnfinishedLabel={nextUnfinishedLabel}
             onNextUnfinished={nextUnfinishedMode ? handleNextUnfinished : undefined}
             onSubmitExtract={handleExtractTetris}
             onNextEndless={handleNextEndlessForActive}
@@ -716,7 +751,7 @@ export function App() {
             utcDate={utcDate}
             countdown={countdown.formatted}
             isEndless={isEndless}
-            nextUnfinishedLabel={nextUnfinishedMode?.label}
+            nextUnfinishedLabel={nextUnfinishedLabel}
             onNextUnfinished={nextUnfinishedMode ? handleNextUnfinished : undefined}
             onSubmitGuess={(encoded) => submitGuess('connections', encoded)}
             onComplete={(won) => handleComplete('connections', won)}
@@ -738,7 +773,7 @@ export function App() {
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-eft-text-muted">
           <span>
-            DailyRaid · Data from{' '}
+            DailyRaid · {t.footer.dataFrom}{' '}
             <a
               href="https://tarkov.dev"
               target="_blank"
@@ -748,7 +783,7 @@ export function App() {
               tarkov.dev
             </a>
           </span>
-          <span>Fan-made, not affiliated with Battlestate Games.</span>
+          <span>{t.footer.disclaimer}</span>
         </div>
       </footer>
 
@@ -764,7 +799,7 @@ export function App() {
         dayNumber={dayNumber}
         countdown={countdown.formatted}
         isEndless={isEndless}
-        nextUnfinishedModeLabel={nextUnfinishedMode?.label ?? null}
+        nextUnfinishedModeLabel={nextUnfinishedLabel ?? null}
         nextEndlessLabel={nextEndlessLabel}
         onClose={() => setModalOpen(false)}
         onShare={handleShare}

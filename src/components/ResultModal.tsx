@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLang } from '../i18n/LanguageContext'
 import type { GameMode, ModeStats } from '../types/game'
 import {
   ArrowRightIcon,
@@ -54,6 +55,8 @@ export function ResultModal({
   onNextUnfinished,
   onNextEndless,
 }: ResultModalProps) {
+  const { t } = useLang()
+
   useEffect(() => {
     if (!open) return
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -84,7 +87,7 @@ export function ResultModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close result modal"
+          aria-label={t.modal.closeAria}
           className="absolute top-3.5 right-3.5 p-1.5 rounded-sm text-eft-text-muted hover:text-eft-text hover:bg-eft-card-elevated transition-colors cursor-pointer"
         >
           <CloseIcon className="w-4 h-4" />
@@ -98,7 +101,7 @@ export function ResultModal({
                 result.won ? 'text-eft-correct' : 'text-eft-wrong'
               }`}
             >
-              {result.won ? 'Cleared' : 'Failed'}
+              {result.won ? t.modal.cleared : t.modal.failed}
             </p>
             <h2
               id="result-modal-title"
@@ -107,10 +110,13 @@ export function ResultModal({
               {result.modeLabel}
             </h2>
             <p className="font-mono text-[11px] text-eft-text-muted uppercase tracking-wider">
-              {isEndless ? 'Endless Mode · Unranked' : `DailyRaid #${dayNumber}`} ·{' '}
+              {isEndless ? t.modal.endlessTag : t.modal.dailyTag(dayNumber)} ·{' '}
               <span className="stat-mono text-eft-text-secondary">
                 {result.scoreBadge ??
-                  `${result.won ? result.attemptsUsed : 'X'}/${result.maxAttempts} Guesses`}
+                  t.modal.guessesBadge(
+                    result.won ? String(result.attemptsUsed) : 'X',
+                    result.maxAttempts
+                  )}
               </span>
             </p>
           </div>
@@ -126,7 +132,7 @@ export function ResultModal({
             </div>
             <div className="min-w-0 flex-1 space-y-0.5">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-eft-accent">
-                {result.answerLabel ?? 'Answer'}
+                {result.answerLabel ?? t.modal.answer}
               </p>
               <p className="font-display font-bold text-xl text-eft-text leading-tight truncate">
                 {result.answerName}
@@ -142,14 +148,14 @@ export function ResultModal({
           {/* Streak & stats */}
           {isEndless ? (
             <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3.5 py-2.5 text-center font-mono text-xs text-eft-text-secondary">
-              Endless round. Daily streaks are unaffected.
+              {t.modal.endlessNote}
             </div>
           ) : (
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3 py-2 text-center">
                 <div className="flex items-center justify-center gap-1 text-[10px] font-mono uppercase tracking-wider text-eft-text-muted">
                   <FlameIcon className="w-3 h-3 text-eft-accent" />
-                  Streak
+                  {t.stats.streak}
                 </div>
                 <p className="stat-mono text-xl font-bold text-eft-text mt-0.5">
                   {stats.currentStreak}
@@ -158,7 +164,7 @@ export function ResultModal({
               <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3 py-2 text-center">
                 <div className="flex items-center justify-center gap-1 text-[10px] font-mono uppercase tracking-wider text-eft-text-muted">
                   <AwardIcon className="w-3 h-3 text-eft-accent" />
-                  Max
+                  {t.stats.max}
                 </div>
                 <p className="stat-mono text-xl font-bold text-eft-text mt-0.5">
                   {stats.maxStreak}
@@ -167,7 +173,7 @@ export function ResultModal({
               <div className="rounded-sm border border-eft-border bg-eft-bg-deep px-3 py-2 text-center">
                 <div className="flex items-center justify-center gap-1 text-[10px] font-mono uppercase tracking-wider text-eft-text-muted">
                   <TrophyIcon className="w-3 h-3 text-eft-accent" />
-                  Wins
+                  {t.stats.wins}
                 </div>
                 <p className="stat-mono text-xl font-bold text-eft-text mt-0.5">
                   {stats.totalWins}
@@ -180,7 +186,7 @@ export function ResultModal({
           {result.emojiGrid && (
             <div className="rounded-sm border border-eft-border bg-eft-bg-deep p-3 text-center">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-eft-text-muted mb-1.5">
-                Share Grid
+                {t.modal.shareGrid}
               </p>
               <pre className="font-sans text-base leading-snug whitespace-pre-wrap select-all">
                 {result.emojiGrid}
@@ -196,7 +202,7 @@ export function ResultModal({
               className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm border border-eft-border-accent bg-eft-accent-muted hover:bg-eft-accent/25 text-eft-accent-bright font-display font-bold text-base uppercase tracking-[0.12em] transition-colors cursor-pointer"
             >
               <ShareIcon className="w-4 h-4" />
-              <span>Share Result</span>
+              <span>{t.common.shareResult}</span>
             </button>
 
             {isEndless && onNextEndless && (
@@ -222,7 +228,7 @@ export function ResultModal({
                 }}
                 className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-sm border border-eft-correct/70 bg-eft-correct-bg hover:bg-eft-correct/30 text-eft-text font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer"
               >
-                <span>Next Unfinished: {nextUnfinishedModeLabel}</span>
+                <span>{t.common.nextUnfinished(nextUnfinishedModeLabel)}</span>
                 <ArrowRightIcon className="w-3.5 h-3.5" />
               </button>
             )}
@@ -230,7 +236,8 @@ export function ResultModal({
 
           {!isEndless && (
             <p className="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-eft-text-muted">
-              Next daily reset in <span className="stat-mono text-eft-accent">{countdown}</span> UTC
+              {t.modal.nextReset} <span className="stat-mono text-eft-accent">{countdown}</span>{' '}
+              {t.modal.utcSuffix}
             </p>
           )}
         </div>

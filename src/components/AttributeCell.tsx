@@ -1,4 +1,5 @@
 import { LockIcon } from './Icons'
+import { useLang } from '../i18n/LanguageContext'
 import { useState } from 'react'
 import {
   HINT_UNLOCK_WRONG_COUNT,
@@ -29,6 +30,7 @@ export function AttributeCell({
   animate = false,
   mono = false,
 }: AttributeCellProps) {
+  const { t } = useLang()
   return (
     <div
       className={`min-h-[68px] rounded-sm border px-2 py-2 flex flex-col items-center justify-center text-center leading-tight ${
@@ -52,7 +54,9 @@ export function AttributeCell({
           aria-label={direction === 'higher' ? 'Target is higher' : 'Target is lower'}
         >
           <span aria-hidden="true">{direction === 'higher' ? '↑' : '↓'}</span>
-          <span className="text-[9px]">{direction === 'higher' ? 'HIGHER' : 'LOWER'}</span>
+          <span className="text-[9px]">
+            {direction === 'higher' ? t.common.higher : t.common.lower}
+          </span>
         </span>
       )}
     </div>
@@ -74,6 +78,7 @@ export function HintPanel({
   shortName,
   hintSubtitle,
 }: HintPanelProps) {
+  const { t } = useLang()
   const [revealed, setRevealed] = useState(false)
   const unlocked = wrongCount >= HINT_UNLOCK_WRONG_COUNT
   const firstChar = shortName.trim().charAt(0).toUpperCase() || '?'
@@ -84,15 +89,15 @@ export function HintPanel({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-mono text-eft-text-secondary">
-          <span className="uppercase tracking-wider text-eft-text-muted">Legend:</span>
+          <span className="uppercase tracking-wider text-eft-text-muted">{t.common.legend}</span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-eft-correct" /> Exact
+            <span className="h-2.5 w-2.5 rounded-[2px] bg-eft-correct" /> {t.common.exact}
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-eft-partial" /> Close
+            <span className="h-2.5 w-2.5 rounded-[2px] bg-eft-partial" /> {t.common.close}
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-eft-wrong" /> Miss
+            <span className="h-2.5 w-2.5 rounded-[2px] bg-eft-wrong" /> {t.common.miss}
           </span>
         </div>
 
@@ -109,9 +114,9 @@ export function HintPanel({
           {!unlocked && <LockIcon className="w-3 h-3" />}
           {unlocked
             ? revealed
-              ? 'Hide Hint'
-              : 'Show Hint'
-            : `Hint (${wrongCount}/${HINT_UNLOCK_WRONG_COUNT})`}
+              ? t.hint.hide
+              : t.hint.show
+            : t.hint.locked(wrongCount, HINT_UNLOCK_WRONG_COUNT)}
         </button>
       </div>
 
@@ -131,10 +136,10 @@ export function HintPanel({
           </div>
           <div className="text-center sm:text-left space-y-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-eft-accent">
-              Hint
+              {t.hint.title}
             </p>
             <p className="text-sm text-eft-text">
-              Short name starts with{' '}
+              {t.hint.startsWith}{' '}
               <span className="stat-mono font-bold text-eft-accent-bright px-1.5 py-0.5 rounded-[2px] border border-eft-border-accent bg-eft-accent-muted">
                 {firstChar}
               </span>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { localizedCategory, localizedName, localizedShortName, useLang } from '../i18n/LanguageContext'
 import type { GameStatus, ModeStats } from '../types/game'
 import type { Weapon } from '../types/tarkov'
 import {
@@ -35,16 +36,6 @@ interface SearchableWeapon extends SearchableItem {
   weapon: Weapon
 }
 
-const HEADERS = [
-  'Weapon',
-  'Category',
-  'Caliber',
-  'Fire Rate',
-  'Ergo',
-  'Weight',
-  'Slot Size',
-] as const
-
 export function WeaponGame({
   weapons,
   target,
@@ -63,6 +54,7 @@ export function WeaponGame({
   onShare,
   onOpenModal,
 }: WeaponGameProps) {
+  const { lang, t } = useLang()
   // Capture initial hydrated count so saved rows do not replay flip animations on load.
   const [initialGuessCount] = useState(guesses.length)
 
@@ -76,9 +68,12 @@ export function WeaponGame({
       weapons.map((weapon) => ({
         id: weapon.id,
         name: weapon.name,
+        nameRu: weapon.nameRu,
         shortName: weapon.shortName,
+        shortNameRu: weapon.shortNameRu,
         iconLink: weapon.iconLink,
         subtitle: `${weapon.category} · ${weapon.caliber}`,
+        subtitleRu: `${weapon.categoryRu} · ${weapon.caliber}`,
         weapon,
       })),
     [weapons]
@@ -100,7 +95,7 @@ export function WeaponGame({
   const shareText = useMemo(
     () =>
       buildViralShareText({
-        modeLabel: 'Weapon',
+        modeLabel: t.modes.weapon.label,
         dayNumber,
         utcDate,
         attemptsUsed: evaluations.length,
@@ -109,8 +104,10 @@ export function WeaponGame({
         isEndless,
         currentStreak: stats.currentStreak,
         emojiGrid: buildWeaponEmojiGrid(evaluations),
+        endlessLabel: t.share.endless,
+        streakLabel: t.share.streak(stats.currentStreak),
       }),
-    [dayNumber, utcDate, evaluations, isWon, isEndless, stats.currentStreak]
+    [t, dayNumber, utcDate, evaluations, isWon, isEndless, stats.currentStreak]
   )
 
   // Show newest guesses at the top so the flip reveal is immediately visible.
@@ -140,16 +137,16 @@ export function WeaponGame({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-eft-accent">
-              Close range: ±15%
+              {t.weapon.eyebrow}
             </p>
             <h3 className="font-display font-bold text-xl uppercase tracking-wide text-eft-text">
-              Guess the weapon
+              {t.weapon.heading}
             </h3>
           </div>
 
           <div className="px-3 py-1.5 rounded-sm bg-eft-bg-deep border border-eft-border font-mono text-xs">
             <span className="text-eft-text-muted uppercase tracking-wider mr-1.5">
-              Tries Left
+              {t.common.triesLeft}
             </span>
             <span
               className={`stat-mono font-semibold ${
@@ -167,8 +164,8 @@ export function WeaponGame({
           <ItemSearch
             items={searchableWeapons}
             excludedIds={excludedIds}
-            placeholder="Type a weapon name (e.g. M4A1, AK-74N, MP7)..."
-            ariaLabel="Search weapons"
+            placeholder={t.search.weaponPlaceholder}
+            ariaLabel={t.search.weaponAria}
             onSelect={handleSelect}
           />
         )}
@@ -177,8 +174,8 @@ export function WeaponGame({
           wrongCount={wrongCount}
           isFinished={isFinished}
           iconLink={target.iconLink}
-          shortName={target.shortName}
-          hintSubtitle="Silhouette of the default factory weapon configuration."
+          shortName={localizedShortName(target, lang)}
+          hintSubtitle={t.weapon.hintSubtitle}
         />
       </section>
 
@@ -188,14 +185,14 @@ export function WeaponGame({
           won={isWon}
           attemptsUsed={evaluations.length}
           maxAttempts={MAX_WEAPON_ATTEMPTS}
-          revealLabel="Target Weapon"
-          revealValue={target.shortName}
+          revealLabel={t.weapon.revealLabel}
+          revealValue={localizedShortName(target, lang)}
           revealSubtext={`${target.caliber} · ${target.fireRate} RPM · ${target.width}x${target.height}`}
           shareText={shareText}
           countdown={countdown}
           isEndless={isEndless}
           stats={stats}
-          nextButtonLabel="Next Random Weapon"
+          nextButtonLabel={t.modes.weapon.nextEndlessLabel}
           nextUnfinishedLabel={nextUnfinishedLabel}
           onNextUnfinished={onNextUnfinished}
           onNextEndless={onNextEndless}
@@ -209,17 +206,17 @@ export function WeaponGame({
         {displayRows.length === 0 ? (
           <div className="py-10 text-center space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-eft-text-muted">
-              No guesses yet
+              {t.common.noGuessesYet}
             </p>
             <p className="text-sm text-eft-text-secondary">
-              Pick a weapon above to compare stats.
+              {t.weapon.emptyHint}
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto pb-1">
             <div className="min-w-[680px] space-y-2">
               <div className="grid grid-cols-[1.35fr_1fr_1.15fr_0.9fr_0.65fr_0.85fr_0.8fr] gap-1.5 px-0.5">
-                {HEADERS.map((header) => (
+                {t.weapon.headers.map((header) => (
                   <div
                     key={header}
                     className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-eft-text-muted pb-1 border-b border-eft-border"
@@ -245,21 +242,21 @@ export function WeaponGame({
                           ? 'bg-eft-correct-bg border-eft-correct'
                           : 'bg-eft-bg-deep border-eft-border-strong'
                       } ${animate ? 'flip-tile' : ''}`}
-                      title={weapon.name}
+                      title={localizedName(weapon, lang)}
                     >
                       <img
                         src={weapon.iconLink}
-                        alt={weapon.name}
+                        alt={localizedName(weapon, lang)}
                         className="h-8 w-20 object-contain"
                       />
                       <span className="text-[11px] font-semibold text-eft-text leading-tight line-clamp-1">
-                        {weapon.shortName}
+                        {localizedShortName(weapon, lang)}
                       </span>
                     </div>
 
                     <AttributeCell
                       match={evaluation.category}
-                      value={weapon.category}
+                      value={localizedCategory(weapon, lang)}
                       delayMs={90}
                       animate={animate}
                     />

@@ -261,7 +261,50 @@ function pickBalancedFleaItems(candidates, limit, t, handbookCategories) {
   return picked
 }
 
-function resolveBestTrader(item, traders, translateTrader) {
+const FLEA_CATEGORY_RU = {
+  Barter: 'Бартер',
+  Meds: 'Медицина',
+  Key: 'Ключи',
+  Gear: 'Снаряжение',
+}
+
+const WEAPON_CATEGORY_RU = {
+  'Assault Rifle': 'Штурмовая винтовка',
+  'Assault Carbine': 'Штурмовой карабин',
+  SMG: 'Пистолет-пулемет',
+  'Marksman Rifle': 'Марксманская винтовка',
+  'Sniper Rifle': 'Снайперская винтовка',
+  Shotgun: 'Дробовик',
+  Pistol: 'Пистолет',
+  Revolver: 'Револьвер',
+  'Machine Gun': 'Пулемет',
+}
+
+const TRADER_RU_FALLBACK = {
+  Prapor: 'Прапор',
+  Therapist: 'Терапевт',
+  Fence: 'Скупщик',
+  Skier: 'Лыжник',
+  Peacekeeper: 'Миротворец',
+  Mechanic: 'Механик',
+  Ragman: 'Барахольщик',
+  Jaeger: 'Егерь',
+}
+
+function formatCaliberRu(caliber) {
+  return caliber
+    .replace(/^12ga$/i, '12 кал.')
+    .replace(/^20ga$/i, '20 кал.')
+    .replace(/mm\b/g, 'мм')
+}
+
+function resolveRuText(tRu, rawKey, fallbackEn) {
+  const translated = tRu(rawKey).trim()
+  if (!translated || isUnresolvedKey(translated)) return fallbackEn
+  return translated
+}
+
+function resolveBestTrader(item, traders, translateTrader, translateTraderRu) {
   const sells = Array.isArray(item.sellToTrader) ? item.sellToTrader : []
   let best = null
   for (const offer of sells) {
@@ -272,17 +315,24 @@ function resolveBestTrader(item, traders, translateTrader) {
       best = offer
     }
   }
-  if (!best) return null
+  if (!best) return { en: null, ru: null }
   const trader = traders[best.trader]
-  if (!trader) return null
+  if (!trader) return { en: null, ru: null }
   const translated = translateTrader(trader.name).trim()
+  let enName = null
   if (translated && !isUnresolvedKey(translated) && !/Nickname$/i.test(translated)) {
-    return translated
+    enName = translated
+  } else if (typeof trader.normalizedName === 'string' && trader.normalizedName.length > 0) {
+    enName = trader.normalizedName.charAt(0).toUpperCase() + trader.normalizedName.slice(1)
   }
-  if (typeof trader.normalizedName === 'string' && trader.normalizedName.length > 0) {
-    return trader.normalizedName.charAt(0).toUpperCase() + trader.normalizedName.slice(1)
-  }
-  return null
+  if (!enName) return { en: null, ru: null }
+
+  const ruRaw = translateTraderRu(trader.name).trim()
+  const ruName =
+    ruRaw && !isUnresolvedKey(ruRaw) && !/Nickname$/i.test(ruRaw)
+      ? ruRaw
+      : (TRADER_RU_FALLBACK[enName] ?? enName)
+  return { en: enName, ru: ruName }
 }
 
 function buildUsageSets(tasksPayload, craftsPayload, bartersPayload) {
@@ -331,7 +381,7 @@ function buildUsageSets(tasksPayload, craftsPayload, bartersPayload) {
   return { questItems, firQuestItems, craftItems, barterItems }
 }
 
-function buildFleaItems(items, handbookCategories, t, traders, translateTrader, usageSets) {
+function buildFleaItems(items, handbookCategories, t, tRu, traders, translateTrader, translateTraderRu, usageSets) {
   const buckets = {
     Barter: [],
     Meds: [],
@@ -387,18 +437,25 @@ function buildFleaItems(items, handbookCategories, t, traders, translateTrader, 
   for (const [category, limit] of Object.entries(TARGET_COUNTS.flea)) {
     const selected = pickBalancedFleaItems(buckets[category], limit, t, handbookCategories)
     for (const item of selected) {
+      const nameEn = t(item.name).trim()
+      const shortNameEn = t(item.shortName).trim()
+      const traderInfo = resolveBestTrader(item, traders, translateTrader, translateTraderRu)
       results.push({
         id: item.id,
-        name: t(item.name).trim(),
-        shortName: t(item.shortName).trim(),
+        name: nameEn,
+        nameRu: resolveRuText(tRu, item.name, nameEn),
+        shortName: shortNameEn,
+        shortNameRu: resolveRuText(tRu, item.shortName, shortNameEn),
         iconLink: item.iconLink,
         avg24hPrice: Math.round(item.avg24hPrice),
         weight: round(item.weight, 3),
         width: Math.round(item.width),
         height: Math.round(item.height),
         category,
+        categoryRu: FLEA_CATEGORY_RU[category] ?? category,
         types: Array.isArray(item.types) ? [...new Set(item.types)].sort() : [],
-        bestTrader: resolveBestTrader(item, traders, translateTrader),
+        bestTrader: traderInfo.en,
+        bestTraderRu: traderInfo.ru,
         isQuestItem: usageSets.questItems.has(item.id),
         isFirQuestItem: usageSets.firQuestItems.has(item.id),
         isHideoutCraft: usageSets.craftItems.has(item.id),
@@ -435,7 +492,7 @@ function isCosmeticVariant(name) {
   )
 }
 
-function buildWeapons(items, itemCategories, t, traders, translateTrader) {
+function buildWeapons(items, itemCategories, t, tRu, traders, translateTrader, translateTraderRu) {
   const candidates = []
 
   for (const item of Object.values(items)) {
@@ -475,6 +532,7 @@ function buildWeapons(items, itemCategories, t, traders, translateTrader) {
       continue
     }
 
+    const traderInfo = resolveBestTrader(item, traders, translateTrader, translateTraderRu)
     candidates.push({
       raw: item,
       stem: normalizeWeaponStem(name),
@@ -484,7 +542,9 @@ function buildWeapons(items, itemCategories, t, traders, translateTrader) {
       entry: {
         id: item.id,
         name,
+        nameRu: resolveRuText(tRu, item.name, name),
         shortName,
+        shortNameRu: resolveRuText(tRu, item.shortName, shortName),
         iconLink,
         caliber: formatCaliber(props.caliber),
         fireRate: Math.round(fireRate),
@@ -493,7 +553,9 @@ function buildWeapons(items, itemCategories, t, traders, translateTrader) {
         width: Math.round(width),
         height: Math.round(height),
         category,
-        bestTrader: resolveBestTrader(item, traders, translateTrader),
+        categoryRu: WEAPON_CATEGORY_RU[category] ?? category,
+        bestTrader: traderInfo.en,
+        bestTraderRu: traderInfo.ru,
       },
     })
   }
@@ -562,7 +624,7 @@ function buildWeapons(items, itemCategories, t, traders, translateTrader) {
   return picked
 }
 
-function buildAmmo(items, t) {
+function buildAmmo(items, t, tRu) {
   const byCaliber = new Map()
 
   for (const item of Object.values(items)) {
@@ -597,9 +659,12 @@ function buildAmmo(items, t) {
     const entry = {
       id: item.id,
       name,
+      nameRu: resolveRuText(tRu, item.name, name),
       shortName,
+      shortNameRu: resolveRuText(tRu, item.shortName, shortName),
       iconLink: item.iconLink,
       caliber,
+      categoryRu: formatCaliberRu(caliber),
       damage: Math.round(damage),
       penetrationPower: Math.round(penetrationPower),
       armorDamage: Math.round(armorDamage),
@@ -673,26 +738,32 @@ function summarizeBy(list, key) {
 async function main() {
   const itemsUrl = `${API_BASE}/${GAME_MODE}/items`
   const localeUrl = `${API_BASE}/${GAME_MODE}/items_${LOCALE}`
+  const localeRuUrl = `${API_BASE}/${GAME_MODE}/items_ru`
   const tradersUrl = `${API_BASE}/${GAME_MODE}/traders`
   const tradersLocaleUrl = `${API_BASE}/${GAME_MODE}/traders_${LOCALE}`
+  const tradersLocaleRuUrl = `${API_BASE}/${GAME_MODE}/traders_ru`
   const tasksUrl = `${API_BASE}/${GAME_MODE}/tasks`
   const craftsUrl = `${API_BASE}/${GAME_MODE}/crafts`
   const bartersUrl = `${API_BASE}/${GAME_MODE}/barters`
 
-  console.log(`Fetching Tarkov data from ${API_BASE}/${GAME_MODE}/* (${LOCALE})...`)
+  console.log(`Fetching Tarkov data from ${API_BASE}/${GAME_MODE}/* (${LOCALE} + ru)...`)
   const [
     itemsPayload,
     localePayload,
+    localeRuPayload,
     tradersPayload,
     tradersLocalePayload,
+    tradersLocaleRuPayload,
     tasksPayload,
     craftsPayload,
     bartersPayload,
   ] = await Promise.all([
     fetchJson(itemsUrl),
     fetchJson(localeUrl),
+    fetchJson(localeRuUrl).catch(() => ({ data: {} })),
     fetchJson(tradersUrl),
     fetchJson(tradersLocaleUrl),
+    fetchJson(tradersLocaleRuUrl).catch(() => ({ data: {} })),
     fetchJson(tasksUrl),
     fetchJson(craftsUrl),
     fetchJson(bartersUrl),
@@ -702,27 +773,41 @@ async function main() {
   const itemCategories = itemsPayload?.data?.itemCategories
   const handbookCategories = itemsPayload?.data?.handbookCategories
   const dict = localePayload?.data
+  const dictRu = localeRuPayload?.data ?? {}
   const traders = tradersPayload?.data ?? {}
   const tradersDict = tradersLocalePayload?.data ?? {}
+  const tradersDictRu = tradersLocaleRuPayload?.data ?? {}
 
   if (!items || !itemCategories || !handbookCategories || !dict) {
     throw new Error('Unexpected response shape from json.tarkov.dev')
   }
 
   const t = makeTranslator(dict)
+  const tRu = makeTranslator(dictRu)
   const translateTrader = makeTranslator(tradersDict)
+  const translateTraderRu = makeTranslator(tradersDictRu)
   const usageSets = buildUsageSets(tasksPayload, craftsPayload, bartersPayload)
 
   const fleaItems = buildFleaItems(
     items,
     handbookCategories,
     t,
+    tRu,
     traders,
     translateTrader,
+    translateTraderRu,
     usageSets
   )
-  const weapons = buildWeapons(items, itemCategories, t, traders, translateTrader)
-  const ammo = buildAmmo(items, t)
+  const weapons = buildWeapons(
+    items,
+    itemCategories,
+    t,
+    tRu,
+    traders,
+    translateTrader,
+    translateTraderRu
+  )
+  const ammo = buildAmmo(items, t, tRu)
 
   await mkdir(OUT_DIR, { recursive: true })
   await Promise.all([
