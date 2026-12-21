@@ -574,17 +574,17 @@
     "tracer": false
   },
   {
-    "id": "5d6e689ca4b9361bc8618956",
-    "name": "12/70 Poleva-6u slug",
-    "nameRu": "12/70 пуля \"Полева-6у\"",
-    "shortName": "Poleva-6u",
-    "shortNameRu": "Полева-6у",
-    "iconLink": "https://assets.tarkov.dev/5d6e689ca4b9361bc8618956-icon.webp",
+    "id": "5c0d591486f7744c505b416f",
+    "name": "12/70 RIP",
+    "nameRu": "12/70 RIP",
+    "shortName": "RIP",
+    "shortNameRu": "RIP",
+    "iconLink": "https://assets.tarkov.dev/5c0d591486f7744c505b416f-icon.webp",
     "caliber": "12ga",
     "categoryRu": "12 кал.",
-    "damage": 150,
-    "penetrationPower": 20,
-    "armorDamage": 50,
+    "damage": 265,
+    "penetrationPower": 2,
+    "armorDamage": 11,
     "tracer": false
   },
   {
@@ -896,18 +896,18 @@
     "tracer": true
   },
   {
-    "id": "54527a984bdc2d4e668b4567",
-    "name": "5.56x45mm M855",
-    "nameRu": "5.56x45мм M855",
-    "shortName": "M855",
-    "shortNameRu": "M855",
-    "iconLink": "https://assets.tarkov.dev/54527a984bdc2d4e668b4567-icon.webp",
+    "id": "59e68f6f86f7746c9f75e846",
+    "name": "5.56x45mm M856",
+    "nameRu": "5.56x45мм M856",
+    "shortName": "M856",
+    "shortNameRu": "M856",
+    "iconLink": "https://assets.tarkov.dev/59e68f6f86f7746c9f75e846-icon.webp",
     "caliber": "5.56x45mm NATO",
     "categoryRu": "5.56x45мм NATO",
-    "damage": 54,
-    "penetrationPower": 31,
-    "armorDamage": 37,
-    "tracer": false
+    "damage": 60,
+    "penetrationPower": 18,
+    "armorDamage": 26,
+    "tracer": true
   },
   {
     "id": "5cc80f38e4a949001152b560",
@@ -966,17 +966,17 @@
     "tracer": false
   },
   {
-    "id": "5cc80f79e4a949033c7343b2",
-    "name": "5.7x28mm SS198LF",
-    "nameRu": "5.7x28мм SS198LF",
-    "shortName": "SS198LF",
-    "shortNameRu": "SS198LF",
-    "iconLink": "https://assets.tarkov.dev/5cc80f79e4a949033c7343b2-icon.webp",
+    "id": "5cc86840d7f00c002412c56c",
+    "name": "5.7x28mm R37.X",
+    "nameRu": "5.7x28мм R37.X",
+    "shortName": "R37.X",
+    "shortNameRu": "R37.X",
+    "iconLink": "https://assets.tarkov.dev/5cc86840d7f00c002412c56c-icon.webp",
     "caliber": "5.7x28mm",
     "categoryRu": "5.7x28мм",
-    "damage": 70,
-    "penetrationPower": 17,
-    "armorDamage": 19,
+    "damage": 81,
+    "penetrationPower": 11,
+    "armorDamage": 9,
     "tracer": false
   },
   {
@@ -1176,20 +1176,6 @@
     "tracer": false
   },
   {
-    "id": "5656d7c34bdc2d9d198b4587",
-    "name": "7.62x39mm PS gzh",
-    "nameRu": "7.62x39мм ПС гж",
-    "shortName": "PS",
-    "shortNameRu": "ПС",
-    "iconLink": "https://assets.tarkov.dev/5656d7c34bdc2d9d198b4587-icon.webp",
-    "caliber": "7.62x39mm",
-    "categoryRu": "7.62x39мм",
-    "damage": 61,
-    "penetrationPower": 35,
-    "armorDamage": 52,
-    "tracer": false
-  },
-  {
     "id": "59e4cf5286f7741778269d8a",
     "name": "7.62x39mm T-45M1 gzh",
     "nameRu": "7.62x39мм Т-45М1 гж",
@@ -1202,6 +1188,20 @@
     "penetrationPower": 30,
     "armorDamage": 46,
     "tracer": true
+  },
+  {
+    "id": "64b7af5a8532cf95ee0a0dbd",
+    "name": "7.62x39mm FMJ",
+    "nameRu": "7.62x39мм FMJ",
+    "shortName": "FMJ",
+    "shortNameRu": "FMJ",
+    "iconLink": "https://assets.tarkov.dev/64b7af5a8532cf95ee0a0dbd-icon.webp",
+    "caliber": "7.62x39mm",
+    "categoryRu": "7.62x39мм",
+    "damage": 63,
+    "penetrationPower": 26,
+    "armorDamage": 33,
+    "tracer": false
   },
   {
     "id": "5efb0c1bd79ff02a1f5e68d9",
@@ -1526,18 +1526,18 @@
     "tracer": false
   },
   {
-    "id": "5c0d56a986f774449d5de529",
-    "name": "9x19mm RIP",
-    "nameRu": "9x19мм RIP",
-    "shortName": "RIP",
-    "shortNameRu": "RIP",
-    "iconLink": "https://assets.tarkov.dev/5c0d56a986f774449d5de529-icon.webp",
+    "id": "5c3df7d588a4501f290594e5",
+    "name": "9x19mm Green Tracer",
+    "nameRu": "9x19мм Green Tracer",
+    "shortName": "GT",
+    "shortNameRu": "GT",
+    "iconLink": "https://assets.tarkov.dev/5c3df7d588a4501f290594e5-icon.webp",
     "caliber": "9x19mm",
     "categoryRu": "9x19мм",
-    "damage": 102,
-    "penetrationPower": 2,
-    "armorDamage": 11,
-    "tracer": false
+    "damage": 58,
+    "penetrationPower": 14,
+    "armorDamage": 33,
+    "tracer": true
   },
   {
     "id": "6576f4708ca9c4381d16cd9d",
@@ -1596,17 +1596,17 @@
     "tracer": false
   },
   {
-    "id": "5a26ac06c4a282000c5a90a8",
-    "name": "9x21mm PE gzh",
-    "nameRu": "9x21мм ПЭ гж",
-    "shortName": "PE",
-    "shortNameRu": "ПЭ",
-    "iconLink": "https://assets.tarkov.dev/5a26ac06c4a282000c5a90a8-icon.webp",
+    "id": "5a26abfac4a28232980eabff",
+    "name": "9x21mm P gzh",
+    "nameRu": "9x21мм П гж",
+    "shortName": "P",
+    "shortNameRu": "П",
+    "iconLink": "https://assets.tarkov.dev/5a26abfac4a28232980eabff-icon.webp",
     "caliber": "9x21mm",
     "categoryRu": "9x21мм",
-    "damage": 80,
-    "penetrationPower": 15,
-    "armorDamage": 63,
+    "damage": 65,
+    "penetrationPower": 18,
+    "armorDamage": 44,
     "tracer": false
   },
   {
