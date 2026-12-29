@@ -1190,18 +1190,18 @@
     "tracer": false
   },
   {
-    "id": "64b7af5a8532cf95ee0a0dbd",
-    "name": "7.62x39mm FMJ",
-    "nameRu": "7.62x39мм FMJ",
-    "shortName": "FMJ",
-    "shortNameRu": "FMJ",
-    "iconLink": "https://assets.tarkov.dev/64b7af5a8532cf95ee0a0dbd-icon.webp",
+    "id": "59e4cf5286f7741778269d8a",
+    "name": "7.62x39mm T-45M1 gzh",
+    "nameRu": "7.62x39мм Т-45М1 гж",
+    "shortName": "T-45M1",
+    "shortNameRu": "Т-45М1",
+    "iconLink": "https://assets.tarkov.dev/59e4cf5286f7741778269d8a-icon.webp",
     "caliber": "7.62x39mm",
     "categoryRu": "7.62x39мм",
-    "damage": 63,
-    "penetrationPower": 26,
-    "armorDamage": 33,
-    "tracer": false
+    "damage": 65,
+    "penetrationPower": 30,
+    "armorDamage": 46,
+    "tracer": true
   },
   {
     "id": "5efb0c1bd79ff02a1f5e68d9",
@@ -1456,18 +1456,18 @@
     "tracer": false
   },
   {
-    "id": "57371e4124597760ff7b25f1",
-    "name": "9x18mm PM PPT gzh",
-    "nameRu": "9x18мм ПМ ППТ гж",
-    "shortName": "PPT",
-    "shortNameRu": "ППТ",
-    "iconLink": "https://assets.tarkov.dev/57371e4124597760ff7b25f1-icon.webp",
+    "id": "57372140245977611f70ee91",
+    "name": "9x18mm PM SP7 gzh",
+    "nameRu": "9x18мм ПМ СП7 гж",
+    "shortName": "SP7",
+    "shortNameRu": "СП7",
+    "iconLink": "https://assets.tarkov.dev/57372140245977611f70ee91-icon.webp",
     "caliber": "9x18mm PM",
     "categoryRu": "9x18мм PM",
-    "damage": 59,
-    "penetrationPower": 8,
-    "armorDamage": 22,
-    "tracer": true
+    "damage": 77,
+    "penetrationPower": 2,
+    "armorDamage": 5,
+    "tracer": false
   },
   {
     "id": "5efb0da7a29a85116f6ea05f",
