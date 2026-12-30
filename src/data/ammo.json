@@ -826,18 +826,18 @@
     "tracer": false
   },
   {
-    "id": "56dff061d2720bb5668b4567",
-    "name": "5.45x39mm BT gs",
-    "nameRu": "5.45x39мм БТ гс",
-    "shortName": "BT",
-    "shortNameRu": "БT",
-    "iconLink": "https://assets.tarkov.dev/56dff061d2720bb5668b4567-icon.webp",
+    "id": "56dff2ced2720bb4668b4567",
+    "name": "5.45x39mm PP gs",
+    "nameRu": "5.45x39мм ПП гс",
+    "shortName": "PP",
+    "shortNameRu": "ПП",
+    "iconLink": "https://assets.tarkov.dev/56dff2ced2720bb4668b4567-icon.webp",
     "caliber": "5.45x39mm",
     "categoryRu": "5.45x39мм",
-    "damage": 54,
-    "penetrationPower": 37,
-    "armorDamage": 44,
-    "tracer": true
+    "damage": 51,
+    "penetrationPower": 34,
+    "armorDamage": 42,
+    "tracer": false
   },
   {
     "id": "601949593ae8f707c4608daa",
@@ -1190,18 +1190,18 @@
     "tracer": false
   },
   {
-    "id": "59e4cf5286f7741778269d8a",
-    "name": "7.62x39mm T-45M1 gzh",
-    "nameRu": "7.62x39мм Т-45М1 гж",
-    "shortName": "T-45M1",
-    "shortNameRu": "Т-45М1",
-    "iconLink": "https://assets.tarkov.dev/59e4cf5286f7741778269d8a-icon.webp",
+    "id": "64b7af5a8532cf95ee0a0dbd",
+    "name": "7.62x39mm FMJ",
+    "nameRu": "7.62x39мм FMJ",
+    "shortName": "FMJ",
+    "shortNameRu": "FMJ",
+    "iconLink": "https://assets.tarkov.dev/64b7af5a8532cf95ee0a0dbd-icon.webp",
     "caliber": "7.62x39mm",
     "categoryRu": "7.62x39мм",
-    "damage": 65,
-    "penetrationPower": 30,
-    "armorDamage": 46,
-    "tracer": true
+    "damage": 63,
+    "penetrationPower": 26,
+    "armorDamage": 33,
+    "tracer": false
   },
   {
     "id": "5efb0c1bd79ff02a1f5e68d9",
@@ -1512,17 +1512,17 @@
     "tracer": false
   },
   {
-    "id": "64b7bbb74b75259c590fa897",
-    "name": "9x19mm FMJ M882",
-    "nameRu": "9x19мм FMJ M882",
-    "shortName": "M882",
-    "shortNameRu": "M882",
-    "iconLink": "https://assets.tarkov.dev/64b7bbb74b75259c590fa897-icon.webp",
+    "id": "5efb0e16aeb21837e749c7ff",
+    "name": "9x19mm QuakeMaker",
+    "nameRu": "9x19мм QuakeMaker",
+    "shortName": "QuakeMaker",
+    "shortNameRu": "QuakeMaker",
+    "iconLink": "https://assets.tarkov.dev/5efb0e16aeb21837e749c7ff-icon.webp",
     "caliber": "9x19mm",
     "categoryRu": "9x19мм",
-    "damage": 56,
-    "penetrationPower": 18,
-    "armorDamage": 35,
+    "damage": 85,
+    "penetrationPower": 8,
+    "armorDamage": 22,
     "tracer": false
   },
   {
