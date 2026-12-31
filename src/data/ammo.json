@@ -826,18 +826,18 @@
     "tracer": false
   },
   {
-    "id": "56dff2ced2720bb4668b4567",
-    "name": "5.45x39mm PP gs",
-    "nameRu": "5.45x39мм ПП гс",
-    "shortName": "PP",
-    "shortNameRu": "ПП",
-    "iconLink": "https://assets.tarkov.dev/56dff2ced2720bb4668b4567-icon.webp",
+    "id": "56dff061d2720bb5668b4567",
+    "name": "5.45x39mm BT gs",
+    "nameRu": "5.45x39мм БТ гс",
+    "shortName": "BT",
+    "shortNameRu": "БT",
+    "iconLink": "https://assets.tarkov.dev/56dff061d2720bb5668b4567-icon.webp",
     "caliber": "5.45x39mm",
     "categoryRu": "5.45x39мм",
-    "damage": 51,
-    "penetrationPower": 34,
-    "armorDamage": 42,
-    "tracer": false
+    "damage": 54,
+    "penetrationPower": 37,
+    "armorDamage": 44,
+    "tracer": true
   },
   {
     "id": "601949593ae8f707c4608daa",
@@ -896,17 +896,17 @@
     "tracer": true
   },
   {
-    "id": "60194943740c5d77f6705eea",
-    "name": "5.56x45mm MK 318 Mod 0 (SOST)",
-    "nameRu": "5.56x45мм MK 318 Mod 0 (SOST)",
-    "shortName": "SOST",
-    "shortNameRu": "SOST",
-    "iconLink": "https://assets.tarkov.dev/60194943740c5d77f6705eea-icon.webp",
+    "id": "54527a984bdc2d4e668b4567",
+    "name": "5.56x45mm M855",
+    "nameRu": "5.56x45мм M855",
+    "shortName": "M855",
+    "shortNameRu": "M855",
+    "iconLink": "https://assets.tarkov.dev/54527a984bdc2d4e668b4567-icon.webp",
     "caliber": "5.56x45mm NATO",
     "categoryRu": "5.56x45мм NATO",
-    "damage": 53,
-    "penetrationPower": 33,
-    "armorDamage": 39,
+    "damage": 54,
+    "penetrationPower": 31,
+    "armorDamage": 37,
     "tracer": false
   },
   {
@@ -1456,18 +1456,18 @@
     "tracer": false
   },
   {
-    "id": "57372140245977611f70ee91",
-    "name": "9x18mm PM SP7 gzh",
-    "nameRu": "9x18мм ПМ СП7 гж",
-    "shortName": "SP7",
-    "shortNameRu": "СП7",
-    "iconLink": "https://assets.tarkov.dev/57372140245977611f70ee91-icon.webp",
+    "id": "57371e4124597760ff7b25f1",
+    "name": "9x18mm PM PPT gzh",
+    "nameRu": "9x18мм ПМ ППТ гж",
+    "shortName": "PPT",
+    "shortNameRu": "ППТ",
+    "iconLink": "https://assets.tarkov.dev/57371e4124597760ff7b25f1-icon.webp",
     "caliber": "9x18mm PM",
     "categoryRu": "9x18мм PM",
-    "damage": 77,
-    "penetrationPower": 2,
-    "armorDamage": 5,
-    "tracer": false
+    "damage": 59,
+    "penetrationPower": 8,
+    "armorDamage": 22,
+    "tracer": true
   },
   {
     "id": "5efb0da7a29a85116f6ea05f",
@@ -1498,17 +1498,17 @@
     "tracer": false
   },
   {
-    "id": "56d59d3ad2720bdb418b4577",
-    "name": "9x19mm Pst gzh",
-    "nameRu": "9x19мм Пст гж",
-    "shortName": "Pst",
-    "shortNameRu": "Пст",
-    "iconLink": "https://assets.tarkov.dev/56d59d3ad2720bdb418b4577-icon.webp",
+    "id": "64b7bbb74b75259c590fa897",
+    "name": "9x19mm FMJ M882",
+    "nameRu": "9x19мм FMJ M882",
+    "shortName": "M882",
+    "shortNameRu": "M882",
+    "iconLink": "https://assets.tarkov.dev/64b7bbb74b75259c590fa897-icon.webp",
     "caliber": "9x19mm",
     "categoryRu": "9x19мм",
-    "damage": 54,
-    "penetrationPower": 20,
-    "armorDamage": 33,
+    "damage": 56,
+    "penetrationPower": 18,
+    "armorDamage": 35,
     "tracer": false
   },
   {
